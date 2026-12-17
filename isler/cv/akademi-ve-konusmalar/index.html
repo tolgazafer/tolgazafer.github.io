@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/isler/cv/akademi-ve-konusmalar/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,16 +35,50 @@ location.replace("/?yol=/isler/cv/akademi-ve-konusmalar/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">İşler › CV</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/isler/">İşler</a> › <a href="/isler/cv/">CV</a></p>
   <h1>Akademi ve konuşmalar</h1>
   <p class="rol">14 kayıt</p>
   <p>Ders verdiğim kurumlar ve Tritonet'i anlattığım konferanslar.</p>
-  <p>23 alt başlık.</p>
-  <p><a href="/?yol=/isler/cv/akademi-ve-konusmalar/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/isler/cv/akademi-ve-konusmalar/&amp;dil=tr">Ağaçta aç</a></p>
+  <h2>Alt başlıklar</h2>
+  <ul class="alt">
+    <li><a href="/isler/cv/akademi-ve-konusmalar/produksiyon-kafalari-9/">Prodüksiyon Kafaları #9</a> <span>· Söyleşi — akor ve armoni anlayışı üzerine, iki saatlik canlı yayın</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/i-stanbul-bilgi-universitesi/">İstanbul Bilgi Üniversitesi</a></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/yasam-okulu-sohbetleri/">Yaşam Okulu Sohbetleri</a> <span>· Söyleşi — Schumann rezonansı ve gezegenle uyum üzerine</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/conservatorium-van-amsterdam/">Conservatorium van Amsterdam</a> <span>· Tritonet sunumu — 28 Mayıs 2015</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/mathemusical-conversations/">Mathemusical Conversations</a> <span>· Poster — Singapur, 13 Şubat 2015</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/university-of-oxford/">University of Oxford</a> <span>· Konuşma — Tritonet · ICONEA Konferansı, 11 Aralık 2014</span></li>
+    <li><a href="/isler/cv/akademi/complex-dynamical-systems/">3rd International Conference on Complex Dynamical Systems</a> <span>· Sunum — TOBB, Ankara, 25 Kasım 2014</span></li>
+    <li><a href="/isler/cv/akademi/milliyet-roportaj/">Milliyet — röportaj</a> <span>· 23 Ağustos 2014</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/akdeniz-universitesi/">Akdeniz Üniversitesi</a> <span>· Öğretim görevlisi — müzik performansı dersleri</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/university-of-memphis/">University of Memphis</a> <span>· Araştırma görevlisi — temel müzik dersleri</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/soas-university-of-london/">SOAS University of London</a> <span>· Konuşma</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/kingston-university/">Kingston University</a> <span>· Konuşma</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/ipem-university-of-ghent/">IPEM, University of Ghent</a> <span>· Konuşma</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/the-rattle/">The Rattle</a> <span>· Konuşma</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/music-tech-at-a-close-range/">Music Tech at a Close Range</a> <span>· Cevdet Erek moderatörlüğünde söyleşi</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/acik-ders/">Açık Ders</a> <span>· Beşliler Çemberi ve Tritonet ile canlı armoni dersi</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/youtube-canli-armoni-dersi/">YouTube canlı armoni dersi</a> <span>· Müzik eğitimi yayını</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/anadolu-universitesi/">Anadolu Üniversitesi</a> <span>· Tritonet semineri</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/sakarya-universitesi/">Sakarya Üniversitesi</a> <span>· Tritonet semineri</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/mimar-sinan-universitesi/">Mimar Sinan Üniversitesi</a> <span>· Tritonet semineri</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/istanbul-teknik-universitesi/">İstanbul Teknik Üniversitesi</a> <span>· Tritonet semineri</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/yildiz-teknik-universitesi/">Yıldız Teknik Üniversitesi</a> <span>· Tritonet semineri</span></li>
+    <li><a href="/isler/cv/akademi-ve-konusmalar/miam-itu/">MİAM, İTÜ</a> <span>· Tritonet semineri</span></li>
+  </ul>
+  <footer><a href="/en/isler/cv/akademi-ve-konusmalar/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>

@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/isler/festivaller/cagdas-dans-festivali/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,14 +35,24 @@ location.replace("/?yol=/isler/festivaller/cagdas-dans-festivali/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">İşler › Festivaller</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/isler/">İşler</a> › <a href="/isler/festivaller/">Festivaller</a></p>
   <h1>Çağdaş Dans Festivali</h1>
   <p class="rol">İstanbul</p>
-  <p><a href="/?yol=/isler/festivaller/cagdas-dans-festivali/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/isler/festivaller/cagdas-dans-festivali/&amp;dil=tr">Ağaçta aç</a></p>
+
+  <footer><a href="/en/isler/festivaller/cagdas-dans-festivali/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>

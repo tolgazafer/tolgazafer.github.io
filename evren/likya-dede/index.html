@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/evren/likya-dede/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,19 +35,32 @@ location.replace("/?yol=/evren/likya-dede/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">Güçler</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/evren/">Güçler</a></p>
   <h1>Likya Dede</h1>
   <p class="rol">68 kayıt</p>
   <p>Senfoni orkestrası, iki anlatıcı ve sâzendeler için danslı hikâye — Karşıtlar Sofrası. Altmış dakika, dokuz bölüm.</p>
   <ul>
     <li><a href="https://open.spotify.com/album/12CbmibH4HYYOwTvofI57E" rel="noopener">Spotify</a></li>
   </ul>
-  <p>2 alt başlık.</p>
-  <p><a href="/?yol=/evren/likya-dede/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/evren/likya-dede/&amp;dil=tr">Ağaçta aç</a></p>
+  <h2>Alt başlıklar</h2>
+  <ul class="alt">
+    <li><a href="/evren/likya-dede/eser/">Eser</a> <span>· 9 kayıt</span></li>
+    <li><a href="/evren/likya-dede/likya-dede-arsivi/">Likya Dede arşivi</a> <span>· 60 kayıt</span></li>
+  </ul>
+  <footer><a href="/en/evren/likya-dede/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>

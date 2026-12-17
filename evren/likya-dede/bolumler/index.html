@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/evren/likya-dede/bolumler/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,16 +35,36 @@ location.replace("/?yol=/evren/likya-dede/bolumler/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">İşler › Müzik › Siparişler › Likya Dede</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/isler/">İşler</a> › <a href="/isler/muzik/">Müzik</a> › <a href="/isler/muzik/siparisler/">Siparişler</a> › <a href="/isler/muzik/siparisler/likya-dede/">Likya Dede</a></p>
   <h1>Bölümler</h1>
   <p class="rol">9 kayıt</p>
   <p>Erginlenme töreninin dokuz basamağı. Her bölümün kendi şiiri, kendi kadrosu ve Asu Ceren'in kendi çizimi var.</p>
-  <p>9 alt başlık.</p>
-  <p><a href="/?yol=/evren/likya-dede/bolumler/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/evren/likya-dede/bolumler/&amp;dil=tr">Ağaçta aç</a></p>
+  <h2>Alt başlıklar</h2>
+  <ul class="alt">
+    <li><a href="/evren/likya-dede/bolumler/farkinda-ol/">1 · Farkında Ol</a> <span>· Kanun Esra Berkman · bağlama Alican Karapınar · ney Ahmet Cemal Öksüz · keman Metehan Dada · vurmalar Ömer Avcı</span></li>
+    <li><a href="/evren/likya-dede/bolumler/devingen-ol/">2 · Devingen Ol</a> <span>· Kabak kemane Ruşen Can Acet · arp Senem Çine · kanun Esra Berkman · ney Ahmet Cemal Öksüz · vurmalar Ömer Avcı</span></li>
+    <li><a href="/evren/likya-dede/bolumler/dengeli-ol/">3 · Dengeli Ol</a> <span>· Bağlama Alican Karapınar · arp Senem Çine · ney Ahmet Cemal Öksüz · kanun Esra Berkman · vurmalar Ömer Avcı</span></li>
+    <li><a href="/evren/likya-dede/bolumler/bereketli-ol/">4 · Bereketli Ol</a> <span>· Kaval Deniz Mahir Kartal · arp Senem Çine · vurmalar Ömer Avcı</span></li>
+    <li><a href="/evren/likya-dede/bolumler/bilge-ol/">5 · Bilge Ol</a> <span>· Klarinet Mert Can Selçuk · ney Ahmet Cemal Öksüz · kanun Esra Berkman · arp Senem Çine · vurmalar Ömer Avcı</span></li>
+    <li><a href="/evren/likya-dede/bolumler/su-ol/">6 · Su Ol</a> <span>· Klarinet Mert Can Selçuk · ney Ahmet Cemal Öksüz · kanun Esra Berkman · arp Senem Çine · vurmalar Ömer Avcı · Aganta Burina Burinata adıyla da dolaşır</span></li>
+    <li><a href="/evren/likya-dede/bolumler/zgur-ol/">7 · Özgür Ol</a> <span>· Vokal Esra Kayıkçı · arp Senem Çine · ney Ahmet Cemal Öksüz · vurmalar Kemal Yücel, Ömer Avcı</span></li>
+    <li><a href="/evren/likya-dede/bolumler/asik-ol/">8 · Aşık Ol</a> <span>· Keman Metehan Dada · duduk Deniz Mahir Kartal · kanun Esra Berkman · ney Ahmet Cemal Öksüz</span></li>
+    <li><a href="/evren/likya-dede/bolumler/isik-ol/">9 · Işık Ol</a> <span>· Ney Ahmet Cemal Öksüz · kanun Esra Berkman · bağlama Alican Karapınar · arp Senem Çine · vurmalar Ömer Avcı · sözleri Senli Benli ile aynı</span></li>
+  </ul>
+  <footer><a href="/en/evren/likya-dede/bolumler/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>
