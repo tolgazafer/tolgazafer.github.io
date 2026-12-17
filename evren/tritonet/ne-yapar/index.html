@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/tritonet/patch-master-0-9-4.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/evren/tritonet/ne-yapar/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,15 +35,36 @@ location.replace("/?yol=/evren/tritonet/ne-yapar/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">Güçler › Tritonet</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/evren/">Güçler</a> › <a href="/evren/tritonet/">Tritonet</a></p>
   <h1>Ne yapar</h1>
   <p>Ableton Live için gerçek zamanlı armonik gezinme sistemi. Sabit MIDI malzemesini, armonik duruma göre yeniden şekillenen canlı bir davranışa çevirir. 2013'ten beri geliştiriyorum; kuramsal temeli 2018'de Cambridge Scholars Publishing'den kitap olarak çıktı.</p>
-  <p>10 alt başlık.</p>
-  <p><a href="/?yol=/evren/tritonet/ne-yapar/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/evren/tritonet/ne-yapar/&amp;dil=tr">Ağaçta aç</a></p>
+  <h2>Alt başlıklar</h2>
+  <ul class="alt">
+    <li><a href="/evren/tritonet/ne-yapar/tritonet-tanitim-ve-soylesi/">Tritonet — tanıtım ve söyleşi</a> <span>· Cem Tuncer'in kanalında bir saatlik anlatım</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/bach-do-major-prelud-un-armonik-cozumlem/">Bach — Do Majör Prelüd'ün armonik çözümlemesi</a> <span>· Tritonet üzerinde armonik analiz · kanalın en çok izlenen videosu</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/dorian-ableton-live-performansi/">Dorian — Ableton Live performansı</a> <span>· Tek bir modun üzerinde gerçek zamanlı armonik gezinme</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/tritonet-engine/">Tritonet Engine</a> <span>· Motorun kendisi</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/tritonet-voiceleading-test-drive/">Tritonet Voiceleading Test Drive</a> <span>· Ses yürütmesini deneme sürüşü</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/autumn-leaves-tritonet/">Autumn Leaves — Tritonet</a> <span>· Bilinen bir standardın Tritonet'le okunması</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/speech-modulation-in-a/">Speech Modulation in A</a> <span>· Konuşmayı bir tonaliteye akortlamak</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/speech-modulation/">Speech modulation</a></li>
+    <li><a href="/evren/tritonet/ne-yapar/tritonet-resonance-chambers/">Tritonet — Resonance Chambers</a> <span>· Rezonans odaları</span></li>
+    <li><a href="/evren/tritonet/ne-yapar/tritonet-circular-etudes-10/">Tritonet — Circular Etudes 10</a> <span>· Döngü Etütleri dizisinden onuncu etüt</span></li>
+  </ul>
+  <footer><a href="/en/evren/tritonet/ne-yapar/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>

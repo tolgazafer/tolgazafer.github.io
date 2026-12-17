@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/isler/muzik/besteler/&dil=en");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,16 +35,60 @@ location.replace("/?yol=/isler/muzik/besteler/&dil=en");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">Work › Music</p>
+  <p class="trail"><a href="/en/">Tolga Zafer Özdemir</a> › <a href="/en/isler/">Work</a> › <a href="/en/isler/muzik/">Music</a></p>
   <h1>Compositions</h1>
   <p class="rol">20 entries</p>
   <p>Works for orchestra, chamber ensemble and solo instrument, with their premieres.</p>
-  <p>33 sub-headings.</p>
-  <p><a href="/?yol=/isler/muzik/besteler/&amp;dil=en">Open in the tree</a></p>
+  <p><a class="cta" href="/?yol=/isler/muzik/besteler/&amp;dil=en">Open in the tree</a></p>
+  <h2>Sub-headings</h2>
+  <ul class="alt">
+    <li><a href="/en/isler/muzik/besteler/im-wagen-dritter-klasse-ucuncu-mevki/">Im Wagen Dritter Klasse — Third Class</a> <span>· String ensemble and electronics</span></li>
+    <li><a href="/en/isler/muzik/besteler/a/">A</a> <span>· Music theatre for symphony orchestra</span></li>
+    <li><a href="/en/isler/muzik/besteler/chimaera-ritual/">Chimaera Ritual</a> <span>· A rain prayer for symphony orchestra and magnetic tape</span></li>
+    <li><a href="/en/isler/muzik/besteler/karpathia/">Karpathia</a></li>
+    <li><a href="/en/isler/muzik/besteler/adventura/">Adventura</a> <span>· Attila Kadri Şendil, Orhan Ahıskal</span></li>
+    <li><a href="/en/isler/muzik/besteler/chaopolis/">Chaopolis</a> <span>· Chamber music · commissioned by CEC ArtsLink</span></li>
+    <li><a href="/en/isler/muzik/besteler/yek/">Yek</a> <span>· Chamber music</span></li>
+    <li><a href="/en/isler/muzik/besteler/affordable-escape/">Affordable Escape</a> <span>· For alto saxophone, violin and piano</span></li>
+    <li><a href="/en/isler/muzik/besteler/golge-selma-ve-golgesi-suite/">Gölge — Selma and Her Shadow Suite</a></li>
+    <li><a href="/en/isler/muzik/besteler/mesopotamia-suite/">Mesopotamia Suite</a> <span>· Solo piano</span></li>
+    <li><a href="/en/isler/muzik/besteler/crown-dream-of-a-clown/">Crown Dream of a Clown</a> <span>· Solo instrument · İstanbul and Memphis</span></li>
+    <li><a href="/en/isler/muzik/besteler/thumbnails/">Thumbnails</a> <span>· Solo instrument · commissioned by Jerfi Aji</span></li>
+    <li><a href="/en/isler/muzik/besteler/ex-oriente-lux/">Ex Oriente Lux</a> <span>· Four movements for kanun and piano · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş</span></li>
+    <li><a href="/en/isler/muzik/besteler/hero-ve-leandros/">Hero and Leandros</a> <span>· Commissioned by Tolgahan Çoğulu</span></li>
+    <li><a href="/en/isler/muzik/besteler/shesh-tar/">Shesh-tar</a> <span>· For guitar in Pythagorean tuning · commissioned by Lilly Afshar</span></li>
+    <li><a href="/en/isler/muzik/besteler/jingle-bells-uc-sesli-kontrpuan/">Jingle Bells — three-voice counterpoint</a> <span>· A new year's gift · a half-minute exercise</span></li>
+    <li><a href="/en/isler/muzik/besteler/karadeniz/">Karadeniz</a> <span>· Originally for orchestra · transcribed at Şefik Kahramankaptan's request · published as a score by Edition Avantus in 2015</span></li>
+    <li><a href="/en/isler/muzik/besteler/shades-of-mediterranean/">Shades of Mediterranean</a> <span>· Commissioned by Allen Rippe · premiered 2005 · on a Mediterranean poem</span></li>
+    <li><a href="/en/isler/muzik/besteler/sultanahmet/">Sultanahmet</a> <span>· For symphony orchestra and Anatolian instruments · MIDI orchestra recording</span></li>
+    <li><a href="/en/isler/muzik/besteler/string-quartet/">String Quartet</a> <span>· String quartet · UofM Graduate Quartet, 2006 · Simona Barbu and her quartet, 2007</span></li>
+    <li><a href="/en/isler/muzik/besteler/cyclic-etudes/">Cyclic Etudes</a> <span>· Semi-generative composition for chamber orchestra</span></li>
+    <li><a href="/en/isler/muzik/besteler/untitled-artist/">Untitled Artist</a> <span>· String orchestra and wall painting</span></li>
+    <li><a href="/en/isler/muzik/besteler/dialogues/">Dialogues</a> <span>· Symphony orchestra and traditional instruments</span></li>
+    <li><a href="/en/isler/muzik/besteler/ask-your-doctor-before-using-it/">Ask Your Doctor Before Using “IT”</a> <span>· Percussion and tape</span></li>
+    <li><a href="/en/isler/muzik/besteler/white-dreams/">White Dreams</a> <span>· String octet</span></li>
+    <li><a href="/en/isler/muzik/besteler/mom-a-spider-came-out-of-my-ear/">Mom! A Spider Came Out of My Ear!</a> <span>· Mixed ensemble</span></li>
+    <li><a href="/en/isler/muzik/besteler/bitter-delight/">Bitter Delight</a> <span>· Mixed ensemble</span></li>
+    <li><a href="/en/isler/muzik/besteler/playin-chant/">Playin’ Chant</a> <span>· Mixed ensemble</span></li>
+    <li><a href="/en/isler/muzik/besteler/eine-kleine-nicht-musik/">Eine Kleine Nicht Musik</a> <span>· Symphony orchestra</span></li>
+    <li><a href="/en/isler/muzik/besteler/a-ship-in-the-stormy-sea/">A Ship in the Stormy Sea</a> <span>· Two pianos and two synthesisers</span></li>
+    <li><a href="/en/isler/muzik/besteler/motorway/">Motorway</a> <span>· Mixed ensemble</span></li>
+    <li><a href="/en/isler/muzik/besteler/minik/">Minik</a> <span>· Piano</span></li>
+    <li><a href="/en/isler/muzik/besteler/duspuk/">Düspük</a> <span>· Symphony orchestra and piano concertino</span></li>
+  </ul>
+  <footer><a href="/isler/muzik/besteler/" hreflang="tr" lang="tr">Türkçe</a></footer>
 </main>
 </body>
 </html>

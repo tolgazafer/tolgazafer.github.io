@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/isler/muzik/besteler/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,16 +35,60 @@ location.replace("/?yol=/isler/muzik/besteler/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">İşler › Müzik</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/isler/">İşler</a> › <a href="/isler/muzik/">Müzik</a></p>
   <h1>Besteler</h1>
   <p class="rol">20 kayıt</p>
   <p>Orkestra, oda müziği ve solo enstrüman için yazdığım eserler; ilk icralarıyla birlikte.</p>
-  <p>33 alt başlık.</p>
-  <p><a href="/?yol=/isler/muzik/besteler/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/isler/muzik/besteler/&amp;dil=tr">Ağaçta aç</a></p>
+  <h2>Alt başlıklar</h2>
+  <ul class="alt">
+    <li><a href="/isler/muzik/besteler/im-wagen-dritter-klasse-ucuncu-mevki/">Im Wagen Dritter Klasse — Üçüncü Mevki</a> <span>· Yaylı topluluk ve elektronik</span></li>
+    <li><a href="/isler/muzik/besteler/a/">A</a> <span>· Senfoni orkestrası için müzikli tiyatro</span></li>
+    <li><a href="/isler/muzik/besteler/chimaera-ritual/">Chimaera Ritual</a> <span>· Senfoni orkestrası ve manyetik bant için yağmur duası</span></li>
+    <li><a href="/isler/muzik/besteler/karpathia/">Karpathia</a></li>
+    <li><a href="/isler/muzik/besteler/adventura/">Adventura</a> <span>· Attila Kadri Şendil, Orhan Ahıskal</span></li>
+    <li><a href="/isler/muzik/besteler/chaopolis/">Chaopolis</a> <span>· Oda müziği · CEC ArtsLink siparişi</span></li>
+    <li><a href="/isler/muzik/besteler/yek/">Yek</a> <span>· Oda müziği</span></li>
+    <li><a href="/isler/muzik/besteler/affordable-escape/">Affordable Escape</a> <span>· Alto saksofon, keman ve piyano için</span></li>
+    <li><a href="/isler/muzik/besteler/golge-selma-ve-golgesi-suite/">Gölge — Selma ve Gölgesi Suite</a></li>
+    <li><a href="/isler/muzik/besteler/mesopotamia-suite/">Mesopotamia Suite</a> <span>· Solo piyano</span></li>
+    <li><a href="/isler/muzik/besteler/crown-dream-of-a-clown/">Crown Dream of a Clown</a> <span>· Solo enstrüman · İstanbul ve Memphis</span></li>
+    <li><a href="/isler/muzik/besteler/thumbnails/">Thumbnails</a> <span>· Solo enstrüman · Jerfi Aji siparişi</span></li>
+    <li><a href="/isler/muzik/besteler/ex-oriente-lux/">Ex Oriente Lux</a> <span>· Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş</span></li>
+    <li><a href="/isler/muzik/besteler/hero-ve-leandros/">Hero ve Leandros</a> <span>· Tolgahan Çoğulu siparişi</span></li>
+    <li><a href="/isler/muzik/besteler/shesh-tar/">Shesh-tar</a> <span>· Pisagor akordunda gitar için · Lilly Afshar siparişi</span></li>
+    <li><a href="/isler/muzik/besteler/jingle-bells-uc-sesli-kontrpuan/">Jingle Bells — üç sesli kontrpuan</a> <span>· Yeni yıl armağanı · yarım dakikalık bir alıştırma</span></li>
+    <li><a href="/isler/muzik/besteler/karadeniz/">Karadeniz</a> <span>· Aslen orkestra için · aktarım Şefik Kahramankaptan'ın isteğiyle · 2015'te Edition Avantus'tan basılı nota</span></li>
+    <li><a href="/isler/muzik/besteler/shades-of-mediterranean/">Shades of Mediterranean</a> <span>· Allen Rippe siparişi · ilk icra 2005 · bir Akdeniz şiiri üzerine</span></li>
+    <li><a href="/isler/muzik/besteler/sultanahmet/">Sultanahmet</a> <span>· Senfoni orkestrası ve sazendeler için · MIDI orkestra kaydı</span></li>
+    <li><a href="/isler/muzik/besteler/string-quartet/">String Quartet</a> <span>· Yaylı dörtlü · UofM Graduate Quartet, 2006 · Simona Barbu ve dörtlüsü, 2007</span></li>
+    <li><a href="/isler/muzik/besteler/cyclic-etudes/">Cyclic Etudes</a> <span>· Oda orkestrası için yarı-üretken beste</span></li>
+    <li><a href="/isler/muzik/besteler/untitled-artist/">Untitled Artist</a> <span>· Yaylı orkestra ve duvar resmi</span></li>
+    <li><a href="/isler/muzik/besteler/dialogues/">Dialogues</a> <span>· Senfoni orkestrası ve geleneksel çalgılar</span></li>
+    <li><a href="/isler/muzik/besteler/ask-your-doctor-before-using-it/">Ask Your Doctor Before Using “IT”</a> <span>· Vurmalı çalgılar ve bant</span></li>
+    <li><a href="/isler/muzik/besteler/white-dreams/">White Dreams</a> <span>· Yaylı oktet</span></li>
+    <li><a href="/isler/muzik/besteler/mom-a-spider-came-out-of-my-ear/">Mom! A Spider Came Out of My Ear!</a> <span>· Karma topluluk</span></li>
+    <li><a href="/isler/muzik/besteler/bitter-delight/">Bitter Delight</a> <span>· Karma topluluk</span></li>
+    <li><a href="/isler/muzik/besteler/playin-chant/">Playin’ Chant</a> <span>· Karma topluluk</span></li>
+    <li><a href="/isler/muzik/besteler/eine-kleine-nicht-musik/">Eine Kleine Nicht Musik</a> <span>· Senfoni orkestrası</span></li>
+    <li><a href="/isler/muzik/besteler/a-ship-in-the-stormy-sea/">A Ship in the Stormy Sea</a> <span>· İki piyano ve iki synthesizer</span></li>
+    <li><a href="/isler/muzik/besteler/motorway/">Motorway</a> <span>· Karma topluluk</span></li>
+    <li><a href="/isler/muzik/besteler/minik/">Minik</a> <span>· Piyano</span></li>
+    <li><a href="/isler/muzik/besteler/duspuk/">Düspük</a> <span>· Senfoni orkestrası ve piyano konçertino</span></li>
+  </ul>
+  <footer><a href="/en/isler/muzik/besteler/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>

@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/evren/likya-dede/eser/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,16 +35,36 @@ location.replace("/?yol=/evren/likya-dede/eser/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">Güçler › Likya Dede</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/evren/">Güçler</a> › <a href="/evren/likya-dede/">Likya Dede</a></p>
   <h1>Eser</h1>
   <p class="rol">9 kayıt</p>
   <p>Senfoni orkestrası, iki anlatıcı ve sâzendeler için danslı hikâye — Karşıtlar Sofrası. Altmış dakika, dokuz bölüm.</p>
-  <p>9 alt başlık.</p>
-  <p><a href="/?yol=/evren/likya-dede/eser/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/evren/likya-dede/eser/&amp;dil=tr">Ağaçta aç</a></p>
+  <h2>Alt başlıklar</h2>
+  <ul class="alt">
+    <li><a href="/evren/likya-dede/eser/ozet/">Özet</a></li>
+    <li><a href="/evren/likya-dede/eser/anadolu-dan-modern-bir-senfonik-masal/">Anadolu'dan modern bir senfonik masal</a> <span>· Albüm hakkında</span></li>
+    <li><a href="/evren/likya-dede/eser/dokuz-bolum/">Dokuz bölüm</a> <span>· Erginlenme töreninin dokuz basamağı</span></li>
+    <li><a href="/evren/likya-dede/eser/zeytin-in-hik-yesi/">Zeytin'in hikâyesi</a></li>
+    <li><a href="/evren/likya-dede/eser/kadro/">Kadro</a></li>
+    <li><a href="/evren/likya-dede/eser/likya-dede-balesi-nden-fragmanlar/">Likya Dede Balesi'nden fragmanlar</a> <span>· Baleden seçilmiş bölümler, kanun ve piyano ikilisi için</span></li>
+    <li><a href="/evren/likya-dede/eser/karsilama/">Karşılama</a> <span>· Likya Dede'den bir bölüm, solo harp için</span></li>
+    <li><a href="/evren/likya-dede/eser/albumu-dinle/">Albümü dinle</a> <span>· Albümün tamamı YouTube'da</span></li>
+    <li><a href="/evren/likya-dede/eser/albumu-dinle-apple-music/">Albümü dinle — Apple Music</a> <span>· 19 Eylül 2025'te çıktı · CT Music Productions</span></li>
+  </ul>
+  <footer><a href="/en/evren/likya-dede/eser/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>

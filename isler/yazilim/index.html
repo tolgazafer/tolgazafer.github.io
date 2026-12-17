@@ -16,17 +16,6 @@
 <meta property="og:image" content="https://www.tolgazaferozdemir.com/site/assets/img/portre/tolga-1.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* Bu sayfa taranabilsin diye var; okuyan bir insansa ağaca gitsin ve
-   kart orada açılsın. Yönlendirici adresi yeniden temiz yola çeviriyor.
-   İngilizce sayfalar ?dil=en de taşıyor: arama motorundan İngilizce
-   sayfaya düşen okuyucu ağacı da İngilizce bulsun.
-   DİKKAT: burası <script>, yani karakter referansları ÇÖZÜLMEZ — ayıraç
-   ham & olmak zorunda. &amp; yazılırsa adrese harfiyen girer, parametrenin
-   adı "amp;dil" olur ve dil hiç okunmaz. Aşağıdaki <a href> ise HTML
-   özniteliği: orada &amp; doğru olan. */
-location.replace("/?yol=/isler/yazilim/&dil=tr");
-</script>
 <style>
   :root{ --paper:#EFE7DA; --ink:#2A2622; --ink-soft:#2A2622CC; --sun:#C08A3E; }
   @media (prefers-color-scheme: dark){
@@ -46,16 +35,41 @@ location.replace("/?yol=/isler/yazilim/&dil=tr");
   li{margin-bottom:.35rem}
   a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
   a:hover{opacity:.75}
+  .trail a{color:var(--ink-soft);border-bottom-color:transparent}
+  .trail a:hover{border-bottom-color:currentColor}
+  .cta{display:inline-block;margin:.4rem 0 1.6rem;padding:.55rem 1.1rem;border:1px solid var(--sun);
+       border-radius:999px;font-weight:600}
+  .cta:hover{background:var(--sun);color:var(--paper);opacity:1}
+  h2{font-size:1rem;font-weight:600;margin:1.4rem 0 .5rem}
+  .alt li span{color:var(--ink-soft);font-size:.9rem}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--ink-soft);font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
 <main>
-  <p class="trail">İşler</p>
+  <p class="trail"><a href="/">Tolga Zafer Özdemir</a> › <a href="/isler/">İşler</a></p>
   <h1>Yazılım</h1>
   <p class="rol">8 kayıt</p>
   <p>2022'den beri Native Instruments'ta tasarladığım müzik üretim araçları. Karmaşık müzik teorisini kullanılabilir etkileşime çevirmek.</p>
-  <p>14 alt başlık.</p>
-  <p><a href="/?yol=/isler/yazilim/&amp;dil=tr">Ağaçta aç</a></p>
+  <p><a class="cta" href="/?yol=/isler/yazilim/&amp;dil=tr">Ağaçta aç</a></p>
+  <h2>Alt başlıklar</h2>
+  <ul class="alt">
+    <li><a href="/isler/yazilim/moments-vocal-clouds/">Moments — Vocal Clouds</a> <span>· Ürün tasarımı, MIDI dizileme</span></li>
+    <li><a href="/isler/yazilim/kontakt-factory-tools/">Kontakt Factory Tools</a> <span>· Armonik motor kurulumu, arayüz ve kullanıcı deneyimi tasarımı</span></li>
+    <li><a href="/isler/yazilim/patterns-tool/">Patterns Tool</a> <span>· Ürün tasarımı, MIDI</span></li>
+    <li><a href="/isler/yazilim/claire-avant/">Claire: Avant</a> <span>· Arayüz ve kullanıcı deneyimi tasarımı</span></li>
+    <li><a href="/isler/yazilim/electric-keys-tines-duo/">Electric Keys — Tines Duo</a> <span>· Ürün tasarımı</span></li>
+    <li><a href="/isler/yazilim/electric-keys-reeds-duo/">Electric Keys — Reeds Duo</a> <span>· Ürün tasarımı</span></li>
+    <li><a href="/isler/yazilim/definitive-electric-keys-collection/">Definitive Electric Keys Collection</a> <span>· Ürün ve kullanıcı deneyimi tasarımı</span></li>
+    <li><a href="/isler/yazilim/jacob-collier-audience-choir/">Jacob Collier Audience Choir</a> <span>· Jacob Collier'ın seyircisini bir enstrümana çevirdi. Djesse turnesinde 22 şehirde, 22 konserde kaydedilen kalabalık sesleri çalınabilir bir enstrümana dönüştü.</span></li>
+    <li><a href="/isler/yazilim/action-woodwinds/">Action Woodwinds</a> <span>· Armonik motoru tasarladım ve yazdım</span></li>
+    <li><a href="/isler/yazilim/action-strings-2/">Action Strings 2</a> <span>· 2.2 güncellemesinin armonik motoru — Scaler</span></li>
+    <li><a href="/isler/yazilim/phrase-tool/">Phrase Tool</a> <span>· Ürün tasarımı</span></li>
+    <li><a href="/isler/yazilim/chords-tool/">Chords Tool</a> <span>· Ürün tasarımı, akor adlandırma mantığı</span></li>
+    <li><a href="/isler/yazilim/claire/">Claire</a> <span>· Ürün tasarımı</span></li>
+    <li><a href="/isler/yazilim/alicia-s-electric-keys/">Alicia's Electric Keys</a> <span>· Ürün tasarımı</span></li>
+  </ul>
+  <footer><a href="/en/isler/yazilim/" hreflang="en" lang="en">English</a></footer>
 </main>
 </body>
 </html>
