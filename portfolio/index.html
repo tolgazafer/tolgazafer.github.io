@@ -40,6 +40,12 @@
   içeriye ve dışarıya güneşin karşı yönünde gölge düşürüyor. Güneş alçaldıkça
   gölge uzuyor; gölgede kalan kubbelerde yansıma sönüyor.
 
+  Roller: aynı sayfa üç portfolyoyu da gösteriyor (besteci, eğitimci,
+  yazılımcı). Yerelde ?p=composer|educator|developer, yayında
+  /portfolio/composer/ vb. Başlık ve özetler #roller içinde (yayin betiği de
+  oradan okuyor), işlerin seçimi ROLLER tablosunda. Rol yoksa on iki işlik
+  kısa portfolyo.
+
   Pano kapanınca oynatıcı kaldırılıyor: ses kesilir. Pano açıkken köpüğün
   sesi kısılıyor, kapanınca geri geliyor.
 -->
@@ -75,6 +81,10 @@
   .sol-ust .geri{display:inline-block;margin-top:.55em;font-size:.74rem;letter-spacing:.06em;color:var(--ink-soft);
                  text-decoration:none;border-bottom:1px solid var(--rule)}
   .sol-ust .geri:hover{color:var(--ink);border-color:var(--ink)}
+  .roller{display:flex;flex-wrap:wrap;gap:.3em 1em;margin-top:.9em;font-size:.78rem}
+  .roller a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding:.15em 0}
+  .roller a:hover{color:var(--ink);border-color:var(--rule)}
+  .roller a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
   .sag-ust{right:clamp(16px,3vw,36px);top:clamp(14px,3vw,32px);display:flex;flex-direction:column;align-items:flex-end;gap:.45em}
   .chip{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.38em .9em;border-radius:99px;
         border:1px solid var(--rule);transition:border-color .2s,background .2s,color .2s}
@@ -130,6 +140,7 @@
              transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
   .sahne{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:22px 22px 0 0;overflow:hidden}
   .sahne.tri{aspect-ratio:auto;height:min(68vh,640px);background:#0b1622}
+  .sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .sahne iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .yazi{position:relative;padding:22px 26px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px 32px}
   .yazi h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.01em;margin-bottom:.3em}
@@ -166,19 +177,15 @@
 <canvas id="film" aria-hidden="true"></canvas>
 
 <div class="kose sol-ust">
-  <div class="kicker">Short portfolio</div>
+  <div class="kicker" id="rolKicker">Short portfolio</div>
   <h1>Tolga Zafer Özdemir</h1>
-  <div class="role">Composer, music technologist and product designer</div>
-  <p class="hint">Twelve works. Choose one to play.</p>
+  <div class="role" id="rolRol">Composer, music technologist and product designer</div>
+  <p class="hint" id="rolNot">Twelve works. Choose one to play.</p>
+  <nav class="roller" id="rolNav" aria-label="Portfolios"></nav>
   <a class="geri" href="https://www.tolgazaferozdemir.com/">← Back to the full website</a>
 </div>
 
-<nav class="kose sag-ust" aria-label="Sections">
-  <button class="chip" data-cat="albums" aria-pressed="false">Albums</button>
-  <button class="chip" data-cat="software" aria-pressed="false">Music software</button>
-  <button class="chip" data-cat="live" aria-pressed="false">Live composing</button>
-  <button class="chip" data-cat="inv" aria-pressed="false">Inventions</button>
-</nav>
+<nav class="kose sag-ust" id="bolumler" aria-label="Sections"></nav>
 
 <div class="kose sol-alt">
   <span>London</span>
@@ -207,15 +214,31 @@
   </div>
 </section>
 
+<script type="application/json" id="roller">
+{
+  "composer": {"menu":"Composer","title":"Composer portfolio · Tolga Zafer Özdemir",
+    "desc":"Albums, concert works, stage and film music and arrangements by composer Tolga Zafer Özdemir.",
+    "role":"Composer of orchestral, chamber, stage and film music","note":"Choose a work to play."},
+  "educator": {"menu":"Educator","title":"Educator portfolio · Tolga Zafer Özdemir",
+    "desc":"University teaching, open lessons, harmonic analyses and music theory by Tolga Zafer Özdemir.",
+    "role":"Educator in harmony, composition and music technology","note":"Choose one to open."},
+  "developer": {"menu":"Software developer","title":"Software developer portfolio · Tolga Zafer Özdemir",
+    "desc":"Harmony engines, Kontakt instruments and music software experiments by Tolga Zafer Özdemir.",
+    "role":"Software developer and product designer for music","note":"Max/MSP, Max for Live, KSP, Java. Choose one to play."}
+}
+</script>
 <script>
 (() => {
   'use strict';
   const AZ_HAREKET = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ═══ İçerik — portfolio.html ile aynı ═══ */
-  const KAT = { albums:'Albums', software:'Music software', live:'Live composing', inv:'Inventions' };
+  const KAT = { albums:'Albums', software:'Music software', live:'Live composing', inv:'Inventions',
+    concert:'Concert works', stage:'Stage and film', arr:'Arrangements',
+    teach:'Teaching', lesson:'Lessons and talks', analysis:'Analyses', theory:'Theory',
+    engine:'Harmony engines', product:'Instruments', lab:'Experiments' };
   const yt = id => 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
-  const ISLER = [
+  const KISA = [
     { kat:'albums', w:1.25, ad:'Likya Dede', rozet:'2025', meta:'Album · Composer and producer',
       img:'../site/assets/img/likya-album/kapak.jpg', kind:'yt-list', id:'OLAK5uy_lCM8eWcSE_WiKT0tGZtjE4oZfzJuKKz90',
       desc:'A musical fairy tale for symphony orchestra and traditional instrumentalists, originally commissioned by Antalya State Opera and Ballet. The album was completed through remote online recording sessions, bringing together 248 channels of recorded parts, and was produced as an open-source community project.' },
@@ -256,6 +279,125 @@
       img:yt('i75By4g8C4U'), kind:'yt', id:'i75By4g8C4U',
       desc:'Live harmonic scaling with a string orchestra.' }
   ];
+
+  /* ═══ Roller ═══
+     k(ad, bölüm): kısa portfolyodaki işi, başka bir bölüm adıyla tekrar kullanır. */
+  const k = (ad, kat, ek) => Object.assign({}, KISA.find(x => x.ad === ad), { kat }, ek);
+  const v = (kat, w, ad, id, rozet, meta, desc, ad2) => ({ kat, w, ad, ad2, id, rozet, meta, desc, img:yt(id), kind:'yt' });
+  const ROLLER = {
+    composer: () => [
+      k('Likya Dede', 'albums'),
+      k('Acoustic Works', 'albums'),
+      k('Im Wagen Dritter Klasse', 'concert'),
+      v('concert', 1.05, 'Karpathia', 'trf4TSxD4nY', '2006', 'Alto saxophone and wind ensemble',
+        'Commissioned by Allen Rippe and first performed by the University of Memphis Wind Ensemble under Kraig Alan Williams.'),
+      v('concert', 0.95, 'Cyclic Etudes', 'il4ML1lS0Sk', '2010–2020', 'Semi-generative work for chamber orchestra',
+        'From a series of generative performances developed with Tritonet. This recording is the woodwinds.'),
+      v('concert', 0.9, 'Shesh-tar', 'c95pBvz84jE', 'Commission', 'Guitar in Pythagorean tuning · From the album Atlas',
+        'Commissioned by Lilly Afshar. Performed by Tolgahan Çoğulu on microtonal guitar.'),
+      v('stage', 1.0, 'Selma ve Gölgesi', 'Up6z_0RqGTw', 'Film', 'Film score · Mehmet Güreli',
+        "Music for the film adapted from Peyami Safa's novel. This is the trailer."),
+      v('stage', 0.95, 'Artık Bir Davan Var', 'n4PywPFI7Ow', 'Theatre', 'Musical theatre · Commissioned by BGST',
+        "Music for BGST Tiyatro's production based on Kafka's The Trial. This is the trailer."),
+      v('stage', 0.85, 'Six Nineteen', '_-RL5hbDBEw', 'Dance', 'Contemporary dance · MDT Istanbul',
+        'Music for a choreography by Ebru Cansız.'),
+      v('stage', 0.8, 'Zeynebe', 'NObkFnCvfnQ', 'Theatre', 'Composer and performer',
+        'Original theatre music, also released as a single.'),
+      v('arr', 0.95, 'Andel Cello Concerto', 'eQT23N389_Q', '2009–2010', 'Orchestration · Commissioned by Cihat Aşkın',
+        "Orchestration of Necip Celal Andel's concerto, with Cihat Aşkın, Burak Tüzün and Rahşan Apay, and the Eskişehir and Çukurova symphony orchestras.", 'Necip Celal Andel, Cello Concerto'),
+      v('arr', 0.9, 'Davet', '6KUylx_RszY', 'Arrangement', 'Bass trombone and wind orchestra · Nederlands Blazers Ensemble',
+        "Arrangement of Atilla Özdemiroğlu's piece for the Nederlands Blazers Ensemble."),
+      k('2+1 Sounds From The Bridge', 'live')
+    ],
+    educator: () => [
+      { kat:'teach', w:1.3, ad:'Istanbul Bilgi University', rozet:'2009–2021', meta:'Associate Professor',
+        img:'../site/assets/img/luka/2022-07-02-1.jpg', kind:'img',
+        desc:'Taught composition, harmony, orchestration, music technology and production. Also taught at Point Blank Music School in London, Akdeniz University and the University of Memphis. The photo is from the music department office in 2014, with the first sounding Tritonet.' },
+      { kat:'teach', w:1.05, ad:'Sound and the Circle of Fifths', rozet:'2018', meta:'Class',
+        img:'../site/assets/img/tritonet/2018-04-26-1.jpg', kind:'img',
+        desc:'A class on vibration, wave theory and sound as a pressure wave, linked to the musical alphabet through the circle of fifths.' },
+      { kat:'teach', w:1.1, ad:'SOAS University of London', rozet:'2019', meta:'Talk on Tritonet',
+        img:'../site/assets/img/tritonet/2019-03-25-1.jpg', kind:'img',
+        desc:'Talks and seminars have also taken place at the Conservatorium van Amsterdam, the University of Oxford, IPEM at the University of Ghent, Kingston University, the University of Surrey and MIAM in Istanbul.' },
+      v('lesson', 1.0, 'Open Lesson 1', 'XIImhhq_mFI', 'Open lesson', 'YouTube · In Turkish',
+        'A free introduction to music theory.', 'Open Lesson 1: Introduction to Music Theory'),
+      v('lesson', 0.95, 'Prodüksiyon Kafaları #9', 'l2Gxe0i_9-I', '2025', 'Interview with Gerçek Dorman · In Turkish',
+        'A two-hour live stream on understanding chords and harmony.'),
+      v('lesson', 0.95, 'Tritonet, explained', 'W8ZkGnzg6dE', 'Talk', "One hour on Cem Tuncer's channel",
+        'A guided introduction to Tritonet and the ideas behind it.'),
+      v('lesson', 0.8, 'Yaşam Okulu Talks', 'WuCF-ZZsEAs', '2020', 'Çamtepe Ecological Life Centre · In Turkish',
+        'A conversation on the Schumann resonance and being in tune with the planet, moderated by Güneşin Aydemir.'),
+      k('Bach, Prelude in C', 'analysis', { w:0.95, rozet:'2020', meta:'Real-time analysis' }),
+      v('analysis', 0.95, 'Giant Steps', 'O0DoHyeYr0E', '2019', 'Harmonic analysis · John Coltrane',
+        "Coltrane's harmonic motion, made visible.", 'Harmonic Analysis of Giant Steps'),
+      v('analysis', 0.85, 'Moonlight Sonata', 'UDjq6-sCVA8', '2017', 'Harmonic analysis · Beethoven',
+        "A harmonic analysis of Beethoven's Moonlight Sonata.", 'Harmonic Analysis of the Moonlight Sonata'),
+      v('analysis', 0.85, 'The Solar System', 'iKnBxd8tjWg', '2018', 'Harmonic analysis · NASA recordings',
+        "Finding harmony in NASA's recordings of the planets.", 'Harmonic Analysis of the Solar System'),
+      { kat:'theory', w:1.1, ad:'The Tritonet Approach to Music Theory', rozet:'Book', meta:'Cambridge Scholars Publishing, 2018',
+        link:'https://www.tritonetcalculator.com/', img:'../site/assets/img/kitaplar/tritonet-en.jpg', kind:'img',
+        desc:'A theoretical and practical framework for harmonic navigation based on the circle of fifths. A Turkish edition was published by Pan in 2017.' },
+      v('theory', 0.85, 'Ellipse of Fifths', 'FhljcXtzQRo', 'Theory', 'Video',
+        'Opening the circle of fifths into an ellipse.'),
+      v('theory', 0.8, 'Symmetrical Jazz Scales', 'Mhkrg99Ik9M', 'Theory', 'Video',
+        'Symmetrical scales used in jazz.')
+    ],
+    developer: () => [
+      k('Tritonet', 'engine'),
+      k('Kontakt Tools', 'engine', { w:1.1 }),
+      k('Action Woodwinds', 'engine', { w:0.95 }),
+      v('engine', 0.9, 'Action Strings 2', '8jIs99M4KtA', 'Native Instruments', 'With Sonuscore · Harmonic engine',
+        'The harmonic engine behind the 2.2 update.'),
+      v('engine', 0.9, 'Tritonet Engine', 'KANRD3r155g', '2017', 'Creator',
+        'An early recording of the Tritonet engine at work.'),
+      v('engine', 0.8, 'Voice Leading Test Drive', '-zMbLXx336E', '2018', 'Tritonet',
+        "Trying out Tritonet's voice leading.", 'Tritonet Voiceleading Test Drive'),
+      k('Jacob Collier Audience Choir', 'product', { w:1.1 }),
+      k('Moments: Vocal Clouds', 'product', { w:0.95 }),
+      v('product', 0.9, 'Claire: Avant', 'SFN8pYUfZgk', 'Native Instruments', '2024–2025 · Interface and user experience design',
+        'An experimental grand piano for Kontakt.'),
+      k('Live Scaling', 'lab', { w:0.9 }),
+      k('Bach, Prelude in C', 'lab', { w:0.9 }),
+      v('lab', 0.85, 'DDSP, Sting, Tritonet', 'HdIwMmv4u5g', 'Experiment', '2022–2026',
+        'An experiment that brings DDSP together with Tritonet.'),
+      v('lab', 0.8, 'Five Fingers MPE', 'L-8cCp1nPZc', 'Experiment', '2022–2026',
+        'An experiment in playing with MPE.', 'Five Fingers MPE Experiment')
+    ]
+  };
+  const ROL_BILGI = JSON.parse(document.getElementById('roller').textContent);
+  const ROL = (() => {
+    const p = new URLSearchParams(location.search).get('p') ||
+              (location.pathname.match(/\/portfolio\/([a-z]+)/) || [])[1];
+    return Object.prototype.hasOwnProperty.call(ROLLER, p) ? p : null;
+  })();
+  const ISLER = ROL ? ROLLER[ROL]() : KISA;
+
+  /* Başlık, bölüm düğmeleri ve portfolyolar arası geçiş. Düzen ölçülmeden önce. */
+  (() => {
+    if (ROL){
+      const b = ROL_BILGI[ROL];
+      document.title = b.title;
+      document.getElementById('rolKicker').textContent = b.menu + ' portfolio';
+      document.getElementById('rolRol').textContent = b.role;
+      document.getElementById('rolNot').textContent = b.note;
+    }
+    const kap = document.getElementById('bolumler');
+    [...new Set(ISLER.map(is => is.kat))].forEach(kat => {
+      const b = document.createElement('button');
+      b.className = 'chip'; b.dataset.cat = kat; b.textContent = KAT[kat];
+      b.setAttribute('aria-pressed', 'false');
+      kap.appendChild(b);
+    });
+    const yayinda = /^\/portfolio(\/|$)/.test(location.pathname);
+    const nav = document.getElementById('rolNav');
+    [[null, 'Overview'], ...Object.keys(ROL_BILGI).map(r => [r, ROL_BILGI[r].menu])].forEach(([r, ad]) => {
+      const a = document.createElement('a');
+      a.textContent = ad;
+      a.href = yayinda ? '/portfolio/' + (r ? r + '/' : '') : location.pathname + (r ? '?p=' + r : '');
+      if (r === ROL) a.setAttribute('aria-current', 'page');
+      nav.appendChild(a);
+    });
+  })();
 
   function adres(kind, id){
     if (kind === 'yt')      return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
@@ -441,7 +583,7 @@
     el.className = 'b' + (is.poster ? ' poster' : '');
     el.setAttribute('role', 'listitem');
     el.tabIndex = 0;
-    el.setAttribute('aria-label', (is.ad2 || is.ad) + ', ' + KAT[is.kat] + '. Press Enter to play.');
+    el.setAttribute('aria-label', (is.ad2 || is.ad) + ', ' + KAT[is.kat] + '. Press Enter to open.');
     el.innerHTML = '<div class="yuz"><img alt="" draggable="false"><div class="kubbe"></div></div><div class="ad"></div>';
     const img = el.querySelector('img');
     img.src = is.img;
@@ -846,8 +988,10 @@
   function ac_(d){
     const is = d.is;
     sahne.innerHTML = '';
-    const f = document.createElement('iframe');
-    f.src = adres(is.kind, is.id);
+    const resim = is.kind === 'img';
+    const f = document.createElement(resim ? 'img' : 'iframe');
+    f.src = resim ? is.img : adres(is.kind, is.id);
+    if (resim) f.alt = is.ad2 || is.ad;
     f.title = is.ad2 || is.ad;
     f.allow = is.kind === 'tritonet' ? 'midi; autoplay; fullscreen'
                                      : 'autoplay; encrypted-media; fullscreen; picture-in-picture';
@@ -881,7 +1025,7 @@
     pano.classList.add('acik');
     perde.classList.add('acik');
     acikDugum = d;
-    kisik = true; seviyeyiAyarla(1.2);       // video çalarken köpük susar
+    if (!resim){ kisik = true; seviyeyiAyarla(1.2); }   // video çalarken köpük susar
     document.getElementById('panoKapat').focus({ preventScroll:true });
   }
 

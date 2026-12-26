@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Letters to Luka</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a0d15;color:#fff3d2;
+    font-family:"Helvetica Neue",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  #ucus{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+  #ucus canvas{display:block;width:100%;height:100%}
+  .hud{position:absolute;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+  #sayac{left:26px;top:22px;font-size:13px;letter-spacing:.04em;color:#c9d6e8}
+  #sayac b{color:#fff3d2;font-size:18px;font-weight:600}
+  #konum{right:26px;top:18px;text-align:right}
+  #konum b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+  #konum span{display:block;margin-top:3px;font-size:13px;color:#9fc0e6}
+  #hiz{left:26px;bottom:62px;font-variant-numeric:tabular-nums}
+  #hiz b{font-size:30px;font-weight:600}
+  #hiz b i{font-style:normal;font-size:17px;font-weight:400;margin-left:4px;color:#c9d6e8}
+  #hiz span{display:block;font-size:12.5px;color:#9fc0e6}
+  #ipucu{left:50%;bottom:74px;transform:translateX(-50%);display:flex;gap:18px;white-space:nowrap;
+    padding:11px 18px;border-radius:12px;background:rgba(10,14,24,.72);font-size:13px;color:#dfe8f5;transition:opacity .8s}
+  #ipucu.sonuk{opacity:0}
+  kbd{font:inherit;font-weight:600;color:#16171a;background:#fff3d2;border-radius:5px;padding:1px 7px;margin-right:4px}
+  #haber{left:50%;top:22%;transform:translateX(-50%);font-size:17px;color:#fff3d2;opacity:0;transition:opacity .5s;text-align:center;width:max-content;max-width:88vw}
+  #haber.on{opacity:1}
+  #serit{position:absolute;left:26px;right:26px;bottom:16px;height:34px;cursor:pointer}
+  #serit canvas{width:100%;height:100%}
+  #don{position:absolute;right:26px;bottom:62px;font:inherit;font-size:13px;color:#dfe8f5;cursor:pointer;
+    background:rgba(10,14,24,.72);border:1px solid rgba(160,200,245,.3);border-radius:999px;padding:9px 16px}
+  .dokun{display:none}
+  #cubuk{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:2px solid rgba(160,200,245,.45);
+    background:rgba(10,14,24,.28);pointer-events:none;opacity:0;transition:opacity .15s}
+  #cubuk.on{opacity:1}
+  #cubuk i{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:rgba(255,243,210,.85)}
+  @media (hover:none),(pointer:coarse){
+    #ucus{--sol:max(18px,env(safe-area-inset-left));--sag:max(18px,env(safe-area-inset-right));--alt:env(safe-area-inset-bottom,0px);--ust:env(safe-area-inset-top,0px);
+      -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+    .klavye{display:none}
+    #sayac{left:var(--sol);top:calc(14px + var(--ust))} #konum{right:var(--sag);top:calc(12px + var(--ust))} #konum b{font-size:18px}
+    #hiz{left:var(--sol);bottom:calc(56px + var(--alt))} #hiz b{font-size:22px}
+    #serit{left:var(--sol);right:var(--sag);bottom:calc(10px + var(--alt))}
+    #ipucu{bottom:auto;top:calc(150px + var(--ust));width:max-content;max-width:84vw;flex-direction:column;gap:6px;white-space:normal;text-align:center}
+    .dokun,#don{display:grid;place-items:center;position:absolute;padding:0;border-radius:50%;font:inherit;font-weight:600;color:#fff3d2;
+      background:rgba(10,14,24,.6);border:2px solid rgba(160,200,245,.45);touch-action:none;user-select:none;-webkit-user-select:none}
+    .dokun.on{background:rgba(255,224,138,.9);color:#16171a}
+    #gaz{right:var(--sag);bottom:calc(64px + var(--alt));width:104px;height:104px;font-size:17px;border-color:#ffe08a}
+    #fren{right:calc(var(--sag) + 116px);bottom:calc(60px + var(--alt));width:68px;height:68px;font-size:14px}
+    #don{right:calc(var(--sag) + 18px);bottom:calc(180px + var(--alt));width:68px;height:68px;font-size:14px}
+  }
+  @media (min-width:0) and (hover:hover) and (pointer:fine){.dokunma{display:none}}
+  #kart{position:absolute;inset:0;display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;
+    transition:opacity .28s,visibility 0s .28s;background:radial-gradient(rgba(10,13,21,.35),rgba(10,13,21,.82));z-index:5}
+  #kart.on{opacity:1;visibility:visible;transition:opacity .28s}
+  #kart article{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);width:min(1060px,100%);max-height:min(640px,100%);
+    background:#f0e8da;color:#26221d;border-radius:14px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);
+    transform:scale(.94);transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+  #kart.on article{transform:none}
+  #kart article.yazisiz{grid-template-columns:1fr;width:min(860px,100%)}
+  #kart article.medyasiz{grid-template-columns:1fr;width:min(620px,100%)}
+  #medya{background:#12141a;display:grid;place-items:center;min-height:0;min-width:0}
+  #govde,#medya{max-height:min(640px,calc(100vh - 56px))}
+  #medya img,#medya video{display:block;max-width:100%;max-height:min(640px,calc(100vh - 56px));object-fit:contain}
+  #medya iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+  #medya.dikey iframe{width:auto;height:min(620px,calc(100vh - 60px));aspect-ratio:9/16}
+  .medyasiz #medya{display:none}
+  #govde{display:flex;flex-direction:column;min-height:0;padding:24px 26px 20px}
+  #govde h2{margin:0 0 3px;font-size:21px;line-height:1.25;font-weight:600;text-wrap:balance}
+  #govde .alt{margin:0 0 14px;font-size:13px;color:#6b6255}
+  #metin{flex:1 1 auto;min-height:0;overflow:auto;margin:0;font-size:15.5px;line-height:1.6;white-space:pre-line}
+  #govde footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+  #govde a,#govde button{font:inherit;font-size:14px;border-radius:999px;padding:9px 17px;cursor:pointer;text-decoration:none}
+  #govde button{background:#26221d;color:#f0e8da;border:1px solid #26221d}
+  #govde a{color:#26221d;border:1px solid #a89c88}
+  #govde [hidden]{display:none}
+  #govde #asil{background:none;color:#26221d;border-color:#a89c88}
+  button:focus-visible,a:focus-visible,#serit:focus-visible{outline:3px solid #6f9fd0;outline-offset:2px}
+  @media (max-width:760px){
+    #kart{padding:12px}
+    #kart article{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);max-height:100%}
+    #medya{max-height:52vh} #govde{max-height:calc(100vh - 24px - 40vh)}
+    #medya img,#medya video{max-height:38vh}
+    #medya.dikey iframe{height:52vh}
+    #konum b{font-size:18px}
+  }
+  #tur{left:50%;top:18px;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .4s;min-width:220px}
+  #tur.on{opacity:1}
+  #tur b{display:block;font-size:40px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+  #tur span{display:block;margin-top:2px;font-size:14px;color:#ffe08a;font-variant-numeric:tabular-nums}
+  #tur i{display:block;height:4px;margin:8px auto 0;width:180px;border-radius:2px;background:rgba(160,200,245,.22);overflow:hidden}
+  #tur i u{display:block;height:100%;background:#ffe08a;transform-origin:left}
+  .arti{position:absolute;pointer-events:none;font-size:26px;font-weight:700;color:#ffe08a;text-shadow:0 1px 10px rgba(0,0,0,.8);
+    transform:translate(-50%,-50%);animation:arti .9s ease-out forwards}
+  @keyframes arti{to{transform:translate(-50%,-150%);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.arti{animation-duration:.5s}}
+  @media (max-height:480px){#ipucu{top:calc(54px + env(safe-area-inset-top,0px))!important;font-size:12.5px;padding:8px 14px} #tur b{font-size:28px} #tur{top:10px}}
+  @media (max-width:1240px) and (hover:hover) and (pointer:fine){#ipucu{bottom:122px}}
+  @media (max-width:430px){#konum b{font-size:15px!important} #konum span{font-size:12px}}
+  .arti.carpti{color:#ff8d78}
+  .arti.uzak{font-size:17px;color:#c9d6e8}
+  @media (max-width:760px){#tur{top:calc(78px + env(safe-area-inset-top,0px))} #tur b{font-size:32px} #haber{top:27%}}
+  #metin[lang=tr]{color:#4a443a}
+  #hata{position:absolute;inset:0;display:none;place-items:center;padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<div id="ucus">
+  <canvas id="tuval"></canvas>
+  <p class="hud" id="sayac" style="margin:0"><b>0</b> / <span></span> opened<em id="enIyi" style="font-style:normal"></em></p>
+  <div class="hud" id="konum"><b></b><span></span></div>
+  <div class="hud" id="hiz"><b></b><span></span></div>
+  <div class="hud" id="haber" role="status"></div>
+  <div class="hud" id="tur"><b>0</b><span></span><i><u></u></i></div>
+  <div class="hud" id="ipucu">
+    <span class="klavye"><kbd>← ↑ ↓ →</kbd>Steer</span>
+    <span class="klavye"><kbd>Space</kbd>Boost: skim past pictures to score</span>
+    <span class="klavye"><kbd>Shift</kbd>Stop</span>
+    <span class="klavye"><kbd>R</kbd>Turn around</span>
+    <span class="dokunma">Drag anywhere to steer</span>
+    <span class="dokunma">Hold Boost and skim past pictures to score</span>
+    <span>Without boost, fly into one to open it</span>
+  </div>
+  <button id="don" type="button" aria-label="Turn around"><span class="klavye">Turn around</span><span class="dokunma">Turn</span></button>
+  <button class="dokun" id="gaz" type="button">Boost</button>
+  <button class="dokun" id="fren" type="button">Stop</button>
+  <div id="cubuk"><i></i></div>
+  <div id="serit" role="slider" tabindex="-1" aria-label="Timeline: click to jump to a year"><canvas></canvas></div>
+  <div id="kart" role="dialog" aria-modal="true" aria-labelledby="baslik">
+    <article>
+      <div id="medya"></div>
+      <div id="govde">
+        <h2 id="baslik"></h2><p class="alt"></p><p id="metin"></p>
+        <footer><button type="button" id="kapat">Back to flight</button><button type="button" id="asil" hidden></button><a target="_blank" rel="noopener" hidden></a></footer>
+      </div>
+    </article>
+  </div>
+  <div id="hata"></div>
+</div>
+<!-- Mektupların İngilizceleri: kimlik → metin. Mektupların kendisi burada DEĞİL,
+     ana sayfadaki #luka-veri ve #luka-video içinde. İngilizcesi olmayan mektup aslıyla görünür. -->
+<script type="application/json" id="ingilizce">{
+"2019-05-23": "Has a lot to go. I am working on a receiver. Native module Scale works very good, but controlling 32 of them on an audio rate boosts up the CPU. This version requires almost none, also it will have a built-in OSC receiver, which means you can play with your friends on a same network.\nPS: I have not put the new graphics yet.",
+"2019-05-29": "Audio tuning by using Autotune, connected to Tritonet, which made it possible to change the tuning of the speech or singing according to the chosen tonality.\nResource audios: Dengbej Abdurrahman, Nazım Hikmet, Egyptian Hymn.\nI have posted this before, but I think it is worth repost.",
+"2019-06-04": "Letters to Luka: For a month I kept wondering what to do. First I decided to truly start from scratch; I even changed the whole system, wrote new modules and made a version that hardly tires the computer at all. But the thing we call music is synchronisation, and it demands that I use time properly. While I was trying not to tire the computer, the messages began to lag and stopped arriving on time. So I decided to carry on with the older version I had made before, the one that runs very fast (at audio rate) but wears the computer out. Along the way I couldn't resist changing its colours, and the code looks tidier now too (the old one is the grey one).\nThere was a feature I had wanted to add for a long time: the ability to analyse. I know I have stepped into a very delicate place, because so far nobody has made a decent example of it. The other hard part is that the computer sometimes has to take the initiative and decide, so I am getting mixed up in artificial intelligence as well. If I can pull this off, I will be able to play it any music I want and distil its harmony. It will become a truly indispensable tool, both for learning harmony and for production.\nBy day I work for your present, by night for your future, my son.\nSweet dreams.",
+"2019-06-06": "I am having another day of my life which I will look later with an admiration of a work. I am building the entire library by hand, one by one, reached 200 in two days, hope to finish tomorrow. Now I finally can see what a scale would consist of in terms of correct note names.\nJust out of curiosity, I have put Eb Composite II Mode 4. Before I could only see the scale notes from the Tritonet but it was hard to follow sometimes. You can tell from the schema that the center of the mode has less gravity, located on the intersection of Locrian and Aeolian. Although, the existence of two pairs of dual tones makes it quite stable.",
+"2019-06-13": "Update: There are over 300 scales on the library and I was always having difficulty to reach them all with a consciousness. Now all of them are classified according to their tritone position, which means now you can travel inside the natural mode and reach to the similar modes who shares the same tritone.",
+"2019-06-14": "Sadly I can't share sea, sand and sun with you all. What I enjoy most is sharing the adventure I am living inside myself. There is a long process ahead; the first goal is to be reunited with Luka (he has gone to Romania for a month). Knowing he is there is a heavy load, and it pushes me to work harder and to finally reach the starting line.\nI know most of you scroll past without reading, and you're right to: endless pictures of a thing nobody can quite tell the purpose of, some of them downright pornographic to people who write software :) What I want to share is the thrill of achieving something in a field I was never trained in. And even if not with you, I put it here so that Luka can read it one day :) That's it for tonight. The wheels still need balancing and aligning, but they have started to turn :)",
+"2019-06-14-2": "Leds ✓ 😎",
+"2019-06-18": "Crystal Scales are done too ✓ Now it needs little maintenance. Next mission is to install Horizon.",
+"2019-06-18-2": "Fine tuning done ✓ 🐰🐔🐶 Time for crystal scale implementation.",
+"2019-06-19": "I don't know what effect it has on you, but I am having a lot of fun making it. The LEDs on the crystal side are done; the fancier ones don't work yet, but I couldn't help sharing this too :) Forgive the computer's crackling and popping, I have been stomping on it for 8 years and only now has it begun to complain.\nLet me be political for once. In honour of the meaning and importance of this Sunday, here is Charlie Chaplin: I do not want to be an emperor.\nGood night, everyone.",
+"2019-06-22": "🌍 Pale Blue Dot - Carl Sagan 😑 D Dorian mode\nPale Blue Dot is one the most influential speech for me. He states the position of a humankind on a scale of the universe in a very striking clarity.\nDorian, a musical mode, is considered as the most balanced mode, everything is placed symmetrical on the Circle of Fifths. Moreover, it does not contain note tendencies as Ionian, or the other name Major scale. Thus, you can stay there as much as you want, or you can use it as a bridge to go wherever you want.\nDorian is corresponded with sensitivity and persuasion.\n\nPS: Although, it does a quite good job, Table leds are still buggy, needs more coding time to get the exact reflection of the music. Working on it 🤓✌️👪",
+"2019-06-24": "That’s one small step for mankind, one giant leap for a man. All related mode indexes are categorised with one click, based on their location in a melodic scale layout.",
+"2019-07-03": "Last check before take off.",
+"2019-07-08": "Hello World,",
+"2019-07-12": "Antalya, 2008. I had just come back from America; times of few means and many dreams.\nWe lived there for only 2 years, yet for 10 years I have been chasing what came to life there.\nThey say there is some good in everything. You won't get rid of me, Mediterranean. It was you I learned from the most, and however much you turn me away, we will meet again.",
+"2019-07-13": "Apparently I last opened it in 2016, and it is still waiting in a corner for my attention. One day, when Luka and Tritonet can stand on their own feet, I promise I will take care of you; you will probably coincide with my retirement :) 7 folk songs for 7 colours, each one in praise of a woman. Each will be made of coloured notes, living in its own colour and for as long as its own colour: a playable wall score… At least, that's the idea for now :)",
+"2019-07-14": "Another small step for mankind, a big one for me. Until now Tritonet could control only 32 channels, and to do so it had to open about 500 hidden audio sync channels. Now a single one is enough for each channel, and it can control any number of them (as long as the CPU copes). What's more, it creates the control mechanism only when it is needed, so nothing is loaded at the start for no reason.\nI think videos like this are a bit too geeky, so I decided to add some music behind it. This one is from 2016, a synth solo moment from the band Ayrı Takılanlar.",
+"2019-07-21": "Dear God, give me enough strength and will to finish this code before my son comes back, so that I have prepared his future, and so that I have time to play with him and fill up, to my heart's content, the two months I have lost.\nDear God, may your God also grant you a long and healthy life.\nAmen",
+"2019-07-21-2": "The opening quotation of the chapter 'Structure', where I explain what sound is and what it contains. It refers to what already exists, and it has theorems of my own too… Like Kepler, I am against the knowledge in a book being squandered by merchants. Thanks for the reminder @klarmert 😂🍀🤝",
+"2019-07-21-3": "I don't remember what state of mind I was in when I wrote this. But I have always believed that learning harmony contributes to the \"Culture of Living Together\". It is written in the introduction to the Turkish edition of the Tritonet book. Between the university, Luka and the code, it had slipped my mind. Thanks for the reminder @rc_acet 🙏",
+"2019-07-22": "Pay no heed, my son, to the labels that those who sit at the head of the spring will try to cut out for you. You carry the heritage of a wider geography and a more ancient culture than you will be told.",
+"2019-07-25": "The friend you see here is Jupiter. Its orbit around the Sun takes 12 years. It is 2.5 times more massive than all the other planets in the system put together. It is so big that two Earths would fit comfortably inside that red spot.\nAccording to new research, its strong gravity makes even the Sun wobble in an orbit of its own, so the whole thing works almost like a two-star system.\nMy point is this: the Moon's effect on the rhythm of nature and of people is well known. The Sun hardly needs mentioning. Let's leave the other star systems out, even though we have found gravitational waves. At the very least, the contribution of the planets in the Solar System to the rhythmic cycles on Earth ought to be studied. Perhaps then Astrology, confined to the corners of newspapers for the last hundred years, would gain real scientific value.\nIf a verdict does come down from the heavens, then learn to listen to it and understand it.\nAstrology had always been a taboo for me. Well, there you go, I am 'out of the closet' too :)",
+"2019-08-02": "The last two months were the hardest of my life: the time I racked my brain the most, rebelled the most, and most often said that's enough, I quit. Thank you so much to everyone who never held back their love and support, and who helped me move forward in spite of everything. It's almost finished. I will rewrite one part of it (for the 5th time, I think); apart from that it is ready, and soon I will start sharing performance and tutorial videos.",
+"2019-08-05": "Today when I see you on the camera, it was heartbreaking for me to see your little ear became Dumbo size (you were still very cute). No matter how careful you are, shit happens. Here is my present to make you feel better, today I was working on a password system and I decided to add a little juice for you my son :) 🍀",
+"2019-08-12": "Big sale on the career plans that I could not live.",
+"2019-08-16": "A study on a Byzantine prayer. If you had lived in Stampoli (today's Istanbul) between the 4th and 16th centuries, you would certainly have heard it.\nI reharmonised it with Tritonet. The program works now, but some parts of the display are still not right; I have moved on to the small details that ask for patience and are hard to find. I recorded this at a moment when my brain was fried from numbers. I played it on the laptop's keyboard.",
+"2019-08-18": "I have given my 12 years to finally see this. Although I am still finding mistakes here and there, it is joyful to watch the machine finally working. Just a little jiggling for the ii-V-I lovers :)\nPS: Cracklings are coming from the sizzle of Mac2011.",
+"2019-08-18-2": "Sun is on the top, almost Dorian, 13:10, August 18 2019.",
+"2019-08-18-3": "Here is where I am, August 18th 2019, 12:23, looks like Aeolian to me :)",
+"2019-08-28": "For the ones who are interested on using different materials, harmonically connected. Here is “Uzun ince bir yoldayım” of the legendary Aşık Veysel, a synth pad with a pedal note and arpeggiation, Stephen Hawking final speech “It can be done”. All in D Dorian, I guess it became my favourite tonality after listening too long :)",
+"2019-08-31": "I have reached the end of a 4-month journey. I had set 1 September, World Peace Day, as the finish line. Today I gathered everything into a single module. From here on it is just small touches here and there, for pleasure.\nI want to share something I lived through in this time. When you write a program, besides designing which function does what, you also need very precise signal traffic, and that takes serious concentration; you really have to live in the program's veins. After doing that for four months I noticed I had been losing my old memories, so much so that sometimes, when I remembered something, I was astonished to realise it actually belonged to my own life. I had given the program so much time, and passed over my own memories so often, that they now seem to belong to someone who used to exist :(\nWhatever you do, make time for your memories; keep them fresh and don't lose them. And if you are going to lose them and create a new you, let it be worth it. My hope is that 12 years of research and 4 months of burning my brain will one day come back to a new 'me' as memories :) Happy World Peace Day, 1 September. Another life, a symbiotic one, is possible.",
+"2019-09-13": "\"Experience is knowing what stands beneath every mask before the mask comes off.\" Ahmet Altan\n\nI say this not because I know Google, but because I know humankind. However much today's big companies stress how they value your privacy, how do you think they will stay on their feet and make money once they begin to die? All the digital content you have produced in your whole life will be sold to a company, to a state, or to you or your great-grandchild, including the things you think you deleted.\nThe moral: watch your digital footprint. Your digital image will live longer than you for as long as it makes money. If you don't want to be embarrassed in front of your grandchildren, stop flirting with each other over the internet; you are out there in plain sight :)",
+"2019-09-16": "Likya Dede\nScene 2 - Be in Motion\n(Note: it was also our wedding music in 2009)\nWe said that first there was a woman,\nShe sat and waited in silence.\nOne day she wished for a name of her own,\nShe wished for a body like her own...\nFirst she opened her heart all the way,\nAnd gave life to the earth from herself.\nThen she plunged her arms into the moist clay of fire,\nDrew out the man, and called him Beloved.\nWhen the man opened his eyes\nHe knew the woman and spoke her name.\nThe woman, happy and full of joy,\nGave the man's body its lineage.",
+"2019-09-29": "Today, digging through old hard disks for another job, I came across a pile of photos from 2013. I think it was one of my busiest years. In order: @erkanogurr, who honoured my class (apart from the embarrassment of not getting any sound out of the mixer for an hour, it was a wonderful lesson :), and playing together was a joy of its own); the second photo is of four students of mine who graduated that year, each of whom I am proud of, @kazazcan @dnz_gungoren @chillharmonic and Can Dedeoglu (how hard it is to find someone on Instagram); the last is the bare form of the Tritonet instrument that @ateserkoc, @baykal.sarioglu and I made for the Teknogirişim grant, giving it everything we had (there is still a working prototype at home). And I'm not even counting the recordings I made for Likya Dede, which are still waiting to come out. It was a truly intense and equally enjoyable time. Very different things are happening in my life now; I hope that 6 years from now I will look back and share them in the same way.",
+"2019-10-04": "Why don't I believe in the Big Bang? I felt like writing you something eccentric again, my Lukish.\n\nIn 1929, looking at distant objects, Edwin Hubble noticed that their light spectra were shifted towards red, and that the farther away the object was, the greater the shift. When a car comes towards you its sound is high, and as it moves away the sound drops. This is called the Doppler effect, and the same is true of light. As an object approaches, its colour leans to blue; as it recedes, to red. From this he proposed that everything is moving away from us. People reasoning backwards then suggested that if you go back in time, everything must have begun at a single point, and in 1949 Fred Hoyle gave it its name: the Big Bang.\n\nWithin a few years the Big Bang was accepted by both scientists and men of religion, because it made a happy marriage between the two. Explaining the Universe that formed 13.8 billion years ago was left to the scientists, while the state of nothingness at the beginning of it all, and what came before, was in harmony with the holy books.\n\nBuuuut,\n\nThere is another, very simple explanation for the redshift. Think of the sunset. As the Sun sinks to the horizon its colour reddens. That is because, when the Sun is low, its light comes through a much thicker layer of atmosphere (Rayleigh scattering). And so its spectrum shifts towards red.\n\nIf we think of the same thing on a larger scale, celestial objects reach us redshifted not because they are moving away, but simply because they stand near the visible horizon of the universe. Their light is refracted more as it passes through the Universe's own atmosphere (the Cosmic Microwave Background). And that shows us that, contrary to today's belief, the Universe is not flat but round. Galileo was nearly excommunicated in his time for saying the Earth was round. Let's see when they will accept that the Universe is round too, and we will be rid of this Big Bang nonsense.",
+"2019-10-08": "The music that has moved me the most of everything I have heard so far.\n21 October 2016",
+"2019-10-10": "D Dorian should be the one to start with, everything is laid out symmetrically on the keyboard, easy to learn the location of the intervals.\nTonic is on the symmetrical center of the white notes, yet tritone as well on the black keys. On the scale intervals are placed on the white keys, out-of-scale on the black.",
+"2019-10-10-2": "From 2010: two Circles of Fifths, joined to each other at their tritone notes (here, F and B). The three-armed power gauge in the middle shows the chord C-E-G, a triadic chord.\nI think of the two circles of fifths as the energy fields of two atoms, bound to each other through their opposite notes, and I tried to depict the exchange of electrons between them with a pencil. As the pencil moves, it travels over the pattern where they intersect. As the two circles come closer together, the pencil's movement turns more and more into a circular motion covering both fields, making loops that constantly form a triadic chord.\nYou may ask why. I don't know either; it is one way of understanding, and whether it is right or wrong is open to debate. But there is something here, I can feel it.",
+"2019-10-11": "You will climb these stairs slowly, slowly…\nThe manual is finished too; it's five minutes to release.\nThose five minutes never seem to end, but it's getting closer :)",
+"2019-10-13": "When people ask what kind of music I listen to these days and I say things like a tipper truck or the sound of a saw, I'm aware they look at me strangely. But if only you knew what comes out of even a grinding machine :)",
+"2019-10-25": "In 2011 I composed a 90-minute modern dance piece with a narrator, for symphony orchestra and traditional players, called Likya Dede. It was 12 pieces of counsel told as stories through Anatolia, fairy tales for those whose hearts have stayed children. Most people were not ready to listen to or play what Likya Dede was saying back then, and I see now that they still aren't. I have given up hope of seeing it live and put it aside. Don't think my heart is bitter: I made every bit of it with love, and I am still at peace for having had the determination to bring such a work into being. My sorrow is for the state of the country.\nLikya Dede became Luka. I hope you can share it one day, my son, and I hope that on that day you will add something to the peace of these lands.\nCounsel 5 - Be Wise\nKanun: @esra.berkman\nPercussion: @omeravci73_\nEverything else: me",
+"2019-11-04": "There is always a place for you on top of my head :)",
+"2019-11-04-2": "Harmonic Sculpting on Kazancı Bedih famous gazel (Impovisatory singing) \"Sabret Gönül Eyyamı Safa\", lyrics by Şair Nezihe. The pitches that I am playing on keyboard manipulates the frequencies of the original recording so I am basically playing inside the recording instead of playing on top of it.",
+"2019-11-09": "Another moment of sparkle. The work I wrote in 2009 that took me back, as a guest composer, to the university I graduated from. It is a dialogue between the fire of a person's youth (piano) and the experience of their maturity (harp), and the moment the two become one body.",
+"2019-11-09-2": "You write all those notes, you struggle your whole life to catch that sparkle of a few seconds. This is one of those moments. I wrote the original for piano in 1994, and around 2005 the Eastman Graduate Saxophone Quartet played it in America. This piece matters to me in three ways. First, it was my first serious composition. Second, as a solo piano piece it has been played on six continents so far (only Antarctica is left). Third, because of its title, small-minded people had me removed from Akdeniz University, and that is what led me to begin Tritonet.",
+"2019-11-10": "The year is 2005, my dear Luka. Your mother and I are living in America, but the Fisherman of Halicarnassus had got under my skin, and little by little the scent of the Mediterranean kept haunting me. Once I was far from these lands, I began to rediscover Anatolia from the very beginning, apart from its people and events; I was living a platonic love for what had made me who I am. That is when I wrote this. İlhan Koman's Mediterranean whispered it to me.\n\nContemporary Chamber Players and @allenrippe\nConductor: @tolga_zafer",
+"2019-11-11": "The last days of summer 2009. It was certain now that we were moving to Istanbul, and the time to leave Antalya had come. My dear friends Ertan Keser, Kemal Yücel and I were trying to make something together, to save what we shared for later. As lives grew, everyone had been carried off by their own worries and we could never get together. This recording was made in desperation, two days before we parted. It has no beginning, no clear end, not even a path; it belongs only to that moment, listening to one another, with respect, as best our hands and hearts could…",
+"2019-11-16": "Dear Lukish,\nIn the summer of 2016, while you were still together with your mother, we went to Çamtepe. Looking at it now, you were already wandering around there; it looks so much like you. I hope we get the chance to go again. When you get to know the place and its people, who are full of love and sharing, you will love it too :)\n📷 @gunesinaydemir",
+"2019-11-20": "The musical proportions between the planets that Boethius spoke of in Musica Mundana, the Music of the Spheres, had already been fixed as a perfect fifth in our own Solar System by Kepler, with his 3rd law of orbits.\nNow it has been shown that five exoplanets (planets outside the solar system) circling a star called K2-138 share the same constant orbital ratio. Their orbits stand in a 2:3 ratio to one another, a perfect fifth: each planet's orbit takes 50% longer than that of the one inside it. Thanks to this phenomenon, called orbital resonance, scientists can estimate how long the orbit of a 6th planet might be, predict when it will pass in front of the star, and look for it by calculating the change in the light.",
+"2019-11-24": "Come along\nTritonet presentation and performance\n27/11/2019 - İstanbul Bilgi University\nSantral Campus E2-201",
+"2019-11-25": "📸 Cecilia Varadi Özdemir\n📻 In the words of @fusturuk: Today on Swan Song I am hosting Tolga Zafer Özdemir. Perhaps you know him through his compositions, which we often play: they open our minds without neglecting our hearts, full of creativity, love, history and exciting stories. Perhaps through his invention called Tritonet, or perhaps through the letters he writes to his son Luka on social media… Or you are one of his lucky students at Bilgi University…\nTo talk about all this and more, the composer, academic, author and inventor Tolga Zafer Özdemir is on Swan Song today from 14.30. This will be the first part of a conversation so enjoyable that we forgot to take a photo together. Tomorrow we will hear the second part, at the same time. With his compositions, of course…\nSwan Song is on Borusan Klasik every weekday between 14.00 and 16.00, at www.karnaval.com/borusanklasikdinle and in the Karnaval apps.",
+"2019-11-28": "Solo performance on Ableton Push, all you need to do is to think proximity to the tone center on the pad layout and construct the chords, the embellishments are coming from one of the instrument that I have designed, and Tritonet takes care of the tonality, this case it is E Aeolian (aka natural minor)",
+"2019-11-30": "improvisation",
+"2019-11-30-2": "From the early 2000s, as more and more data was collected from computers online, it became a digitised collected works of our humanity, under the name Big Data. The attempts to read and understand it naturally came from institutions seeking high returns. That is why you see adverts aimed at your interests, and why your online space keeps getting narrower.\nMy prediction is that when Big Data can be analysed more thoroughly, they will discover that basic human behaviour can be sorted into 12 classes.\nIn short: hello to Astrology, time's up for religions. Which groups will be put through this change depends on the power to be gained.",
+"2019-12-05": "Result of a ‘Smart MIDI Performer’ experiment",
+"2019-12-12": "I have been working on generative music, I think this one works, or maybe I have listened too much :)\nThere is a harmony change from Aeolian to Ionian position in the middle.",
+"2019-12-16": "Once you bring the harmonics in, you can play all sorts of strange melodies 😘 #letterstoluka",
+"2019-12-20": "The control knobs are ready. From tomorrow I start putting their functions in place. Most of them are ready anyway, but I know the times I've said \"it'll be quick\" and got stuck for a week. 🍀 In this form the Compass looks like a peace sign, and I have no objection to that at all :)",
+"2019-12-21": "You know that if an atom's nucleus were the size of an orange, its bound electron would be circling 20 km away. You know that the Earth acts on the Moon, a whole 400,000 km away. You accept it in the small, you accept it in the large, so why not in yourself? Your influence reaches over a far greater area than you think, o human...",
+"2019-12-22": "The goal is for it to do this properly. I keep going, motivated by the thought that later all kinds of input will be able to control those knobs. I don't have the speed I had this summer; I have forgotten the fine points of the program and lose time remembering them. But it's moving, and I still have New Year in mind :) For those who are interested: I know, it still isn't out, although I really had finished it in September. Then school, family and now the rush of looking for a job came in between, and it dragged on and on. Meanwhile I and the people close to me began to use it, but I decided to hold it back because it will be so much easier to use this way.\nI wish everyone a happy year 12020 already. T",
+"2019-12-24": "I don't know if I add too much meaning to it. But here it is the the mood of the natural modes on circle of fifths.",
+"2020-01-04": "In an adult human body there are about 1 trillion human cells and as many as 10 trillion bacterial cells. Only 8.6% of human DNA determines the features that belong to humans; the rest is bacterial DNA, now regarded as genetic junk. These junk spirals remain as a memory of the bacteria that made their way into the human body at some time in the past.\nDo we use this information, I wonder? For example, which bacteria are useful? Which are harmful? Going further, it raises the question \"could bacteria be produced from human DNA?\" Or are we in fact already producing them?",
+"2020-01-05": "They say everyone gathers up their life in order to tell it one day. I have always set myself long-term goals. By 35 I was going to be like Mozart. When I got there I had begun to make music with hands as practised and a mind as agile as his, but there was no sign of his fame. By 40 I was going to be like Rameau. For 300 years the theory book he wrote has been the most methodical way to learn musical harmony. When I reached that age, I had designed a musical ruler that I had not the slightest doubt worked: a new and very simple way of learning music theory that can be applied to all music (and even to what isn't music). And just as Beethoven, going deaf after 40, learned the counterpoint that let him design music on paper, I sat down and learned computer programming so that I could explain my troubles and my remedies with ease.\nI always tell my students in the History of European Music class: it isn't enough to make good music, you also have to be in the right place at the right time.\nIn 6 months I set out on a journey, and I don't know whether it is the right time or the right place. But I have realised that my right time and my right place is here, and this endorphin is enough for me. So that I won't sit here one day regretting my \"if onlys\", I am trying every combination of right time and right place I know, all the while knowing that this place is the one that lasts.\nAll I really wanted was to be able to throw stones into the sea here with you, my son. They didn't let me. Compared with others my turn may never come, but I too will have a few words to say on the other side.",
+"2020-01-07": "Allow me to present the crystal scale control mechanism. The knob on the left sets the brightness of the scale, the middle one its rotation, and the right one its negative and cyclic states.\nNote: I know I wasn't going to put Tritonet's bits and bobs here, but I can't stop myself sharing my excitement :)",
+"2020-01-07-2": "Count the number of sine waves present in the room.",
+"2020-01-08": "sound check, sound check, sound, sound, one, two, sssss, let's take the treble down a bit, mate, and soften the transitions too.",
+"2020-02-01": "Every day we got the chance, we came to Kadıköy, you and I.",
+"2020-02-01-2": "I think I have confused some of you. The reason I use the past tense is that under #letterstoluka I am writing letters to the future. After my mother passed away I found myself going through her Facebook posts, and I decided to change the way I look at social media. I am writing letters to Luka, and even to a grandchild I may or may not see. Right now I am having very beautiful times with my son, aware of them and staying in the moment. Many thanks to those who asked. 🙏☮️",
+"2020-02-08": "Dear Lukish,\nAs of 2020, this is one of the rare photographs of a virus you will ever see on the internet. It was taken with an electron microscope at 2 million times magnification. What a virus is remains confusing, and whether it is alive or not has been debated for years, because the thing we call a virus consists of a strand of DNA with a sheath around it. It doesn't eat, doesn't drink, doesn't even reproduce. But when it gets inside a cell it multiplies itself, changes the cell's genetics and causes deaths.\nI think another point of view is needed, and then perhaps the way we live with this phenomenon will change too.\nWe know that over time earth turns into dust and rock into sand. A year or two ago we learned that the plastic we have made is also shrinking, into microplastic. It is so small that it can easily make its way into the structure of a cell, yet it is still plastic.\nWhat if we could think of what we call a virus in the same way, as the remains of a DNA strand that was coated over, fossilised, and is now biological rubbish? Then it is not really alive, but it carries the information of something that once was, even if that information is incomplete.\nViruses, or to use the new term, micro genetic rubbish, are so small that they can easily pass through the doors that open into cells and bacteria, just as dust gets into the house. But through that same door you also take in the genetic material in the food you eat, which even makes horizontal evolution possible, and you send all of it, along with the dust in it, to the mitochondria as fuel. But if in that genetic material there is one close to the mitochondria's own genetics, then woe to that cell, because the poor cell, thinking it is copying the information that lets it exist, has in fact copied the virus by mistake. There is no way back from this wrong turn; in time the cell dies, full of rubbish it cannot use, and the new DNA material is scattered around. To clear out the cell waste that has become genetic rubbish you cough, you splutter, your nose runs; the body wants to throw it out, and of course it does so without checking what the genetic material is. And meanwhile this genetic rubbish hangs in the air for a while, on its way to another person.\nWe have to be clean and careful, Lukish.",
+"2020-02-10": "Come, Lukish, I have learned to swim this far. As long as you don't tire of asking questions, I won't give up explaining.",
+"2020-02-13": "Let this be the \"Hello World\".\n\nI got the app out just as the demo version I was using was reaching its 30 days and about to turn into a pumpkin. It's not about the money, it makes good motivation to finish :)\n\nAfter yesterday's story things got a little chaotic, so let me try it myself on another computer and not tire anyone again. A little patience; I have been patient for 12 years :)\n\nFor the curious, the analysis: the bottom of the Compass is harmonic, the wing tips are modal and the inner wings are melodic neighbours. Harmonics strengthen, modals carry you along, melodics connect.\n\nAs a note, it still has rough edges; what on earth is that bracket on the last chord :) It's also oversensitive, it needs to go a little deaf to the note-offs when it analyses.",
+"2020-02-17": "The tritone, also known as the dilemma in music (with a footnote to the word devil). When you create a vibration, energy gathers not only at that vibration but also at its arithmetic multiples (*2 *3 *4 … *∞). So when you make a sound, you produce not just that note but, at the same moment, all the other sounds that exist inside it as its multiples (and their counterparts in the electromagnetic spectrum). All except one: the tritone, or let's call it the opposite note.\nSuppose, for example, you make a sound, and as a note it matches D. This sound repeats itself where the frequency is double the one you made; that repetition is called an octave. Within one octave, the point farthest from both the lower and the upper D is the opposite note I've been talking about. (It is called G# or Ab depending on the situation, on where it is going.)\nThe opposite note, or sound, or vibration is the 6th note of the system of 12 we use to make music, so in linear terms it is the middle; in terms of frequency it is √2 times the vibration you created, so it is the logarithmic middle. But there is a problem: because √2 is an irrational number, it is impossible to reach the exact, truly exact opposite of a vibration.\nSo what does this mean? I could tell you the musical answer, but it would be too technical here (all right, I'll say it: to define a scale it is enough to know the root and where in the scale the opposite relationship occurs). The other meanings you can find yourselves:\nYou can never reach the exact opposite of any vibration from within itself, and it is thanks to the Opposites you use that you can find your place in life. The opposite is the first place where the bending begins.\n\nNote: those strong in music theory may notice this. Within the harmonic series, both the lower and the upper 11th harmonic are as close as you can get to the opposite sound, but they are still not its exact opposite.",
+"2020-02-25": "The boss has gone mad\nW.A. Mozart, Lacrimosa\nGood night",
+"2020-03-02": "If a day comes when the one who asks for your vote\nsets his eyes on your kin,\ndo not even speak the name, my son,\nof one whose mind blood has entered.\nTo be forgotten is his greatest punishment…\n\nYes, there is another life,\nnever lose your hope in it.\nWhile fortresses rise against humanity\nknow that when the mode of the music changes\neven the walls of the city shake.\n☮︎🕊\n\nLive analysis; it only misses the G#.",
+"2020-03-16": "On Tuesday 17 March (tomorrow) at 19:00 I will give a live harmony lesson on YouTube using Tritonet. If you have nothing better to do, you're welcome. I expect you will also have a chance to see Luka :)\nhttps://youtu.be/W5_Yg0Tgco0\nI'll send another reminder tomorrow. Patience, peace and health to everyone.",
+"2020-03-17": "Open Lesson 1\nSubject: What is the Circle of Fifths? How is it used?\nDate: 17 March 2020 (in 4 hours)\nTime: 19:00 - 20:00\nSurprise artist: Luka, who may burst into the room whenever he feels like it\nLink in bio",
+"2020-03-21": "To whom it may concern,\nThe Corona virus is about 100 nm in size. A wave of that length could be generated from base stations and spread around to form a shield. Exposed to this wavelength, Corona would be shaken violently, that is, it would go into resonance and break apart.",
+"2020-03-21-2": "Tomorrow I will give another lesson. This time it is about chords and chord progressions, but first I will go into 'Sound and Harmonics', which I think is important for everyone to understand. I believe it will interest everybody, whether or not they are involved in music. I would be very happy if you shared it with those who might like it.\nSee you on YouTube tomorrow (Sunday) at 19:00.",
+"2020-03-25": "Luka has drilled this into my brain. Every day without fail we watch Totoro from beginning to end, and as if that weren't enough he wants to listen to its music too. After playing it over and over I have warmed to it, and now I play it for him on the piano :)\nI recommend Totoro to every family with children. It is a truly beautiful animation that tells people about their humanity.\nPatience, peace and health to everyone,\nand good night.\nNote 1: I'm working on a setup that will let me add myself playing to the video.\nNote 2: I need to get the pedal sensitivity under control; something new crops up the more I play :)",
+"2020-03-25-2": "Terrible times w/ terrible 2\nIf I pass this test of patience too, I expect the Directorate of Religious Affairs to make me an honorary prophet.\nNote: Don't be fooled by how cute he looks here, the whole house goes up and down every day 😘",
+"2020-03-26": "Stand by me, see you tomorrow. Early evening, 19:00",
+"2020-03-26-2": "Open Lesson 2 (link in bio)\nSubject: Harmonics, chords and chord progressions\nDate: 27 March 2020 (Friday)\nTime: 19:00\nI couldn't do it last week, so here is the continuation.",
+"2020-03-27": "Reminder\nLive on YouTube (link in bio)\nOpen Lesson - Music Theory\nHarmonics and Chords\n19:00\nThe subject of harmonics, which I will explain first, may interest everyone, not only those involved in music. Please share it with anyone you think would like it.",
+"2020-03-28": "Cyclic Etudes are back. This is the first night product, every night one scene will be filled with 16 instruments.\nTritonet helps me to modulate harmony on the go.\nPlease follow @tritonet for the release.\nMay have healthy times 🍀",
+"2020-03-30": "Not long ago, just 1 month ago, Luka and I had begun taking the ferry. What he loved most was going to look at the engine room (I think he'll be a mechanical engineer when he grows up). I look at us now and see how everything has changed in only 1 month, how plans were turned upside down.\nWhether it was made in a secret laboratory in some secret corner of the world or is the wrath of mother nature, let nobody try to blame someone else and throw off the responsibility. The fault is in all of us, in all of humanity. I hope that after this great and bitter experience we can evolve towards a sustainable and fairer life on this world.\nI wish everyone patience, peace and health.",
+"2020-04-03": "Dorian,\nOne shot performance with a single instrument on a video.",
+"2020-04-04": "When you compare the two maps, you see more cases in places with sudden changes of temperature. In places above 25 degrees the reported numbers are much lower. So don't stay out in the wind (or the rain), and wait for the days when the sun shows its warm face: the ultraviolet in sunlight will sweep away the excess of the virus. Catching only a little of it makes it easier to get over.\nLet me say it in the words of my master:\nWe will see beautiful days, children,\nwe will see sunny days.\n\nMuch will change by the end of this. Tonight there weren't enough nappies for Trump, let it be noted. Just as Chernobyl broke up the Soviets, Corona will finish America. From this moment on, power has passed to the east. The coming months will show who else will go bang. Right now nobody knows what all these people will do when they go out into the street again; humanity is going through a new test.\nCall it the work of humans or the curse of a bat, I prefer to call our situation the \"First World Coup\" rather than a pandemic. Of the two, the bat's curse is the better one.\nEither the Mayans got it wrong, or the people who tried to tear a page off the calendar in 2012 did :) I kiss the hands of my elders\nand the eyes of the little ones.\nGood night, everyone.\nHealthy tomorrows.",
+"2020-04-05": "A chart of the number of sunspots over the last 13 years; right now it is at its lowest. Its last dip was around the end of 2008, the time the Global Economic Crisis began.\nAll right, don't look at who says it but at who makes them say it, fair enough; but one also has to read correctly the verdicts that really do come from the heavens.\n#letterstoluka @hakanpekerofficial 🎶Hakan Peker - Send Me Your Fire\nNote: Let's see whether the licensing filters work in Turkey; if they don't, you'll go on seeing this post. Hakan, my brother, greetings, love and respect :)",
+"2020-04-07": "Let the name be \"Patience\"",
+"2020-04-09": "Yesterday in my story I wrote about the Schumann Resonance, new to some, familiar to others. So many messages came asking what could be done with it that I decided to write this.\nFirst, in general: you can play this sound quietly in your home through a speaker. It won't protect you from the virus, but it keeps your immune system fit. (So might sheep's head soup; trying it is free.) There are all kinds of versions on YouTube, so you can carry on from there.\nWhat is the Schumann Resonance?\nIn short, it is the rhythm of the Earth. It is an interference pattern made by electromagnetic waves which arise from electrical discharges (lightning) and which keep bouncing because they meet the upper layer of the atmosphere at the wrong angle. Depending on the speed of light and the thickness of the upper atmosphere, it ripples 7.83 times a second on average.\nThis oscillation is always present in the atmosphere. It is like the seconds of the Earth's own clock. We live inside it, which means we too are constantly vibrating 7.83 times a second on average.\nThis vibration is quite important, because it sets the cycles of biological life, in animals and in people. Astronauts who spent a long time in the emptiness of space, where the vibration is weaker, developed serious health problems from being deprived of it, so artificial Schumann resonators are now used on the International Space Station.\nAnd for those who ask why this man is obsessed with it:\nIf you keep multiplying a vibration by 2 you find its octaves, the places where it repeats itself at the next energy level. Take the Schumann Resonance, extend it octave by octave into the electromagnetic spectrum, then draw lines between the points you find, spaced 7.83 apart, and use those points for all frequency allocations. There is no need for all this fuss over the internet and mobile phones. Load it on top as FM and send it anywhere in the world you like. And support the cycle of life while you're at it.\nTime to tune.",
+"2020-04-22": "I spent the first days of Corona searching. All this free time had suddenly appeared, and something I had long wanted to do and never could ought to fit into it. As a composer I began to write music, and what came out wasn't bad at all; I squeezed in an arrangement, then tinkered with systems that play by themselves.\nBuuuut in the end I came back to the same old place. A light has appeared at the end of the tunnel and it's time to return to reality.\nI decided to add the feature that I think will bring Tritonet to a wide audience: now it generates chords too, and connects them to one another. I have begun to turn the simple algorithm I described in the book into an application. Let this be its first moment of birth.\nSpring will come, of course. Be patient.",
+"2020-04-25": "Harp: @guneshizlilar 🙏🙏🙏\nThe Lullaby of Likya Dede:\nThe Little Girl cannot sleep. She asks her imaginary hero, Likya Dede, to tell her a story she has never heard before. Likya Dede does not refuse her, but he has one condition: she must find the names of the heroes of the story herself. The Little Girl accepts with excitement, and Likya Dede tells the story of a woman and a man.\nThrough the story he tells how the Woman and the Man:\n\ncame to Be,\ncame to be Beloved,\ncame to be One,\ncame to be No More,\nand\ncame to be Always.\nThe source of Likya Dede's story is Anatolian culture. His aim is to show the common ground beyond languages, religions and races that has formed, in constant motion, over thousands of years. He begins his story in a hazy past and greets everyone who has ever set foot on its soil.",
+"2020-05-02": "@guneshizlilar and @sercan.pesan\nIn these hard times they opened their hearts and poured it out through their hands and their breath. And they left me a very beautiful memory to tell in the future.\nGreetings to the warm-hearted.",
+"2020-05-02-2": "The ancient Lambdoma diagram, which means something like the \"House of Harmonics\" or the \"Roof of Sounds\". All the ratios open out to the right and left in whole-number multiples.\n- Put yourself right in the middle, as 1, as 2:2 or as 6:6. - On the right are the overtones, which we perceive; on the left the undertones, treated as if they didn't exist because we have no mechanism to detect them.\n- The effect you have on systems smaller than yourself makes overtones; what you contribute to a system larger than yourself makes undertones.\n- Towards the right energy is released, towards the left mass.\n- Right tightens, left loosens.\nThe moral: learn harmony. It changes your philosophy of life and makes you see that for beautiful music you need both the right and the left.",
+"2020-05-06": "A temple lyre from 2500 BC (the original is now in the British Museum). For the Sumerians music was a mathematical science, and in the education given to scribes in the ziggurats astronomy, mathematics, geometry and music were taught together. Each string of the lyre (11 in all; one can't be seen because it is behind the frame) stood for a divine being, and the conversations between these divine beings were called music.\nThe string with the lowest sound was taken to be the greatest divine being, 'An', and its number was 60 (the Sumerians used a base-60 number system, and we still use it to calculate time and geometry). An, who was believed to carry the whole universe on his horns, had the Bull as his symbol, because that period fell in the age of Taurus.\nCharacteristically, music began with the divine beings of lower rank, that is, with high sounds, and descended to those of higher rank, the low sounds. Even today most folk songs in the Middle East and Anatolia have the same descending structure, reaching towards the great God (hum Uzun ince bir yoldayım: it begins high and ends low).\nThe view of music as a mathematical science spread from the Sumerians to the Akkadians, to Ancient Greece, to the Roman empire, to early Islamic culture (Farabi), and through the Renaissance to Europe. This lasted until music was reduced to something you only listen to with your ears, and conservatories were founded as state policy for propaganda (the first conservatory was founded in Paris in 1792, right after the French Revolution).\nSince the 20th century music has again begun to be seen as a mathematical science, and it is coming back as one despite the 200-year gap.",
+"2020-05-07": "You are 3 years old. To draw your curiosity about mechanics towards music, I used to tell you that you had to press C for the engine to run :) Otherwise you hardly came near the piano the way you used to.",
+"2020-05-08": "Open Lesson 3 - Chords and chord chains\nSunday 10 May 18:00, live on YouTube\nLink in bio.\nI have a surprise for those who join (no, Luka no longer counts as a surprise)\nCome, and invite others.",
+"2020-05-09": "Open Lesson 3\nChords and chord progressions\nSunday 18:00, live on YouTube\nLink in bio.\nEveryone who has something to work out about music is welcome.",
+"2020-06-01": "This is what I first proposed for my doctoral thesis in 2006: just travel along a path and let the orchestra come with you. It seems a person has to work for 14 years to be able to do it.\nI make myself a path out of notes. The orchestra now knows by itself what to play :)",
+"2020-06-07": "Last year, at the end of a hopeful week in London, just before the solo set at @cafeotodalston, at the @turquazzfest event, where I played Tritonet on stage for the first time; through the eyes of dear @ozlemdinca. 26.03.2019. That was the day I made my final decision, Lukish.",
+"2020-06-21": "364 days for Luka, 1 for me ❤️",
+"2020-06-30": "Look, I know none of you read these terms and conditions, and then conspiracy theories fly around; yet see, they've written it right there. Nobody is following you. All it takes is one call to Siri and they ask permission, from Apple to GBT, to look in your pocket :)\nI'm already caught on this side, so I don't know the Android side, but I doubt it's very different :)\nAllow it, use it, but please don't allow them to play with your hormones.",
+"2020-07-01": "Some strange goings-on",
+"2020-07-03": "Look, today I found you a present. It isn't like the ones we find in our garden; I found this one in the forest. It's a magic snail shell.\nIf you ask the right questions it will teach you a great deal. Just make it the keystone of the bridge that leads you to knowledge; its magic comes from its wonder.",
+"2020-07-17": "This is why I have gone quiet: controlling Tritonet from a PS3 controller. Nearly there, it works quite well. The silly video program didn't record the sound; next time.",
+"2020-07-24": "In the middle of April, in the days of Corona, I had taken up Tritonet again. In that time I designed chord generation, distributing the chord inside Ableton, the resonator module from top to bottom, improvements to the MIDI module, fast configuration through presets in the menu, and finally a module for using a PlayStation controller as the control unit. My quarantine, or Camp, ends today for a while; the work goes on, but at a slower pace. I'll finish the camp with the thing I have begun to get my hands dirty with in the last few days: it really will be controlled on a 3-dimensional sphere. I have always said that to make music with Tritonet you need a sense of direction and time rather than knowledge of notes; I hope I can now show it more clearly.\nI'm sitting in a beautiful place. I'll drink a coffee and then come to pick you up, my son. Today is the last day of your nursery, and next week we'll be building sandcastles in Antalya.",
+"2020-08-01": "A memory of Antalya through his grandmother's eyes",
+"2020-08-23": "Until you meet and make peace with the opposite inside you, don't look for inner peace.\nBy trying to silence it and hold it down you only prolong the war.\n\nFour whole months,\nI haven't started carving notches yet.",
+"2020-08-24": "Since the middle of summer I have been hearing from more and more people that this illness is pure speculation, the work of hidden powers. And nobody was mentally ready to shut down again. It's coming back, friends. In fact it never went, and now it never will; it will be a choice item in our repertoire of viral diseases.\nWhile people argued over whether it was the first wave or the second, a new report came in: someone who had already had the illness has tested positive again. Things are very confused, and they will get more so.\nThere is plenty to speculate about, but the visible facts are these:\n1) Whether it was made by human hands, whether it became this strong from being overloaded by 5G, or whether it really is the curse of a bat that dragged us here, I can't know. All I know is that this virus is real, and that we are facing a deadly DNA key, visible only under an electron microscope, that fits our mitochondria exactly. Be careful; the sun is going away, and with so few sunspots this summer barely happened. From now on behave in a way that won't let it into your system. This is no joke.\n2) Nobody is going to vaccinate you for your lovely dark eyes. A market has already formed, with dollars in its eyes and drool at its mouth, because whoever finds the antidote also owns the poison. Russia moved early and gambled; if it wins, the political balance will shift.\n3) Last year was the introduction, this year is the development. Governments will act cautiously for the sake of the economy and put as much of the responsibility on individuals as they can. Don't expect everything from the state; protect yourselves.\nI wish everyone healthy todays and tomorrows.",
+"2020-08-30": "My wish from God is that no hand should ever touch a weapon again. With prayers for those of my land who did not hesitate to throw themselves into the fire, and for the visionary Atatürk.",
+"2020-08-31": "I'm not asking for much. If we could stop quarrelling just for today, even that would be a gain.\nHappy World Peace Day, 1 September.",
+"2020-09-08": "Working today, I went back to 2016 and remembered how I worked on this book with dear @sirindgn at @panyayinevi. At Şirin's side, over conversations with plenty of coffee that included @ferruhgencer and Işık, laying out the book together, I had learned the program from the ground up (later I even dared to do the English edition on my own). Now I have gone over the book once more. There are no big changes; there were a few embarrassing mistakes in the answer key. I would still sign my name under the rest. The job has fallen to me, just InDesign and me; I've got my hands dirty and I'm on my way. Not long now.",
+"2020-09-14": "At last we are out of the trough; spots are beginning to form on the Sun again. There had been a serious decline since 2018, and March 2020, when the pandemic was at its harshest, was the lowest: hardly any sunspots formed. Now it is rising again, and forecasts say it will climb quickly to its 2018 values by April 2021.\nFor the next 11 years we will have our fill of what rains down from the sky. Forget the vaccine; the real Cure is on its way.\nDon't let your guard down, there is still a way to go.\nI wish everyone love, patience and health.",
+"2020-09-20": "There were many who wanted to come today and couldn't. We met only those who could get here without public transport, and after a long time we eased our longing for one another. Thank you so much to my guests, who got up and came even after 10 years, and to everyone who warmed my heart with their kind messages. It was a very precious evening for me. Thank you, bless you.\nNote: I foolishly set out to add everyone on Instagram, ran out of patience and gave up; please forgive me :)",
+"2020-09-20-2": "Will I be able to see you on stage one day, I wonder? I made Likya Dede so that children would love Anatolia and its soil; so that they could hold everyone who has ever come and gone to their hearts, apart from people and events. In this atmosphere where love of one's country is confused with nationalism, it is waiting for its time. If I see it before I die I will leave happy; if not, it has until Luka is a grandfather. #letterstoluka #likyadede @antalyakultursanat @antalyatanitimvakfi",
+"2020-09-28": "Times apart,\nthank goodness for video filters.\nI miss you.",
+"2020-09-29": "The seaside is where the muses like to stop by, my son.",
+"2020-10-11": "My son, what is to become of you 😂 I show you a propeller, and Cecilia a food processor. That's all our online meetings consist of.",
+"2020-10-14": "Update\n(link in bio)\nWe are now over 200 people for the open lesson; thank you very, very much. I have also sent a thank-you message to those who signed up.\nBuuuut Houston, we have a problem: I possess no Zoom account that can hold that many people :) Honestly, I never expected such a number. I asked around, and at the school, for another account, but in vain. They sell an account that can take this many people for 200 dollars a year, and since as a nation we have no business with dollars, I didn't even stoop to it.\nSo I'll do it on a YouTube live stream again, as in the first days of the pandemic. I think I've learned a little more about how it's done, and I'm getting slightly better at talking in front of a screen, thanks to the lessons.\nMy only problem is that since I can't see anyone, the figure of a man talking alone at a screen hits me very quickly and kills my motivation. To prevent that I'll put Luka's photo in front of me and explain it to him. I mention it so you won't take it personally if I get too familiar :)\nThe lesson starts today at 20:00. I've put the link in my bio.\nNote: something new I've learned about live streams: you don't have to click the link at exactly 20:00. You can click earlier and wait, and apparently it even tells you when it starts :)\nThe first lesson, especially its opening, may interest everyone: I will explain not just music but vibration in general and the harmony within it. So even if you aren't interested in musical harmony, don't miss the beginning.\nThank you again for your interest.\n💙\nLink for Facebook:\nhttps://youtu.be/XIImhhq_mFI",
+"2020-10-25": "I woke up to a different day.\nGood morning to everyone.",
+"2020-10-28": "I wrote this for you. Before you were even born.",
+"2020-10-29": "They ask, 'What are you doing in Antalya?' I say, 'I'm shooting my retirement film, to watch in London.' :)",
+"2020-11-03": "My toy has arrived.",
+"2020-11-04": "Composing is a dead end. Turn back, and carry on those last 100 metres towards Tritonet.\nAll my life I wanted to be a composer; for now the road ends here. Let's see, perhaps there is another turning ahead.\nRealise once more that one should be grateful not only for what happens but also for what doesn't.",
+"2020-11-07": "There was a day I gave you Homer, to write epics;\na day came and he was Yaşar Kemal, to overflow the epics.\nThere was a day I gave you Anaxagoras, never to stray from the truth;\na day came and he was Yunus Emre, never to bring crooked wood into the lodge.\nThere was a day I gave you Thales, to open an age in thought;\na day came and he was Rumi, to find 'LOVE' everywhere.\n\nI bring greetings from Harran, the first university,\nfrom Göbeklitepe, the first temple,\nfrom Nemrut, the first union of faiths,\nfrom Hattusa, the first horse-drawn chariot,\nfrom Aydın, the first musical notation,\nfrom Ephesus, the first example of city planning…\n\nMy beginning is not 1923,\nnor 1453,\nnor 1071.\nI am Anatolia.\nYour face that will be lit is hidden in me,\nand so is the ring of brotherhood you will put on your finger.",
+"2020-11-13": "Think of yourself, my son, as a 'battery' in which you can store the energy coming from the Sun for a whole lifetime. Yes, your body came from the Earth and will return to the Earth. But your soul came from the Sun and will return to the Sun.\nIf you look, it burns your eyes; if you listen, it burns your very core.\nIt is the greatest image of God you have seen or will ever see.",
+"2020-11-15": "After seeing this little hut I thought a bit about rubbish. There are two kinds. One is organic and feeds the soil. The other is the waste we have arrived at through our own experiments in chemistry, and it upsets the balance of the habitat.\nThe question is this: what if plastics were purple, a colour not easily found in nature, and we made waste-sorting plants autonomous, able to regulate themselves by colour?\nSay you don't want to change the colour of your product. A glowing element could be added to the dye, and that would work quite well too; but colouring is much more effective, and later you could vary the colours to widen the categories.\nI've thrown the stone in the well; whoever wants to can climb down and get it out.\nNote: By the way, although I don't approve of its language, I say with a mischievous smile that it works better than the legal warnings the Kumluca Municipality has put up. The place is spotless :)",
+"2020-11-17": "I hear your news, my son. You've started nursery there now. While we were wondering whether you would settle in, it turned out that you actually knew English; apparently you've begun chattering away :)\nThey say that whenever you see something new you want to tell me first. I'm still waiting here for my permit, my son, and my mind is with you. When I come we'll play all over the house as before, I'll explain the engine shaft to you again (your grandfather still tells everyone, with great delight, how at 3 you wanted to see the shaft in the boat's engine), and we'll make music together again and get strange, strange sounds out of the synthesizers. Not long now. Enjoy your school; I'm on my way.\nThis photo is from when you were still a baby, one of the pictures I love most, from a beautiful Istanbul spring.",
+"2020-12-11": "Aged 46,\nI have also learned not to mind not being minded.",
+"2020-12-22": "I want to wake up to a different day now. A day when Çocuk, Biçûk, Bere, Aylek, Tifl, Yerekha, Sabyj, Paidí and all the children I can't name here can play in one garden of paradise, and when they see each other can embrace and say my brother, my sister, child of my soil.\nThere is something else that unites us, and it is not like race, nor religion, nor language.\nSunrise from Nemrut, not long before 12021.",
+"2020-12-26": "My son Luka Mavi, a day may come when you wonder where your name comes from. The name Luka comes from Lux, which means light in ancient Latin. The natives of Lycia, the land of light, were even called Lukka in the old days, meaning Lycian.\nMavi is not just a colour; it comes from the word Maî, which means 'like water', inspired by the colour of the sea.\nMay your life be like your name, my son: be light, like water.",
+"2020-12-27": "Impressions after the camp in Adrasan:\n1) How much nature teaches. When I listened I could think more clearly, and I really took it to the last point I could reach. Rather than be left with a question mark in my mind, I tried every path worth taking, working on each for days. In the end I tweezed out of 2020 what I knew worked and added it to 2019, and it runs optimally. I've put the last six months of work aside for now.\n2) How much nature speaks, and how long I had stayed apart from it. These are my last days here, so all right, I admit I spoiled myself, but I had to make this decision for the new life, and I decided to weigh it up in nature.\n3) We spent all of 2020 waiting. It's as if everyone is ready on the line, waiting for somebody to blow the starting whistle. No different from waiting for Godot; one has to learn to swim in these waters too.\nI wish everyone health, patience and peace in the new year.\n🍀🌍🧿\nAs a keepsake for Instagram's shabby server, 27 December 2020, Adrasan/Antalya",
+"2020-12-31": "♪🍀🌍🧿♪\n\nON LIVING\nLiving is no joke,\nyou must live with great seriousness,\nlike a squirrel, for example,\nI mean, expecting nothing outside and beyond living,\nI mean, living must be your whole occupation.\nYou must take living seriously,\nso much so, to such a degree\nthat, for example, with your arms tied behind you and your back to the wall,\nor in a laboratory in your white coat\nand your huge glasses,\nyou can die for people,\neven for people whose faces you have never seen,\neven though nobody has forced you to,\neven though you know that the most beautiful, the most real thing\nis living.\nI mean, you must take living so seriously\nthat even at seventy, for example, you will plant olive trees,\nand not so they will be left to your children, either,\nbut because, though you fear death, you do not believe in it,\nbecause living weighs heavier.\nNazım HİKMET",
+"2021-01-16": "As of 2021, a composition of mine that is almost 30 years old. Its title, Düspük, is a squashed-together version of 'a magpie on the roof, a cat on the piano'. An American friend used to call me an 'evil clown' for the clownish music I wrote like this. I don't really write such music any more, but I like the imagination I had then; it was very ready to go mad. There is more of it in my head, but none left in my hands 🤷‍♂️",
+"2021-01-20": "Summary: everything is in a proportional relationship with everything else through harmonics.\n\nA picture I used in yesterday's lesson under the title 'the boss has gone mad'. What you see in the background is a map of the cosmic microwave radiation around the Milky Way Galaxy. On top of it are the places where the harmonic points fall if you think of this structure as a string. Look carefully and the places where energy is concentrated coincide with the harmonic points.\nThe size of the observable universe has grown in recent years, and now corresponds to a distance of 46.5 billion light years. Let's go from what we know and imagine a string that oscillates once every 46.5 billion years. Think of the harmonic points on that string, then of the fractal harmonic series that arise from those points (this was one of yesterday's subjects: the self-similarity of the harmonic series) and of their harmonic points in turn; and don't forget that harmonic points, also called nodes, are the motionless points on the string, so they are where mass will come and gather.\nIn short, every celestial body sits on the harmonic points of a system larger than itself. Those who want to look further can turn to Cymatics experiments, to what lies behind acoustic levitation, and to Kepler's 3rd law of orbits.\nAfter the mental change the pandemic brought me, I decided that rather than be sane and suffer for it, I would be mad and enjoy it.\nI go on throwing stones 🥳",
+"2021-01-21": "Another picture from yesterday's presentation: an example of harmonic nodes, the motionless points between the Moon and the Earth.\nIn 1772 Lagrange published a book on the problem of a model with three masses. In it he showed that there are 5 points where the pull of two masses cancels out. These are now called Lagrange points and are used to hold satellites in a fixed orbit. For example, because the International Space Station sits at a point between the Moon and the Earth (408 km above our heads), it can stay in its orbit without needing any great thrust. Likewise the deep-space research satellite DSCOVR is at the L1 point between the Earth and the Sun, moving in a fixed orbit millions of kilometres from the Earth.\nL4 and L5 are the places where asteroids usually get caught as they pass. In the last picture you see the asteroid TK7 caught at the Earth's L4 position (or the Earth's satellite, whether it fits or not). At Jupiter's L4 and L5 billions of asteroids are caught; you know how they say Jupiter protects the Earth from asteroids, well, it is thanks to these nodes. Masses that arrive at a node settle there, just as in the Cymatics experiments.\nStone 2 🤪",
+"2021-02-06": "In his book 'The Hero with a Thousand Faces', Joseph Campbell examines how hero stories all over the world follow this cycle.\nHe showed it so beautifully, and still: Right Tightens, Left Loosens :)",
+"2021-02-08": "What is this man trying to say, I wonder? 🧐\nThe video of the second lesson is in the link 🎹",
+"2021-02-13": "\"The naturalness of a melody can be discovered only when it is well heard and kept in the mind; there is no other way to reach the knowledge of music.\"\nAristoxenus (375 - 335 BC), from his book Elementa Harmonica.",
+"2021-02-20": "In 2013, with the support of the Teknogirişim grant, TamBeşli R&D Ltd. was founded to make Tritonet as hardware. I wrote the program in Java, @baykal.sarioglu turned it into hardware, and of course @ateserkoc bore the brunt of my incompetence with money and held the whole company together 😘\nThe result: it was a very hard and equally enjoyable year. The day the inspectors came I was so excited. I showed them, I ran it, and one minute later they thanked me and said let's check the receipts and invoices. That day I closed the company in my mind, and, since it was a Limited, officially a year later.\nIt still works; there was a video of it somewhere but I couldn't find it, I'll add it later. I think it is sitting quietly in the office at the university now :)\nThe moral: honestly I don't know either 🤷‍♂️ My greatest consolation was the inspectors telling me that we were the only company so far to finish the grant with an actual product :)",
+"2021-02-20-2": "Things found at home\n2012 - the first hardware design\nWe made it at the end of 2013; I'll save that for the next one.\nIt looks like something left over from the Second World War, you could almost play Battleship on it 😂",
+"2021-02-23": "I've found the instrument I was looking for. 🤓 It practically sits on the circle. Where has my mind been all these years? 🤔\nThe chords are calculated automatically in the background, the way I explained in lesson four. All that's left is to hit the road ⛵️\nVideo: @kemalyucell 😘",
+"2021-02-27": "Likya Dede\nCounsel 2 - Be in Motion\nMusic for the monologue\nHarp: @harpiisssttttt 🙏\nDrawing: @asuceren",
+"2021-02-28": "Shall I weep while laughing?\nShall I laugh while weeping?\nI miss you so much",
+"2021-03-01": "Likya Dede\nCounsel 5\nBe Balanced\nMetre layout\nMIDI orchestra: Oğuzcan Şehiraltı",
+"2021-03-19": "Preview of my next couple months.\n#ableton #abletonlive #abletonpush #tritonet #komischeoperberlin #kardeştürküler #letterstoluka",
+"2021-03-19-2": "Tritonet's grandfather. The tablet CBS1766, from 1000 BC. It isn't known for certain what the seven-pointed star was used for; it may be a calendar (7 days), an astronomical arrangement (7 planets) or a musical one (7 notes). In the writing on it there is a constantly repeated number pattern, 4-1-5-2-6-3-7 (FCGDAEB).\nFor more, see Richard Dumbrill's book Music Theory of the Ancient Middle East.",
+"2021-03-21": "Why we should learn music, part 2: the galaxies in the universe are concentrated along sound waves left over from the very earliest times. See baryon acoustic oscillation.",
+"2021-03-21-2": "Greetings to every soul whose hands and mind are not stained with blood.\nHappy first day of the Earth's tilt towards spring in the north.",
+"2021-03-23": "Slash chords on F# Dorian, love how they sound. 🧡",
+"2021-03-24": "The egg that accepts the sperm takes the life it needs from the woman's body. Women are more than one; know your place, gentlemen.\n\nWith all that space around, this friend came and lay down next to me. Clearly I have turned into the local holy fool. Not long left now; these are the last pleasures of the blue of the Blue Exile (🙏). The weather is freezing, and there is still one madman swimming.",
+"2021-04-03": "Socially distanced accompaniment",
+"2021-04-05": "Look, Lukish, in the 18th century J. Fourier said that all complex waveforms are the sum of sine waves of different lengths.",
+"2021-04-13": "Today is your birthday, my Lukish; you have turned four. And because of a proud and mighty bureaucracy and a global pandemic, I couldn't be with you. Your present is ready and waiting for you right beside my desk ❤️❤️❤️😘 #letterstoluka",
+"2021-04-24": "A clip from a video explaining how a cancer cell can be broken apart with the tritone interval.\nIf you ask what the tritone interval is, it is the vibration you find when you multiply any vibration by √2. It is the only note that theoretically cannot be reached through the harmonics of a note. The 11th and -11th harmonics pass very close to it. The tritone is where the tension between two vibrations is at its highest.\nIn my mind I have begun to liken the tritone more and more to a black hole.",
+"2021-04-24-2": "I know it's late; everyone poured their hearts out yesterday. So today, in my humble way, I played with Tritonet. I only play the melody; it chooses the chords.\nHappy children's day. In spite of everyone and everything, may it be a happy one.",
+"2021-05-20": "Better to keep this here than in my head. The words:\nDo not think that I remain as a mere echo of you;\nI know the World through me, and Humankind through you.",
+"2021-05-22": "Chord progression of Perfect by @teddysphotos @ultimateguitar @tritonet",
+"2021-05-22-2": "Mars and all that is a fairy tale; we will depend on this planet for a long time yet. When we learn to milk energy from the sun above us instead of from the ground beneath us, we will be able to live more in harmony with the Earth.\nWorld Science Festival 2016\nSpeaker: Drew Endy",
+"2021-05-23": "Properties of Circle of Fifths. Save it somewhere and keep it.",
+"2021-06-02": "Thank you for the care you show our family's musical past @ertankeser35 😘\nLast four days\n@bulentozdemir48 Dad, I have a Timur Selçuk gift for you.",
+"2021-06-04": "A giant farewell party for two with my father in Olympos. I think I'll be drinking rakı this evening :) @bulentozdemir48",
+"2021-06-06": "The journey begins tomorrow. I'm passing through one more of the nodes of my life. I had already seen in the past that I am more useful to these lands from the outside.\nThere is so much to write; from the outside it burns you, from the inside it burns me. All I will say is that when the time comes and people queue up to settle accounts, I too will have a word or two to say. I will wait my turn.\nIn the hope of meeting again after many years, stay well and be happy.",
+"2021-06-09": "8 dawns to go",
+"2021-06-10": "I went through an incubation period of about ten months. I had the chance to complete myself and get to know myself. It turns out there was a lover of nature inside me. I'm putting the pictures here to gather them in one place and free up some room on my phone.\nThose who know me know that I like to take myself off and walk on deserted mountain roads. And to get answers from nature there is nothing like walking in the dark at night: because the amygdala is on alert, answers rain down from everywhere, and I come away with my pockets full.\nI want to end with a small memory. This winter I walked a great deal on the mountain road in Adrasan. Perhaps one person passes every 2-3 hours. On a mountain road it is the custom always to say hello, to find out whether the other person is a friend or a thief. As I was walking, an off-road vehicle appeared round the bend. The road was narrow, so I stood at the side and waited for it to pass. When it reached me it stopped, the window came down and he said, 'Brother, I'm always seeing you around here.' That day I officially received the title of the holy fool of Adrasan, and I have no intention of giving it up :)\nA new life lies ahead of me, questions upon questions, nothing certain, no job, no work. I trusted my wits and set out. See you in retirement, dear Mediterranean.",
+"2021-06-20": "I realised only yesterday that today is Father's Day. And what 'father' means, I realised this past winter.\nAll kinds of monkeying around are allowed today :)",
+"2021-06-24": "I had made this decision long before. For the last few years I was only waiting for the final tile. My mind hasn't changed: all I wanted was to throw stones into the sea in Olympos with my son. I am owed that, and if my turn comes in the hereafter, I have something to ask.",
+"2021-07-08": "It has been exactly one month since I left Turkey. I left all my titles there and began again as Tolga; now I'm making a new shell out of what I have gathered along the way.",
+"2021-07-16": "Today Luka graduated from nursery 🏆\n📷: Gygy",
+"2021-08-08": "Father and son, out and about at weekends. We used to go from Koşuyolu to Kadıköy; now it's Waterloo station. Wherever there is a propeller or an engine, we stop and examine it :)",
+"2021-08-12": "I was passing through east to west on a continental level when I was living in İstanbul, now the hemispheres level. #london #letterstoluka @thepeninsulist",
+"2021-08-12-2": "I always used to say it in my music history class. Whether it's the air or the water, nobody knows, but throughout history the music of the Island has been either very melancholic or exaggeratedly merry. I composed this when I came to England in 2016: over a constantly falling bass, the two upper voices rediscover and reposition themselves each time. Now I understand it better. If only I could send the rain that falls here over there. I miss it, and I will go on missing it, but I also know I will be of more use from here.",
+"2021-09-09": "These days I keep looking at old photographs. In this one I must be about a year older than you, my Lukish. In those days, when you took a photo you waited for it to be developed; you couldn't know whether it had come out properly or not, and that is why a good photo was so precious. I hadn't yet reached all 32 of my teeth, but I didn't hold back from showing every one I had. May you never lack for teeth or smiles either :)",
+"2021-09-15": "Years ago I went to the Alacahöyük excavation, to give a talk and, of course, out of curiosity. Since the digging is done in summer, the team got up long before sunrise and came to the site to start work; that is where I saw that their lunch break fell at breakfast time.\nOn our first day we had come to the site and were looking at the plain, its haze not yet lifted, when one of the workers came up to us in great excitement and told us we were very lucky. Sometimes they dug for days and found nothing, but it seemed we had brought our own luck. He gave what he had found to the official beside me. Shyly, I asked whether I could touch it. The answer was 'Actually it's forbidden, but', and the pleading in my eyes got past it, and I held it in my hand for a short while.\nA ring, from thousands of years ago. Who knows whose finger it adorned, and who knows why. Perhaps it was a gift from someone they loved; perhaps it was a kind of protection, worn against the evil eye. I couldn't know what it was, but I was now holding a personal thing that someone who had lived on the same soil thousands of years before me, and shared the same human feelings, had valued and worn on their finger.\nAnd I realised once again that our historical bond with this person has been severed. Not Turk, not Kurd, not Sunni, not Alevi: the Anatolian civilisation needed for the renaissance of these lands still lies under the soil, looking for a friend to say hello to. Longing for the days when we realise that there is something far more inclusive that unites us, something we can be proud of and take inspiration from...",
+"2021-09-17": "It is sometimes just the matter of looking instead of seeing. Music has already a symmetry but it does not reveal it to your eyes unless you wake up and realize it one day. D is the center of the keyboard and all the intervals are placed symmetrically.",
+"2021-09-20": "Small for humanity but some giant steps for me 🙏🎹 Learning, practicing, improving a style.\nI wanted to play first and show the chords in ii-V-I fashion on Tritonet, then second half is new, even for me :)\nTritonet is a harmonic performance device, dynamically changing the pitch mapping so I can play John Coltrane on Push by its own terms.\nFollow for notifications.",
+"2021-09-22": "15:30-21:00 Luka time",
+"2021-09-29": "The Cymatics experiments of Kelemen Gabi and Hans Jenny: moving matter with sound.\nFirst we have to ask what sound is. The vibrations around us create pressure waves in the air; our organs of hearing, which are a very sensitive sense of touch, pass them on as an electrical signal, and what the brain perceives is called sound. If the vibration has regular intervals we hear a note; if it is irregular, noise. Hearing is our only sense with no natural way to shut itself off.\nCymatics experiments are built on giving a system a regular vibration, a note, and observing how matter finds an order within it. Starting from these experiments:\n1) The second law of thermodynamics can be reversed; order can be established again. For this a note is needed. Baryon Acoustic Oscillations and the Cosmic Background radiation can be regarded, in exactly this sense, as the note of the universe.\n2) When a note is given to a system, the things in it gather at the harmonic points, where there is least movement. If we think of this for the Earth, we are at one of the harmonic points of the Sun, and so we are drawn to the centre of that point, the centre of the Earth. Likewise the Sun stands on one of the harmonic points of a larger system.\n3) Learn music; you will find answers to more questions than you think.",
+"2021-09-29-2": "The function of music:\nMathematics, Geometry, Astronomy and Music: in short the Quadrivium, the four ways.\n\nThe fourfold education that began in the ziggurats of the ancient Middle East later found its place in Ancient Greece, in Plato's Republic. After that, with the Roman philosopher Boethius, it became the model for the first universities opened in Europe.\n\nIn this model the mathematical subjects, called the quadrivium, are taught first. Then come grammar, logic and rhetoric, called the trivium, and in this way a basic education of seven subjects is completed.\n\nSo what makes music important enough to count as basic education? What was meant by music was really harmonics, the consonance and dissonance of vibrations with one another. Whoever had this knowledge could easily apply it elsewhere, just as Kepler stated in his book \"Harmonices Mundi\" (The Harmony of the World) that the solar system has a music of its own that cannot be heard but can be felt.\n\nThe same method can be seen in early Islam too. Farabi, one of its important thinkers, placed Music among the seven practices. (Whoever the cap fits.)\n\nSo where did the break happen? With the conservatories founded right after the French Revolution on a nationalist idea, to protect and develop the national music that pleases the ear, the monopoly on music passed to these schools, and the part of music that is not heard began to disappear from university curricula. It is still going the same way.\n\nAnd how might it come back? If we adopt the idea that 'God does not play dice', as Einstein once said, and accept that the universe has an order of its own and only looks chaotic because we haven't grasped it yet, then what we learn through music can bring us closer to understanding God. And that would let us bring the musical education of old back into schools.",
+"2021-10-07": "It has been 7 years since I shot this video; how quickly time passes. I had left the microphone on, so the street sounds of an Istanbul spring got mixed into the memory too.",
+"2021-10-07-2": "The main theme of Third Class.\nIn February 2022 we will stage the play, with a libretto prepared by @cuneyt_yalaz, together with @kardesturkulerofficial at @komischeoperberlin. I touched the piano as lightly as a sparrow so as not to wake Luka.",
+"2021-10-09": "Pis Yedili,\nIt's hard to believe this composition is almost 30 years old. It's even harder to see that I can still play it from memory :)",
+"2021-10-12": "The \"Be Water\" section from Likya Dede. I play it whenever I have a moment, so as not to forget. I want to write about something that has long made me sad and troubled. I have given up hope of the orchestras in Turkey. Perhaps they will play it when I die, if they can manage it (technically, organisationally and in their minds). I no longer mince my words on this; I've lost count of how many times I sent it to be played. From now on I'll only go to see them for a cup of tea.\nNext year it might be Berlin, or London, or Boston. I'm looking into it and will let you know. Until then I'll make do with the piano part alone of a fully written-out orchestra of 90.",
+"2021-10-19": "I last took one of these a year ago. It isn't meant as a selfie but as something for the archive, to show what I looked like at 45. Time passes quickly; the mind is still 5 :)",
+"2021-10-23": "Is it harder to go or to stay? It has been more than a year since I saw Istanbul. If it weren't for the Bosphorus it would be an unbearable city for someone who grew up beside the Mediterranean. That's why for years I stubbornly kept my work and my home on separate continents, so that I could take that ferry and be alone with the sea.\nThe Istanbul of my youth was a vagabond with its head in the clouds. The Istanbul of my middle age was serious, but every time it gave me the luxury of catching my breath in a tea garden by the Bosphorus, looking at a seagull.\nI miss it. If I came and stayed it would get on top of me again, I know. I think the best thing is to be a tourist everywhere.\nFrom the Kadıköy-Eminönü ferry, on the way to a morning class at Bilgi University\nPhoto: @baykal.sarioglu",
+"2021-11-16": "The sum of vibrations that can be defined on a timeline and are believed to have been arranged by an intelligence is called \"Music\". Examining the proportional relationship between those vibrations through consonance and dissonance is called \"harmony\".\nI wrote that in 2016 and would still sign my name under it.\nThe Turkish edition of the book is no longer available. I'm still waiting for @panyayinevi to give us a sweet surprise. The one you see in my hand is the English edition; I have just one sample copy left, and though its corners are worn I carry it around with me :)",
+"2021-11-19": "There were a lot of things this photo stood for, and London has added to them. Those who know, know: now and then I share the office of the day in my stories. I usually like to go and work in quiet, remote places where there is nobody. In my bag, next to the computer, there is always a notebook, music paper and a pencil. I don't use them much, but they are there for a sentence, or for a rough plan of whatever I am thinking of doing.\nI especially love places like @camtepeyasammerkezi, because they know I like solitude and they leave me in peace. This photo is from a few years ago: when I went there in summer to teach, I found myself a secluded corner and pulled up the chair. For a whole week nobody touched that chair, and nobody came near me, out of love. If you ask what I did: I wrote, a lot. And I closed my eyes and listened to an incredible surround symphony of insects, amazed at how they could reach such deep sounds by rubbing their wings together.\nThere is a village on the opposite hill; you can see its mosque in the picture. From there the call to prayer and the sounds of all the cows, roosters and donkeys came echoing to accompany the symphony.",
+"2021-12-02": "When my mother passed away I found myself looking at the last years of her life on her Facebook page. Since then my understanding of social media has changed. For as long as this place exists, I use it to leave my son, and perhaps my grandchild and my grandchild's grandchild, a digital memory of these times.\nI don't know where this photograph itself is. I think we are at the age Luka is now, my dear cousin @cerenerginsoy and I. Our memories now find a place only as 1s and 0s, and we aren't even their real owners; they are there only as long as that company exists.",
+"2021-12-14": "Tritonet has advanced to the finals ✌️\nI will be presenting the instrument at March in Atlanta @gtschoolofmusic. Thanks for the immense help on public voting, hoping to give good news 🤞",
+"2021-12-26": "The man whose character is bigger than he is",
+"2022-01-02": "When I look at these I feel as if I'm looking at somebody else.\nDo I miss it? I don't know. Composing by writing notes for real instruments is incredibly enjoyable; it needs a great deal of planning and fine craftsmanship, and the pleasure when it is played can't be measured by anything else.\nBuuuut, on the other hand it takes so much time, there is almost no money in it, and one has no strength left to chase orchestras for a second performance.\nI miss writing music like this, and though I have learned never to say never, I don't think I will easily go back.\nIf someday someone thinks of these, they will be played once more.\nFirst picture: Karpathia (concertino for alto saxophone)\nSecond: Chaopolis (a horn trio about Istanbul)\nThird: Likya Dede (a musical tale about Anatolia)",
+"2022-01-16": "I won't see this man for three weeks. I miss him even while I'm still next to him; let's see how it goes.",
+"2022-01-23": "I think this is the cleanest score I've written so far. The big numbers are for rehearsal; each marks a place in the form. 302 pages in all, 90 minutes, ready with its instruments and words, its sound design and its click track. Now let's just get to Berlin safe and sound :)\nIf these things were easy I'd have been amazed. And now I have one more funny story to tell, about being stranded in Antalya by a snowstorm.",
+"2022-02-10": "It has been a long time since I began with the idea of the Circle of Fifths, and in that time the way I look at both harmony and life has changed. I used to think of it only musically, but lately I have begun to see the circle as a map of ratios.\nSo what is the Circle of Fifths? Every vibrating object produces vibrations not at just one frequency but at its whole-number multiples too. The sum of these is called the harmonic series. The first harmonic is its own original vibration, the second gives its octave, its replica. The third harmonic, the number three you see here, gives its perfect fifth, the first vibration that is different from the original. In this sense the number 3 is the place where change first begins.\nHere you can see through numbers how vibrations relate to one another. The original vibration is at the very top, as the centre, and the harmonic closeness of the others has been named. The harmonic neighbours, when they stand together with the centre, represent the strongest relationship. The melodic neighbours flow into one another, and the modal neighbours let you pass into other regions. The dual at the very bottom, also known as the tritone, shows the farthest point you can go; depending on how you interpret it, it is the opposite or the complement.\nSeen in this way it can be used in any branch of science where vibrations matter: physics, biology, chemistry, engineering, and so on.\nFrom the ratios between planets in astronomy to the ratios between molecules in chemistry.\nHarmony is needed not only to learn music but to learn life. We have to learn and be able to use not just consonance but dissonance too; only then does beautiful music come out.",
+"2022-02-15": "Law, Religion and Science. The three legs of the table called society. Each is really a form of belief in its own right, and has schools to form its own believers. The ideal goal of all three is absolute equality, for society and for the individual. But those who are fanatics of one leg believe that only their side can bring this about, so they keep trying to wear away the others.\nFor a society that respects the viewpoints of all three legs, we need more individuals whose thinking is a mixture. And that comes only through tolerance and respect. Otherwise, if one leg tries to shorten another, the table begins to stand crooked, and in the end society topples over.",
+"2022-02-28": "If a day comes when the one who asks for your vote\nsets his eyes on your kin,\ndo not even speak the name, my son,\nof one whose mind blood has entered.\nTo be forgotten is his greatest punishment…\n\nYes, there is another life,\nnever lose your hope in it.\nWhile fortresses rise against humanity\nknow that when the mode of the music changes\neven the walls of the city shake.\n☮︎🕊",
+"2022-03-05": "Which place is home to us, and which is exile?\nTake us in your arms, silk roads.\nThe rainbow passes over us,\nclouds in love, flying carpets.\nThe doors of the world are not far.\nWhich place is home to us, and which is exile?\nThe roads are our homeland.\nYeni Türkü",
+"2022-03-22": "Find the resonance frequency of a cancer cell, multiply it by √2, and send that frequency into the body.\nLet this stay here too, so that one day I can say I told you so.\n\"The medicine of the future will be music and sound.\" - Edgar Cayce",
+"2022-03-31": "To understand antimatter you have to understand what this number is for. The universe we know and experience also has an inverse that we cannot experience, and the key is in this number.",
+"2022-04-13": "5",
+"2022-06-09": "Dear Luka, I haven't been able to write to you for a long time. Everything I wrote before is in the archive; you can look there.\nIn the photo here we are probably about your age; beside me is my cousin @cerenerginsoy.\nMy dear son, we grew up in good times. Laughing was not a luxury in Turkey then. Because I wished the same for you, we got up and came to England, which you will probably think of as home, but which for me will always remain the wound of being far from home.\nIf one day you decide to live in Turkey, know that there are beautiful people there, people who in spite of the rot at the top have managed to keep their hearts and minds clean. You can have many friends there with whom to enjoy life, to laugh until tears come to your eyes, and to grieve until tears come to your eyes.\nI hope that one day you too can live, in its own place, the manners, the culture and the joy I took from Anatolia, my son.",
+"2022-06-19": "364 to 1 👨‍👦",
+"2022-06-22": "On 24 June, Mercury, Venus, Uranus, the Moon, Mars, Jupiter and Saturn will line up in a straight line. They were last like this in the year 949, and their next meeting will be in 2493.\nI'll leave the astrological interpretations aside. For those who know, I'll just say \"Constructive Interference\", a term from wave physics, and withdraw.",
+"2022-07-02": "I can't believe eight years have passed since this photo. The year is 2014, the place my office in the Music department of İstanbul Bilgi University. In my hand is the first Tritonet that could make a sound: on a pizza stand from Ikea I had placed the bars of a children's vibraphone bought in Yüksek Kaldırım, Beyoğlu (it still exists, by the way, as a wall decoration). Time as slow as if it would never pass, as fast as if it were yesterday. Without regretting anything I did or didn't do, I go on hurtling through the Milky Way Galaxy at 200 km a second.",
+"2022-07-05": "Stage dust is addictive.\n2015, tinkering with the piano during the soundcheck before our concert in Amsterdam with Kardeş Türküler.",
+"2022-07-06": "2019, Cyclic Etudes, solo set, @cafeotodalston",
+"2022-07-11": "It has been discovered that the nebula at the centre of the Milky Way Galaxy is made of prebiotic molecules (the building blocks of RNA). The new name of this nebula is the Central Molecular Zone. The galaxy itself makes building blocks for the stars (the Sun included). And the stars make them for their planets (the Earth included).\nThis is a new way of describing how living things formed on Earth. It also gives us clues about where and how we should begin to look for the thing we call life.",
+"2022-07-12": "The clearest photograph of deep space, taken with the James Webb Telescope, was released yesterday. The area you see here is as big as the patch of sky covered by a grain of rice held at arm's length.\nThere are some interpretations I think are wrong; with the footnotes I have put below, one must admit it is a magnificent image. In showing how small humankind is, and how unimportant in the cosmos, it is as powerful as the photograph of the globe of the Earth taken in the Apollo programme.\nAs for my footnotes:\n1) We are seeing 19 billion light years away: no, we don't know that. We fall into this illusion because we think of the speed of light as constant. When you throw a stone into water, its speed drops at once because of the water's density. Light reaching us from deep space also comes through many densities. The ones we know of, at least for now, are the galactic atmosphere of the Milky Way and the Solar System's own atmosphere, called the Heliosphere. The speed of light we can measure is only inside the Solar System; we don't know what lies beyond, and we ignore the possibility that it might reach higher speeds.\n2) We are looking at the beginning of the Big Bang: no, my friend, we are not. The objects that look red are more distant galaxies, and because of gravitational refraction (which is why they look circular) their light tends towards red, a longer wavelength; it gets lower in pitch. For years this lowering was interpreted through the Doppler effect as their moving away from us (like the sound of a car getting lower as it drives away). But the possibility that gravitational refraction could produce the same effect was ignored.\n3) We are looking at the horizon: I agree with this one, on one condition: we mustn't think of it linearly. Today's models of the universe present it as a flat surface. But if we think of the universe as round, then yes, we are looking at the horizon, and the farther we look, the more redshifted things will appear because of that roundness. And the reason it is round is another celestial body that we haven't observed yet, around which the whole universe revolves. That body creates gravitational refraction and, with it, redshift. (All right, I admit this part is my own interpretation.)",
+"2022-07-14": "James Webb has found water on a planet outside the solar system, an exoplanet called Wasp-96 b. For those who don't know, I'd like to explain roughly how it is done.\nWhat the telescope actually does is measure the vibrations coming from a certain region according to their wavelength. It doesn't zoom in that far and say 'oh, there's water there'.\nThis is where the spectrometer in the second picture comes in. Among the wavelengths our eyes catch, 350-780 nm (the colours of the rainbow from blue to red), some are in fact brighter. Every element that lies in the path of the light on its way to your eye changes certain wavelengths in your field of view (emission bands). This way you can work out which elements are present between the source of the light and you.\nThat is what is done in astronomy: light caught from far away is passed through a spectrometer, the wavelengths that were changed are calculated, and that reveals which elements are there.\nShort note: when these emission bands shift towards red, it shows either that the object is moving away from us or that its light is slowing down because of gravity. (I know, there will be another argument about the speed of light being constant.)",
+"2022-08-11": "Please watch to the end to hear the sound experience, with headphones if possible.\nNow and then I go through old videos, and I found this one. We spent no small amount of time on this project last year.\nA project for a monument in Üsküdar about the architect Mimar Sinan and dedicated to him, creating a space of sound with the dome resonators Sinan used.\nIn other words, a place where you can listen to Istanbul with your eyes closed.\nOne day, surely, it will be possible to see it built.\nDesign: @hakandenizozdemir and @tolga_zafer @olcayeyup @brhmeyp\nArchitects: @eyusta_tasarim\nTechnical support: @ecelikliyan",
+"2022-08-12": "During pregnancy the baby's cells enter the mother's bloodstream and then return to the baby's blood. Some of the baby's cells stay in the mother's body, and remain in her tissues and bones for decades.\nAccording to research, if an illness appears in the mother's body, the baby's cells go to the diseased area even years later and change themselves in order to heal it.\nThe child helps the mother to heal, and the mother helps the child to grow.\nThat is why women who have become mothers live longer than men.",
+"2022-08-27": "Luka pasha is back,\nand the house is full of colour.",
+"2022-09-10": "The hard questions have begun. We went to the library, and he found a picture book about helicopters. As he turned the pages he came to military helicopters, and when he saw the guns he asked: \"Daddy, why do people kill each other?\" My answer was: \"If people learn to share with one another, and to talk to one another with respect, they won't fight, and then they won't have to use these things you see, my son.\"\nIf anything is missing or too much, please add to it. It seems we are going up a level in questions from now on.",
+"2022-10-10": "When did you get this big? Never lose your curiosity for knowledge, or that boundless innocence inside you, my son; whatever happens, whoever stands before you.",
+"2022-10-15": "Today we ran an electric motor with batteries",
+"2022-10-22": "Three weeks apart again. It gives me a block of time to finish things left half done, but I miss him so much. I began to miss him before he had even gone.",
+"2022-11-10": "I wanted you to know the new day, and today, my son.",
+"2022-11-15": "Now and then lovely photos of it still arrive. This one is from dear @yagmuruckardes\nThe book is not in the shops. Those interested can contact @panyayincilik.",
+"2022-12-25": "End-of-day report for 2022:\n1) In February we had a premiere in Germany with Kardeş Türküler.\n2) In April Tritonet was released as software.\n3) In September I joined the Kontakt team at Native Instruments as a Senior Product Designer.\n4) In October I began teaching harmony at Pointblank.\n5) I spent lots and lots and lots of time with Luka.\n\nGoals for 2023:\n1) Release the second version, with the Tritonet update\n2) Release Likya Dede as an album\n3) Integrate the idea of Tritonet as a meta-instrument with VST\n4) More musical performances here and there\n5) Spend lots and lots and lots of time with Luka.",
+"2023-04-08": "… What a cruel line this is,\nwhat a maddening balance.\nOne side of us sheds its leaves,\none side of us is spring, a garden…",
+"2023-04-13": "The squeezable age (6)",
+"2023-05-19": "To come back to, and remember.\nI was never after money or fame. Nor did I want to compete with anyone or measure myself against them. I'm just going my own way.\nWhen the end of the road comes into sight one day, my only wish is not to regret anything I did or didn't do.\nAnd to call the lands I love home again.\nGreetings to the mountains and the stones, to the wolves and the birds, to the Mediterranean.",
+"2023-06-11": "Today it is exactly two years since I came to England after this man. Since I understood that what I knew to be right, and what I thought I could do, belonged only to that moment and that place, I have carried on with another set of truths. Still built on the manners I was taught and the culture I was kneaded in.",
+"2023-12-01": "Notes to self:\n- My trip to Turkey, planned as a short one-week visit, comes to an end tomorrow morning after two months.\n- As long as my punishment for being hopeless with bureaucracy is to be beside the Mediterranean, I will never learn.\n- I might as well say I saw nobody; I didn't even go to Adrasan. Both my conscience and a work life at full gallop made me choose solitude even more than usual. To those I couldn't see, I promise the next time.\n- While a working class is being imported, high society has found itself a place in Antalya too. Without the Russians and Ukrainians the shopkeepers couldn't keep going. And so an imported popular culture has come to dominate, right down to the seafront.\n- The other day there was a news story shaming the people of Antalya because fields of sunflower-seed shells had formed in the sea off Konyaaltı beach. Nobody understood that this is the only thing these people have left, and nobody was ashamed.\n- When I went to the market and here and there, I became ashamed of what I was buying. When I saw the pensioner waiting in the queue behind me, I didn't know where to put my hands and feet. In three years the mood and the buying power of people who became the tools of a gamble played with the economy have changed so much. And all I like is Tadelle chocolate.\n- Nobody can spoil its blue.",
+"2023-12-02": "And this is the other one 🫠 the little boy\nHe has taken over my old laptop and is looking at airports on the map.",
+"2023-12-12": "48 is done too 🎂 So that I can remember later where I was and what I was doing in those days.",
+"2024-04-13": "7th birthday 🎂",
+"2024-04-24": "Look, my Lukish, a photo from years and years ago. We lived in Istanbul then, and our life was set up there. We didn't know that the wind of life would carry us off to other lands and other adventures.\nHold on to my collar, hold my hand, and may you never lack for excitement and curiosity. Who knows what else we will see together, and where else we will go.\nIn all the confusion I had lost track of this photo. Thank you for reminding me and for keeping it, my aunt @ecderbirkan.",
+"2024-06-28": "I took this as one more frame for the film strip. Then I began to think. I have been carrying this body for 48 years; a body that has made that many laps around a star we call the sun, then bowed to its biological clock and made a copy of itself, and is now looking at it. It is the sum of billions of microscopic organisms that decided living together is most efficient. Before me is a combination, one we believe cannot be repeated, on a fabric of space-time made of particles that at the atomic scale don't even touch each other; and I photograph it with a silicon-based machine and share it; the hearts that come in make these microscopic creatures produce hormones, and I feel happy. When you think about it, it's really very silly.",
+"2024-06-29": "A memory of Brighton",
+"2024-08-07": "In my 48 years of life (1,535,475,751 seconds) I have travelled 46,064,272,530 km in the Earth's orbit.\nThe Sun also orbits a system larger than itself. One solar year equals 25,772 Earth years; I have completed 0.001862486419 of that orbit.\nThe system the Sun belongs to also circles the Milky Way galaxy, and there I have covered 307,095,150,200 km. If a galactic year is 220 million Earth years, I have existed for only 0.000000218181818 of that journey.\nI'm not even counting the Milky Way Galaxy itself, which is moving at 300 km a second.\nWhat I'm trying to say is that all of us exist and are gone in the blink of an eye. And whatever happens, however much fantasy you wrap it in, just as you had a beginning you have an end; there is no escaping it. Money, religion, race and so on: what is this fight about, and who is it against? I still haven't understood.\nYou want to be the alpha? Here, take it, my dear brother, take it, my one and only.",
+"2024-09-07": "I was born into this body, I grew up, I wanted to be something in this life. I worked, I tried; whether it worked out is open to debate. With its mistakes and its good deeds... this is the material at hand. I miss my past, and I go on living as if the future were always mine. I don't know how much longer I will be in this reality with this body. As I get older I notice that the questions about existence make less and less sense.\nHere for a moment, gone for a thousand. Greetings to everyone who is in this reality at the same time as me, and who reminds me of myself.",
+"2024-09-12": "Look, my Lukish, just one month before you were born, in March 2017, we are holding a launch for the Tritonet book. I remember the day I first walked through the door of @panyayincilik. Işık was sitting across the desk from me, and shyly I said, 'I have made a musical abacus and I want to write a book about it.' The courage of the ignorant! But @ferruhgencer and @aysetabar turned out to be even braver than me and said, 'We didn't understand it, but all right.' I had already started the book 5 times and left it half done; this time I began to write it in earnest. In about 6 months the text was finished, but the work wasn't. How could it be? I'm talking about a book with over 1000 diagrams in it. Bless them, they believed in me so much that they said they would help. For months, after finishing my classes at Bilgi University, I went straight to Beşiktaş and sat with Şirin for hours working on the layout.\nIn the end it was done; the book came out before you were born. To my mind it was the best legacy I could give you.\nNow you are 7 years old, and so is the book. Slowly you are both growing up and getting to know the world. Now I'm trying to take the legacy I want to give you one step further. I hope that one day I can also put into your hand a real calculator that you can use to work out frequencies harmonically. Don't worry, I'll teach you how to use it, and if I can't be with you then, the book is like a user's manual anyway; it will take you to the right place.",
+"2025-02-13": "Some predictions about the algorithm, shooting from the hip:\n* Today I made my first long journey with the algorithm (the new name for artificial intelligence). I set out to write a small helper program, in a language I don't know at all, to make my work easier, and about 1.5 hours later I had a version running in Lua.\n* At first I had to train it, because it didn't know the format of the document it was going to read. After we solved some basic problems, by the end we had got as far as 'shall we move it a touch to the left?'\n* Now I have an algorithm with a certain amount of training in the work I do. A digital replica of me that could one day do my job automatically and earn me money. Welcome to the slave market of the 21st century 😂\n* If it knows me this well, it can recreate me digitally from my photos and my voice but, most importantly, from the way I think. 100 generations from now I could join the family dinners, and keep the family's knowledge about health of body and soul. Don't tell me about your childhood, tell me about your great-great-great-great-grandfather: what traumas you come from! Or you could trace a family health problem all the way back, and design a medicine with molecules suited to my organism.\n* But reaching the digital me isn't that easy: monthly subscription, baby. Just as you pay the attendant at the cemetery to clean the gravestone, there has to be a payment so that the digital me on some server doesn't die. Have you noticed that all our memories are digital now? We do offer a family plan, sir.\n* At the next stage no payment is needed, because the owner of the server keeps you working digitally. As if what you went through in life weren't enough, they put your digital copy to work and make money from it :)\n* It goes on and on; all of it too strange to be real, and just as close to being real.",
+"2025-03-13": "1992, the year I came to Istanbul for university. Life is confused, the mind is confused, but on one thing it is decided: he will be a good composer.\nNow I'm old enough to be your father, or even your grandfather if you go down the chain. If only you knew, kid, all the things you're going to see. People who back you from behind, people who block you from the front, you name it. So many people will come into your life; who will steer it, who will love you, whom will you love. You had a son and you dote on him; at your age he will probably even look like you in this photo. The confusion of your life and your mind never settled, never ended. Meanwhile you became a lot of things, but you still haven't managed to become a good composer :)\nThank you, kid. You never gave up working for what you believed in, or being curious for more, and even with the wind against you, you knew how to fill your sails in the right direction. ⛵️\nGrateful to whoever reminded me of me ❣️",
+"2025-08-31": "I know where I want to be when the day comes and the earth calls me. I don't mean to lie in a sarcophagus, only to live around one.\nBeycik will always stay in my mind as a special place, even if the city has begun to stretch towards it.\nWhen you have grown up and flown the nest, don't forget to come and visit me, my Lukish."
+}</script>
+<script src="site/assets/js/three.min.js"></script>
+<script>
+/* LUKA'YA MEKTUPLAR — UÇUŞ
+ *
+ * Kurgu: her görsel, paylaşıldığı gün Dünya'dan salınmış bir ışık sinyali.
+ * Hepsi ışık hızında uzaklaşıyor; mekik de onlarla birlikte. Işıktan hızlı
+ * gidersen eski sinyallere yetişirsin: geçmişe uçarsın.
+ *
+ * Uzay (u, v, s) ile ölçülüyor: s tünel boyunca (artan = geçmiş), u/v tünelin
+ * kesiti. Tünel kıvrılıyor; merkez eğrisi cx(s), cy(s). Uçuş, nişan ve değme
+ * hesabının tamamı bu uzayda yapılıyor, ekranda görünen de aynı uzay:
+ * çerçevenin içinden geçtiysen açılır, geçmediysen açılmaz.
+ */
+function baslat(VERI) {
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+var kap = $('#ucus'), T3 = window.THREE;
+function hata(m) { $('#hata').textContent = m; $('#hata').style.display = 'grid'; }
+if (!T3) { hata('three.js could not be loaded. Is this file inside the site folder?'); return; }
+
+/* ═══ 1 · AYARLAR ═══ */
+var SEYIR = 46;            // kendi haline bırakılınca hız (birim/sn)
+var GAZ = 150;             // Boşluk basılıyken
+var ACI = 0.74;            // burnun en çok dönebildiği açı (radyan)
+var TEPKI = 6.5;           // burnun komutu izleme çabukluğu (1/sn)
+var SINIR = 38;            // mekik eksenden en çok bu kadar uzaklaşır
+var BOYU = 0.62;           // mekiğin ölçeği: nişanı kapatmasın
+var TUP = 58;              // tünel duvarının yarıçapı
+var ARA = 95;              // art arda iki görselin arası
+var ILK = 1050;            // ilk görselin yeri (öncesi Güneş Sistemi)
+var KALKIS = 135;          // Dünya'dan ilk mektuba kadar kendiliğinden hız
+var YANAL = 72;            // yana en çok bu hızla gidilir (birim/sn)
+var GORUS = 700;           // görseller bu mesafeden itibaren var
+var GECIS = 100;           // bundan hızlıyken görsellerin içinden geçilir, açılmaz
+var PAY_U = 2.6, PAY_V = 2;// değmede kanat payı
+
+var AYLAR = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var YIL_MS = 31557600000, SIMDI = Date.now();
+function tarihYaz(t) { var d = new Date(t); return d.getUTCDate() + ' ' + AYLAR[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+function ondalik(x, n) { return x.toFixed(n); }
+function kis(x, a, b) { return x < a ? a : x > b ? b : x; }
+function yumusak(k) { return k * k * (3 - 2 * k); }
+
+/* ═══ 2 · VERİ ve YERLEŞİM ═══ */
+var ogeler = VERI.filter(function (o) { return !isNaN(Date.parse(o.iso)); });
+ogeler.forEach(function (o) { o.t = Date.parse(o.iso); });
+ogeler.sort(function (a, b) { return b.t - a.t; });          // yeniden eskiye
+ogeler.forEach(function (o, i) {
+  /* Altın açı: art arda gelenler kesitin hep başka yerinde, böylece
+     iki çerçeve hiçbir zaman üst üste binmiyor. */
+  var a = i * 2.39996 + 0.6, r = 16 + 13 * Math.abs(Math.sin(i * 1.7));   // orta boş: düz giden hiçbirine değmez
+  o.s = ILK + i * ARA;
+  o.u = Math.cos(a) * r * 1.12;
+  o.v = Math.sin(a) * r * 0.8;
+  o.en = 21; o.boy = o.dikey ? 21 : 14.5; if (o.dikey) o.en = 12.5;
+});
+var SON = ogeler[ogeler.length - 1].s;
+/* Dünya'dan ilk mektuba: ışığın buraya gelme süresi (saniye). Gezegenler
+   ışık dakikaları ve saatleri ölçeğinde; en yeni mektup bile çoktan dışarıda. */
+var DURAK = [[-150, .05], [70, 1.3], [175, 750], [310, 2600], [450, 4800], [600, 9600], [745, 14900], [870, 87000], [ILK, (SIMDI - ogeler[0].t) / 1000]];
+function isikSuresi(s) {
+  if (s <= DURAK[0][0]) return DURAK[0][1];
+  for (var i = 1; i < DURAK.length; i++) if (s <= DURAK[i][0]) {
+    var a = DURAK[i - 1], b = DURAK[i], k = (s - a[0]) / (b[0] - a[0]);
+    return Math.exp(Math.log(a[1]) + (Math.log(b[1]) - Math.log(a[1])) * k);
+  }
+  return DURAK[DURAK.length - 1][1];
+}
+function sureYaz(sn) {
+  var b = sn < 60 ? [sn, 'second'] : sn < 3600 ? [sn / 60, 'minute'] : sn < 86400 ? [sn / 3600, 'hour'] : sn < 86400 * 60 ? [sn / 86400, 'day'] : [sn / 86400 / 30.44, 'month'];
+  var n = ondalik(b[0], b[0] < 10 ? 1 : 0); return n + ' light-' + b[1] + (n === '1.0' ? '' : 's');
+}
+function zamanda(s) {
+  if (s <= ILK) return SIMDI - isikSuresi(s) * 1000;
+  var k = (s - ILK) / ARA, i = Math.min(ogeler.length - 1, Math.floor(k)), j = Math.min(ogeler.length - 1, i + 1);
+  return ogeler[i].t + (ogeler[j].t - ogeler[i].t) * Math.min(1, k - i);
+}
+function zamaninYeri(t) {
+  var a = -150, b = SON;
+  for (var i = 0; i < 40; i++) { var m = (a + b) / 2; if (zamanda(m) > t) a = m; else b = m; }
+  return (a + b) / 2;
+}
+var ANAHTAR = 'luka-ucus-acilan', acilan = {};
+try { JSON.parse(localStorage.getItem(ANAHTAR) || '[]').forEach(function (i) { acilan[i] = 1; }); } catch (e) {}
+
+/* ═══ 3 · SAHNE ═══ */
+var tuval = $('#tuval'), boya;
+try { boya = new T3.WebGLRenderer({ canvas: tuval, antialias: true }); }
+catch (e) { hata('This browser could not start 3D graphics (WebGL).'); return; }
+boya.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.6 : 2));
+var ZEMIN = 0x0a0d15, sahne = new T3.Scene();
+sahne.background = new T3.Color(ZEMIN);
+sahne.fog = new T3.FogExp2(ZEMIN, 0.00165);
+var kamera = new T3.PerspectiveCamera(62, 1, 0.3, 3000);
+sahne.add(new T3.HemisphereLight(0xbfd6ff, 0x2a2016, 1.5));
+var gunes = new T3.DirectionalLight(0xfff0d8, 2.6); sahne.add(gunes); sahne.add(gunes.target);
+
+function cx(s) { return 60 * Math.sin(s / 360) + 14 * Math.sin(s / 140 + 1.3); }
+function cy(s) { return 40 * Math.sin(s / 290 + 0.7) + 9 * Math.sin(s / 121); }
+function dunya(u, v, s, h) { return (h || new T3.Vector3()).set(cx(s) + u, cy(s) + v, -s); }
+var EGRI = 'vec2 egri(float s){return vec2(60.*sin(s/360.)+14.*sin(s/140.+1.3),40.*sin(s/290.+.7)+9.*sin(s/121.));}';
+function tuvalYap(g, y, ciz) {
+  var c = document.createElement('canvas'); c.width = g; c.height = y; ciz(c.getContext('2d'), g, y);
+  var t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+var parilti = tuvalYap(128, 128, function (x) {
+  var g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.18, 'rgba(255,255,255,.55)');
+  g.addColorStop(.5, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+});
+function isik(renk, boyut, op) {
+  var s = new T3.Sprite(new T3.SpriteMaterial({ map: parilti, color: renk, transparent: true, opacity: op === undefined ? 1 : op,
+    blending: T3.AdditiveBlending, depthWrite: false }));
+  s.scale.setScalar(boyut); return s;
+}
+
+/* Tünel: mekikle birlikte ilerleyen bir boru parçası; kıvrımı gölgelendiricide. */
+var tupMal = new T3.ShaderMaterial({
+  side: T3.FrontSide, transparent: true, depthWrite: false, blending: T3.AdditiveBlending,
+  uniforms: { bas: { value: 0 }, akis: { value: 0 }, gaz: { value: 0 } },
+  vertexShader: EGRI + 'uniform float bas;varying float vS,vA,vD;void main(){float s=bas+position.z;vS=s;vA=uv.x;' +
+    'vec4 p=viewMatrix*vec4(egri(s)+position.xy,-s,1.);vD=length(p.xyz);gl_Position=projectionMatrix*p;}',
+  fragmentShader: 'varying float vS,vA,vD;uniform float akis,gaz;' +
+    'float cizgi(float x,float k){float f=abs(fract(x-.5)-.5);float w=fwidth(x);return (1.-smoothstep(w*k,w*(k+1.),f))*min(1.,.16/w);}' +
+    'float ras(float n){return fract(sin(n*91.7)*4375.5);}' +
+    'void main(){float halka=cizgi(vS/47.5,.5),tel=cizgi(vA*28.,.2);' +
+    'float ko=vA*420.,k=floor(ko),kf=fract(ko);float hizi=.6+ras(k);float y=fract((vS+akis*hizi)/(260.+240.*ras(k+7.))+ras(k+3.));' +
+    'float iz=smoothstep(.72,1.,y)*step(.8,ras(k+11.))*sin(kf*3.1416);' +
+    'float sis=exp(-vD*vD*2.4e-6)*smoothstep(6.,60.,vD);' +
+    'vec3 c=vec3(.30,.52,.86)*(halka*.62+tel*.3)+mix(vec3(.55,.75,1.),vec3(1.,.84,.58),ras(k+5.))*iz*(.42+gaz*.5);' +
+    'gl_FragColor=vec4(c*sis,1.);}'
+});
+(function () {
+  var g = new T3.CylinderGeometry(TUP, TUP, 1500, 84, 150, true);
+  g.rotateX(Math.PI / 2); g.translate(0, 0, 0);
+  var m = new T3.Mesh(g, tupMal); m.frustumCulled = false; sahne.add(m);
+})();
+
+/* Dışarısı: ışık hızında akan yıldızlar. */
+var yildizMal = new T3.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: T3.AdditiveBlending,
+  uniforms: { bas: { value: 0 }, akis: { value: 0 }, boy: { value: 14 } },
+  vertexShader: EGRI + 'uniform float bas,akis,boy;attribute vec3 yer;attribute vec4 huy;varying vec3 vR;varying float vD;' +
+    'void main(){float z=mod(yer.z-akis*huy.w,1500.)-750.;float s=bas+z+huy.x*boy;vec4 p=viewMatrix*vec4(egri(bas+z)+yer.xy,-s,1.);' +
+    'vD=length(p.xyz);vR=mix(vec3(.62,.79,1.),vec3(1.,.82,.58),huy.y)*(1.-huy.x*.9)*huy.z*(1.-smoothstep(600.,750.,abs(z)));gl_Position=projectionMatrix*p;}',
+  fragmentShader: 'varying vec3 vR;varying float vD;void main(){gl_FragColor=vec4(vR*exp(-vD*vD*2.e-6),1.);}'
+});
+(function () {
+  var n = 1300, y = new Float32Array(n * 6), h = new Float32Array(n * 8), g = new T3.BufferGeometry();
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * 6.2832, r = TUP + 10 + Math.pow(Math.random(), 1.6) * 330, z = Math.random() * 1500;
+    var sicak = Math.random() < .25 ? 1 : 0, p = .35 + Math.random() * .65, hz = .75 + Math.random() * .5;
+    for (var k = 0; k < 2; k++) {
+      y.set([Math.cos(a) * r, Math.sin(a) * r, z], (i * 2 + k) * 3);
+      h.set([k, sicak, p, hz], (i * 2 + k) * 4);
+    }
+  }
+  g.setAttribute('position', new T3.BufferAttribute(y, 3));
+  g.setAttribute('yer', new T3.BufferAttribute(y, 3));
+  g.setAttribute('huy', new T3.BufferAttribute(h, 4));
+  var m = new T3.LineSegments(g, yildizMal); m.frustumCulled = false; sahne.add(m);
+})();
+
+/* ═══ 4 · GEÇİLEN YERLER ═══
+   Bir sinyalin yaşı, aldığı yoldur: 4,2 yıl önceki mektup şu an Proxima
+   Centauri kadar uzakta. Yıldızlar gerçek uzaklıklarına göre duruyor.
+   Gezegenler ışık saatleriyle ölçülür; hepsi tünelin ağzında. */
+var yerler = [];
+function etiket(ad, alt) {
+  var t = tuvalYap(768, 150, function (x) {
+    x.textAlign = 'center'; x.fillStyle = '#fff3d2'; x.font = '600 58px "Helvetica Neue",Arial,sans-serif'; x.fillText(ad, 384, 62);
+    x.fillStyle = '#9fc0e6'; x.font = '38px "Helvetica Neue",Arial,sans-serif'; x.fillText(alt, 384, 118);
+  });
+  var s = new T3.Sprite(new T3.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(62, 12.1, 1); return s;
+}
+function yerKoy(nesne, s, aci, uzak, yaricap, ad, alt) {
+  var g = new T3.Group(); g.add(nesne); dunya(Math.cos(aci) * uzak, Math.sin(aci) * uzak, s, g.position);
+  if (ad) { var e = etiket(ad, alt); e.position.y = -yaricap - 11; g.add(e); }
+  sahne.add(g); yerler.push({ g: g, n: nesne, s: s });
+}
+function gezegen(r, ciz, halka) {
+  var g = new T3.Group();
+  g.add(new T3.Mesh(new T3.SphereGeometry(r, 48, 32), new T3.MeshStandardMaterial({ map: tuvalYap(512, 256, ciz), roughness: .95 })));
+  if (halka) {
+    var hg = new T3.RingGeometry(r * 1.35, r * 2.25, 96, 1), p = hg.attributes.position, uv = hg.attributes.uv;
+    for (var i = 0; i < p.count; i++) uv.setXY(i, (Math.hypot(p.getX(i), p.getY(i)) / r - 1.35) / .9, .5);
+    var h = new T3.Mesh(hg, new T3.MeshBasicMaterial({ side: T3.DoubleSide, transparent: true, map: tuvalYap(256, 4, function (x) {
+      for (var i = 0; i < 256; i++) { x.fillStyle = 'rgba(226,204,160,' + (i > 150 && i < 168 ? .05 : .35 + .4 * Math.abs(Math.sin(i * .21) * Math.cos(i * .057))) + ')'; x.fillRect(i, 0, 1, 4); }
+    }) }));
+    h.rotation.set(1.25, .25, 0); g.add(h);
+  }
+  return g;
+}
+function kusak(renkler) { return function (x, g, y) {
+  for (var j = 0; j < y; j++) { x.fillStyle = renkler[Math.floor((j / y) * renkler.length + .6 * Math.sin(j * .19)) % renkler.length] || renkler[0]; x.fillRect(0, j, g, 1); }
+  x.globalAlpha = .14; for (var i = 0; i < 260; i++) { x.fillStyle = i % 2 ? '#fff' : '#402a18'; x.fillRect(Math.random() * g, Math.random() * y, 20 + Math.random() * 90, 1.5); }
+}; }
+function lekeli(zemin, lekeler, n, enb) { return function (x, g, y) {
+  x.fillStyle = zemin; x.fillRect(0, 0, g, y);
+  for (var i = 0; i < n; i++) { x.globalAlpha = .25 + Math.random() * .5; x.fillStyle = lekeler[i % lekeler.length]; x.beginPath();
+    x.ellipse(Math.random() * g, y * (.1 + Math.random() * .8), 4 + Math.random() * enb, 3 + Math.random() * enb * .55, Math.random() * 3, 0, 7); x.fill(); }
+}; }
+yerKoy(gezegen(34, lekeli('#1f5fa8', ['#3f8a4e', '#4f9a58', '#a99a62', '#ffffff', '#ffffff'], 90, 38)), 60, 2.7, 118, 34, 'Earth', 'today');
+yerKoy(gezegen(9, lekeli('#a8a49c', ['#8a867e', '#bdb9b0', '#76736c'], 120, 14)), 130, .35, 84, 9, 'Moon', '1.3 light-seconds');
+yerKoy(gezegen(15, lekeli('#b5562e', ['#8f3f22', '#c9744a', '#7a351d'], 110, 30)), 235, 3.5, 98, 15, 'Mars', 'light-minutes away');
+yerKoy(gezegen(38, kusak(['#d9b78c', '#b98a5e', '#ead2ac', '#a87450', '#e0c199'])), 370, .5, 128, 38, 'Jupiter', 'about 43 light-minutes');
+yerKoy(gezegen(28, kusak(['#e3cf9c', '#d3b980', '#efe0b6']), true), 510, 2.7, 130, 34, 'Saturn', 'about 80 light-minutes');
+yerKoy(gezegen(21, kusak(['#a9dfe3', '#b8e8ea', '#9ed6dc'])), 640, .3, 112, 21, 'Uranus', 'under 3 light-hours');
+yerKoy(gezegen(20, kusak(['#3a62c9', '#2f55b8', '#4a74d8', '#3560c4'])), 755, 3.4, 108, 20, 'Neptune', 'about 4 light-hours');
+(function () {      // Voyager 1: insan yapısı en uzak nesne
+  var g = new T3.Group(), ak = new T3.MeshStandardMaterial({ color: 0xe8e6df, roughness: .5, side: T3.DoubleSide }), al = new T3.MeshStandardMaterial({ color: 0xc89b45, roughness: .4, metalness: .5 });
+  g.add(new T3.Mesh(new T3.SphereGeometry(7, 32, 12, 0, 6.2832, 0, .75).rotateX(-Math.PI / 2), ak));
+  var k = new T3.Mesh(new T3.CylinderGeometry(2.6, 2.6, 2, 10).rotateX(Math.PI / 2), al); k.position.z = -8; g.add(k);
+  [[1, 0, 22], [-1, .25, 11], [-.4, -1, 12]].forEach(function (y) { var c = new T3.Mesh(new T3.CylinderGeometry(.16, .16, y[2], 6), ak), v = new T3.Vector3(y[0], y[1], 0).normalize();
+    c.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), v); c.position.copy(v).multiplyScalar(y[2] / 2); c.position.z = -8; g.add(c); });
+  yerKoy(g, 880, .8, 74, 9, 'Voyager 1', 'about 1 light-day');
+})();
+(function () {      // Oort bulutu: en yeni mektupların geçtiği buzlu cisimler
+  for (var i = 0; i < 16; i++) {
+    var r = 4 + Math.random() * 8, geo = new T3.IcosahedronGeometry(r, 3), p = geo.attributes.position;
+    for (var k = 0; k < p.count; k++) { var X = p.getX(k), Y = p.getY(k), Z = p.getZ(k), b = 1 + .17 * Math.sin(X * .7 + i) * Math.cos(Y * .6 - i) + .1 * Math.sin(Z * 1.1 + i * 2); p.setXYZ(k, X * b * 1.25, Y * b, Z * b); }
+    geo.computeVertexNormals();
+    yerKoy(new T3.Mesh(geo, new T3.MeshStandardMaterial({ color: [0x8fa6b8, 0x9b9389, 0x7f8fa3][i % 3], roughness: .9 })), 960 + i * 34, i * 2.4, 76 + Math.random() * 50, r);
+  }
+})();
+[['Proxima Centauri', 4.2465, 0xff7a4a, 20, 2.7], ['Alpha Centauri', 4.36, 0xffe2a8, 34, .5], ['Barnard\u2019s Star', 5.96, 0xff8a55, 22, 3.6], ['Luhman 16', 6.5, 0xb0523a, 16, 5.6], ['WISE 0855', 7.43, 0x7a3a4e, 13, 1.1]].forEach(function (y) {
+  var s = zamaninYeri(SIMDI - y[1] * YIL_MS); if (s >= SON) return;
+  var g = new T3.Group(); g.add(new T3.Mesh(new T3.SphereGeometry(y[3], 40, 28), new T3.MeshBasicMaterial({ color: y[2] })));
+  g.add(isik(y[2], y[3] * 9, .8)); g.add(isik(0xffffff, y[3] * 3.6, .55));
+  yerKoy(g, s, y[4], 135, y[3], y[0], ondalik(y[1], 1) + ' light-years');
+});
+(function () {      // bulutsular ve galaksiler
+  var bulut = tuvalYap(256, 256, function (x) { for (var i = 0; i < 46; i++) { var a = Math.random() * 6.3, r = Math.random() * 66, X = 128 + Math.cos(a) * r, Y = 128 + Math.sin(a) * r, q = 18 + Math.random() * 42;
+    var g = x.createRadialGradient(X, Y, 0, X, Y, q); g.addColorStop(0, 'rgba(255,255,255,.13)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); } });
+  var galaksi = tuvalYap(256, 256, function (x) { for (var i = 0; i < 5200; i++) { var k = Math.random(), a = k * 8.5 + (i % 2) * Math.PI + (Math.random() - .5) * .9, r = 8 + k * 108;
+    x.fillStyle = 'rgba(' + (k < .3 ? '255,226,180,' : '170,200,255,') + (.75 - k * .6) + ')'; x.fillRect(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 1.3, 1.3); } });
+  var renk = [0x6a5cff, 0x2f8fd0, 0xc0508a, 0xd08a3a, 0x2fa88a];
+  for (var s = 1500, i = 0; s < SON; s += 620, i++) {
+    var gal = i % 3 === 1, a = i * 2.1, m = new T3.Sprite(new T3.SpriteMaterial({ map: gal ? galaksi : bulut, color: gal ? 0xffffff : renk[i % 5], transparent: true, opacity: gal ? .9 : .55, blending: T3.AdditiveBlending, depthWrite: false, rotation: i }));
+    m.scale.set(gal ? 130 : 330, gal ? 62 : 330, 1); yerKoy(m, s, a, gal ? 165 : 210, 0);
+  }
+})();
+
+/* ═══ 5 · MEKİK ═══ */
+var mekik = new T3.Group(), alevler = [], kanatUcu = [];
+(function () {
+  var beyaz = new T3.MeshStandardMaterial({ color: 0xf1eee6, roughness: .5, metalness: .12 });
+  var siyah = new T3.MeshStandardMaterial({ color: 0x23262d, roughness: .7 });
+  var gri = new T3.MeshStandardMaterial({ color: 0x7c828c, roughness: .4, metalness: .6 });
+  function ekle(g, m) { var a = new T3.Mesh(g, m); mekik.add(a); return a; }
+  var pr = [[0, 4.3], [.24, 4.18], [.5, 3.85], [.76, 3.2], [.93, 2.3], [1, 1.2], [1, -3], [.92, -3.4], [0, -3.4]].map(function (p) { return new T3.Vector2(p[0], p[1]); });
+  ekle(new T3.LatheGeometry(pr, 40).rotateX(-Math.PI / 2), beyaz);
+  var ka = ekle(new T3.LatheGeometry(pr, 24, Math.PI * .56, Math.PI * .88).rotateX(-Math.PI / 2), siyah); ka.scale.set(1.025, 1.025, 1.012);
+  function kalip(n, d) { var s = new T3.Shape(); n.forEach(function (p, i) { i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]); }); return new T3.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: .06, bevelThickness: .05, bevelSegments: 2 }); }
+  [1, -1].forEach(function (y) {
+    var n = [[.6, 2.5], [1.35, .5], [3.9, -2.3], [3.9, -3.1], [.6, -3.1]].map(function (p) { return [p[0] * y, p[1]]; });
+    var k = ekle(kalip(n, .13).rotateX(-Math.PI / 2), beyaz); k.position.y = -.5;
+    var a = ekle(kalip(n, .05).rotateX(-Math.PI / 2), siyah); a.position.y = -.62;
+    var p = ekle(new T3.CapsuleGeometry(.36, 1.3, 6, 16).rotateX(Math.PI / 2), beyaz); p.position.set(.62 * y, .68, 2.7);
+    var u = new T3.Object3D(); u.position.set(3.95 * y, -.45, 2.9); mekik.add(u); kanatUcu.push(u);
+    var l = isik(y > 0 ? 0x66ff99 : 0xff5a4a, .9, .9); l.position.copy(u.position); mekik.add(l);
+  });
+  var d = ekle(kalip([[-.4, 0], [-2.5, 2.5], [-3.3, 2.5], [-2.9, 0]], .12).rotateY(Math.PI / 2), beyaz); d.position.set(-.06, .9, 0);
+  var c = ekle(new T3.SphereGeometry(.62, 24, 14), new T3.MeshStandardMaterial({ color: 0x10202e, roughness: .12, metalness: .7 })); c.scale.set(1, .55, 1); c.position.set(0, .52, -2.7);
+  var yazi = ekle(new T3.PlaneGeometry(1.9, .7), new T3.MeshBasicMaterial({ transparent: true, map: tuvalYap(256, 94, function (x) { x.fillStyle = '#1d4f91'; x.font = '700 78px "Helvetica Neue",Arial,sans-serif'; x.textAlign = 'center'; x.fillText('LUKA', 128, 74); }) }));
+  yazi.rotation.x = -Math.PI / 2; yazi.position.set(2.05, -.27, 2.2);
+  [[0, .52], [-.46, -.2], [.46, -.2]].forEach(function (p) {
+    var l = ekle(new T3.CylinderGeometry(.24, .4, .62, 20, 1, true).rotateX(-Math.PI / 2), gri); l.material.side = T3.DoubleSide; l.position.set(p[0], p[1], 3.65);
+    var a = new T3.Mesh(new T3.ConeGeometry(.33, 1, 18, 1, true).translate(0, .5, 0).rotateX(Math.PI / 2), new T3.MeshBasicMaterial({ color: 0x7fc4ff, transparent: true, opacity: .55, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide }));
+    a.position.set(p[0], p[1], 3.9); mekik.add(a);
+    var g = isik(0x8fd0ff, 1.6, .9); g.position.set(p[0], p[1], 4); mekik.add(g); alevler.push({ a: a, g: g });
+  });
+})();
+sahne.add(mekik);
+var IZ = 34, izler = kanatUcu.map(function () {
+  var g = new T3.BufferGeometry(), r = new Float32Array(IZ * 3);
+  g.setAttribute('position', new T3.BufferAttribute(new Float32Array(IZ * 3), 3));
+  for (var i = 0; i < IZ; i++) { var k = Math.pow(1 - i / IZ, 1.6); r.set([.6 * k, .8 * k, k], i * 3); }
+  g.setAttribute('color', new T3.BufferAttribute(r, 3));
+  var l = new T3.Line(g, new T3.LineBasicMaterial({ vertexColors: true, transparent: true, blending: T3.AdditiveBlending, depthWrite: false, fog: false }));
+  l.frustumCulled = false; sahne.add(l); return l;
+});
+
+/* ═══ 6 · GÖRSELLER ═══ uzayda duran gerçek çerçeveler */
+var RENK = { not: 0x86b8ee, video: 0x86e0ae, site: 0xf0b968 };
+function tur(o) { return RENK[o.tur] ? o.tur : 'not'; }
+/* Luka Türkçe bilmiyor: önce İngilizcesi, aslı kartta bir düğmenin arkasında. */
+function yazi(o) { return o.ing || o.metin || ''; }
+function baslik(o) { return o.tur === 'not' ? tarihYaz(o.t) : o.ad; }
+var kose = (function () {      // nişan köşeleri: birim karenin dört köşesi
+  var p = []; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (k) { p.push(k[0], k[1], 0, k[0] * .74, k[1], 0, k[0], k[1], 0, k[0], k[1] * .66, 0); });
+  var g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(p, 3)); return g;
+})();
+function sar(x, metin, X, Y, en, sat, enCok) {
+  var s = '', n = 0; metin.split(/\s+/).some(function (k) {
+    if (x.measureText(s + k).width > en && s) { if (++n >= enCok) { x.fillText(s.trim() + '…', X, Y); s = ''; return true; } x.fillText(s, X, Y); Y += sat; s = ''; }
+    s += k + ' '; return false; }); if (s) x.fillText(s, X, Y);
+}
+function yaziliYuz(o) { return tuvalYap(640, 440, function (x) {
+  x.fillStyle = '#efe7d8'; x.fillRect(0, 0, 640, 440); x.fillStyle = '#26221d'; x.font = '34px Georgia,serif';
+  sar(x, yazi(o) || o.ad || '', 44, 78, 550, 48, 7);
+  if (o.tur === 'video') { x.fillStyle = '#c4302b'; x.beginPath(); x.moveTo(290, 300); x.lineTo(290, 380); x.lineTo(360, 340); x.fill(); }
+}); }
+function resimAdresi(o) { return o.gorsel || (o.yt ? 'https://i.ytimg.com/vi/' + o.yt + '/hqdefault.jpg' : ''); }
+/* Çözme ve küçültme ana iş parçacığının dışında: uçuş takılmasın. */
+function resimAl(o, bitti) {
+  var u = resimAdresi(o); if (!u) return bitti(null);
+  fetch(u, { mode: 'cors' }).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+    .then(function (b) { return createImageBitmap(b); })
+    .then(function (b) {
+      var k = Math.min(1, 720 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      /* YouTube'un 4:3 küçük resminde üst ve alt siyah şerit var; kesiliyor. */
+      var kes = o.gorsel ? 0 : Math.max(0, (b.height - b.width * 9 / 16) / 2);
+      c.width = Math.round(b.width * k); c.height = Math.round((b.height - 2 * kes) * k);
+      c.getContext('2d').drawImage(b, 0, kes, b.width, b.height - 2 * kes, 0, 0, c.width, c.height); b.close();
+      var t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; bitti(t, c.width / c.height);
+    }).catch(function () { bitti(null); });
+}
+function olcule(o, oran) {     // alan aşağı yukarı sabit: dikey de yatay da aynı kolaylıkta
+  var A = 300; oran = kis(oran, .52, 1.9); o.boy = Math.sqrt(A / oran); o.en = o.boy * oran;
+  var P = o.p; if (!P) return;
+  P.resim.scale.set(o.en, o.boy, 1); P.cerceve.scale.set(o.en + .9, o.boy + .9, 1);
+  P.kose.scale.set(o.en / 2 + 1.5, o.boy / 2 + 1.5, 1); P.yazi.position.y = -o.boy / 2 - 2.3; P.isik.scale.set(o.en * 2.5, o.boy * 2.5, 1);
+}
+var KARE = new T3.PlaneGeometry(1, 1);
+function kur(o) {
+  var g = new T3.Group(), r = RENK[tur(o)], P = o.p = { g: g };
+  P.isik = isik(r, 40, .34); P.isik.position.z = -1; g.add(P.isik);
+  P.cerceve = new T3.Mesh(KARE, new T3.MeshBasicMaterial({ color: r, transparent: true })); P.cerceve.position.z = -.12; g.add(P.cerceve);
+  P.resim = new T3.Mesh(KARE, new T3.MeshBasicMaterial({ color: 0x1a2030, transparent: true })); g.add(P.resim);
+  P.kose = new T3.LineSegments(kose, new T3.LineBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0, fog: false })); P.kose.position.z = .3; g.add(P.kose);
+  P.yazi = new T3.Mesh(KARE, new T3.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tuvalYap(768, 92, function (x) {
+    x.fillStyle = acilan[o.id] ? '#8fa3bd' : '#fff3d2'; x.font = '600 50px "Helvetica Neue",Arial,sans-serif'; x.textAlign = 'center';
+    var b = (acilan[o.id] ? '✓ ' : '') + baslik(o); while (x.measureText(b).width > 740) b = b.slice(0, -2).trim() + '…'; x.fillText(b, 384, 62); }) }));
+  P.yazi.scale.set(25, 3, 1); g.add(P.yazi);
+  dunya(o.u, o.v, o.s, g.position); sahne.add(g); olcule(o, o.oran || (o.dikey ? .5625 : 1.45));
+  resimAl(o, function (t, oran) {
+    if (o.p !== P) { if (t) t.dispose(); return; }
+    if (!t) { t = yaziliYuz(o); oran = 640 / 440; }
+    o.oran = oran; P.resim.material.map = t; P.resim.material.color.set(acilan[o.id] ? 0x9a9a9a : 0xffffff); P.resim.material.needsUpdate = true; olcule(o, oran);
+  });
+}
+function yik(o) {
+  var P = o.p; o.p = null; sahne.remove(P.g);
+  [P.isik, P.cerceve, P.resim, P.kose, P.yazi].forEach(function (m) { if (m.material.map && m.material.map !== parilti) m.material.map.dispose(); m.material.dispose(); });
+}
+
+/* Nişangâh: burnun ucundan çıkan doğru üzerinde iki halka. */
+function nisanHalka(r, k) { var s = new T3.Sprite(new T3.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, fog: false, map: tuvalYap(128, 128, function (x) {
+  x.strokeStyle = '#fff'; x.lineWidth = k; x.beginPath(); x.arc(64, 64, 46, 0, 7); x.stroke();
+  [[64, 4, 64, 26], [64, 102, 64, 124], [4, 64, 26, 64], [102, 64, 124, 64]].forEach(function (c) { x.beginPath(); x.moveTo(c[0], c[1]); x.lineTo(c[2], c[3]); x.stroke(); }); }) }));
+  s.scale.setScalar(r); s.renderOrder = 9; sahne.add(s); return s; }
+var nisanYakin = nisanHalka(4.6, 7), nisanUzak = nisanHalka(5.2, 9);
+var halkaYuz = tuvalYap(128, 128, function (x) { x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.arc(64, 64, 56, 0, 7); x.stroke(); });
+var patSira = 0, patlama = [0, 1, 2, 3].map(function () {
+  var s = isik(0xffe08a, 1, 0), h = new T3.Sprite(new T3.SpriteMaterial({ map: halkaYuz, color: 0xffe08a, transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, fog: false }));
+  s.material.fog = false; sahne.add(s); sahne.add(h); return { s: s, h: h, k: 0, b: 1 };
+});
+var dalga = isik(0xfff0c8, 1, 0); dalga.material.fog = false; sahne.add(dalga);
+
+/* ═══ 7 · KUMANDA ═══ */
+var TUS = { ArrowLeft: 'sol', ArrowRight: 'sag', ArrowUp: 'yukari', ArrowDown: 'asagi', KeyA: 'sol', KeyD: 'sag', KeyW: 'yukari', KeyS: 'asagi',
+  Space: 'gaz', ShiftLeft: 'fren', ShiftRight: 'fren',
+  /* sayısal tuş takımı: 8 4 6 2 yön, köşeler çapraz, 0 hızlan, 5 dur, Enter dön */
+  Numpad4: 'sol', Numpad6: 'sag', Numpad8: 'yukari', Numpad2: 'asagi', Numpad7: 'sol yukari', Numpad9: 'sag yukari', Numpad1: 'sol asagi', Numpad3: 'sag asagi',
+  Numpad0: 'gaz', NumpadAdd: 'gaz', Numpad5: 'fren', NumpadDecimal: 'fren' };
+var tusta = {};              // basılı fiziksel tuşlar; aynı işi iki tuş yapabilir
+function basiliYaz() { basili = {}; Object.keys(tusta).forEach(function (c) { if (tusta[c]) TUS[c].split(' ').forEach(function (t) { basili[t] = 1; }); }); if (dokunus.gaz) basili.gaz = 1; if (dokunus.fren) basili.fren = 1; if (kol.gaz) basili.gaz = 1; if (kol.fren) basili.fren = 1; }
+function birakHepsi() { tusta = {}; dokunus = {}; basili = {}; cubukX = cubukY = 0; cubukCiz(); document.querySelectorAll('.dokun').forEach(function (b) { b.classList.remove('on'); }); }
+/* Oyun kolu: sol çubuk ya da yön tuşları, ✕/R2 hızlan, ◯/L2 dur, △ dön. */
+var kolYok = !navigator.getGamepads, kol = { x: 0, y: 0, gaz: 0, fren: 0, once: {} }, dokunus = {};
+function kolOku() {
+  if (kolYok) return;
+  var l, p = null; try { l = navigator.getGamepads(); } catch (e) { kolYok = true; return; }      // file:// çerçevesinde yasak for (var i = 0; i < l.length; i++) if (l[i] && l[i].connected && l[i].mapping === 'standard') { p = l[i]; break; }
+  if (!p) { if (kol.gaz || kol.fren || kol.x || kol.y) { kol = { x: 0, y: 0, gaz: 0, fren: 0, once: {} }; basiliYaz(); } return; }
+  function b(n) { var q = p.buttons[n]; return q && (q.pressed || q.value > .3) ? 1 : 0; }
+  function e(v) { return Math.abs(v) < .16 ? 0 : (v - Math.sign(v) * .16) / .84; }
+  kol.x = kis(e(p.axes[0] || 0) + b(15) - b(14), -1, 1); kol.y = kis(-e(p.axes[1] || 0) + b(12) - b(13), -1, 1);
+  var g = b(0) || b(7), f = b(1) || b(6), u = b(3), yeni = g && !kol.once.g || f && !kol.once.f;
+  if (O.mod === 'kart') { if (yeni && O.saat - O.kartSaati > .7) kartKapat(); g = f = 0; }
+  else if (u && !kol.once.u) don();
+  kol.once = { g: b(0) || b(7), f: b(1) || b(6), u: u }; if (kol.x || kol.y || g || f) kullan();
+  if (g !== kol.gaz || f !== kol.fren) { kol.gaz = g; kol.fren = f; basiliYaz(); }
+}
+var basili = {}, cubukX = 0, cubukY = 0, parmak = null, pX = 0, pY = 0, kullandi = 0;
+function kullan() { if (++kullandi === 6) setTimeout(function () { $('#ipucu').classList.add('sonuk'); }, 5000); }
+addEventListener('keydown', function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var t = TUS[e.code];
+  if (O.mod === 'kart') {
+    if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { $('#metin').scrollTop += e.code === 'ArrowDown' ? 60 : -60; e.preventDefault(); return; }
+    if (e.target.closest && e.target.closest('a') && e.code === 'Enter') return;
+    if (e.code === 'Escape' || e.code === 'Enter' || e.code === 'NumpadEnter' || t === 'gaz' || e.code === 'Space' || t === 'sol' || t === 'sag') {
+      e.preventDefault();
+      /* Karta tuşa basarak varılıyor: basılı kalan tuş kartı kapatmasın. */
+      if (!e.repeat && O.saat - O.kartSaati > (e.code === 'Escape' ? 0 : .7)) kartKapat();
+    }
+    return;
+  }
+  if (e.code === 'Escape') { if (!e.repeat && window.parent !== window) window.parent.postMessage({ luka: 'kapat' }, '*'); return; }
+  if ((e.code === 'KeyR' || e.code === 'NumpadEnter') && !e.repeat) { don(); return; }
+  if (e.code === 'KeyM' && !e.repeat) { sesKapali = !sesKapali; haber(sesKapali ? 'Sound off' : 'Sound on'); return; }
+  if (!t) return;
+  e.preventDefault(); if (!e.repeat) { tusta[e.code] = 1; basiliYaz(); kullan(); }
+});
+addEventListener('keyup', function (e) { if (TUS[e.code]) { tusta[e.code] = 0; basiliYaz(); } });
+addEventListener('blur', birakHepsi);
+addEventListener('contextmenu', function (e) { if (matchMedia('(pointer:coarse)').matches) e.preventDefault(); });
+function cubukCiz() { var c = $('#cubuk'); c.classList.toggle('on', parmak !== null && parmakTur !== 'mouse'); if (parmak === null) return; c.style.left = pX + 'px'; c.style.top = pY + 'px'; c.firstElementChild.style.transform = 'translate(' + cubukX * 46 + 'px,' + -cubukY * 46 + 'px)'; }
+var parmakTur = '';
+$('#don').addEventListener('click', function () { don(); this.blur(); });
+tuval.addEventListener('pointerdown', function (e) { if (parmak !== null) return; parmakTur = e.pointerType; parmak = e.pointerId; pX = e.clientX; pY = e.clientY; tuval.setPointerCapture(parmak); cubukCiz(); kullan(); });
+tuval.addEventListener('pointermove', function (e) {
+  if (e.pointerId !== parmak) return; var R = parmakTur === 'touch' ? 58 : 90;
+  pX = kis(pX, e.clientX - R, e.clientX + R); pY = kis(pY, e.clientY - R, e.clientY + R);
+  cubukX = (e.clientX - pX) / R; cubukY = (pY - e.clientY) / R; cubukCiz();
+});
+function birak(e) { if (e.pointerId === parmak) { parmak = null; cubukX = cubukY = 0; cubukCiz(); } }
+tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
+[['#gaz', 'gaz'], ['#fren', 'fren']].forEach(function (d) {
+  var b = $(d[0]); b.addEventListener('pointerdown', function (e) { b.setPointerCapture(e.pointerId); dokunus[d[1]] = 1; b.classList.add('on'); basiliYaz(); kullan(); e.preventDefault(); });
+  ['pointerup', 'pointercancel'].forEach(function (o) { b.addEventListener(o, function () { dokunus[d[1]] = 0; b.classList.remove('on'); basiliYaz(); }); });
+});
+
+/* ═══ 8 · UÇUŞ ═══ */
+var O = { mod: 'uc', saat: 0, u: 0, v: -4, s: 0, hiz: 20, yaw: 0, pitch: 0, yatis: 0, yon: 1, donus: 0, donusBas: 0, donusSaat: -9,
+  kU: 0, kV: 0, k: 0, hedef: null, kart: null, sonKart: null, kartSaati: 0, akis: 0 };
+function haber(m, sn) { var h = $('#haber'); h.textContent = m; h.classList.add('on'); clearTimeout(haber.z); haber.z = setTimeout(function () { h.classList.remove('on'); }, (sn || 2.4) * 1000); }
+function donuyor() { return O.saat - O.donusSaat < 1.5; }
+function don() {
+  if (O.mod !== 'uc' || donuyor()) return;
+  O.donusBas = O.donus; O.donusSaat = O.saat; O.yon = -O.yon; O.sonKart = null;
+  haber(O.yon > 0 ? 'Into the past' : 'Back towards today');
+}
+/* Burnun gösterdiği doğru: D birim ileride kesitin neresinde oluruz? */
+function yatay(D) { return O.u + O.yon * Math.tan(O.yaw) * D; }
+function dikey(D) { return O.v + Math.tan(O.pitch) / Math.cos(O.yaw) * D; }
+
+/* IŞIK KOŞUSU: gaz basılıyken görsellere çarpmadan yakınından geçmek puan.
+   Kenara ne kadar yakınsa o kadar çok; art arda yakın geçişler katsayıyı
+   büyütür (en çok 8). Çarpmak katsayıyı sıfırlar ve mekiği yavaşlatır. */
+var YAKIN = 9, KILPAYI = 5;      // çerçevenin kenarına uzaklık
+var KOMBO_SURE = 2.2, TUR = { puan: 0, kombo: 0, sinyal: 0, sure: 0, bos: 0, acik: false, gecilen: {} }, enIyi = 0;
+try { enIyi = +localStorage.getItem('luka-ucus-siyirma') || 0; } catch (e) {}
+function sayi(n) { return n.toLocaleString('en-GB'); }
+function kenar(o, hu, hv) { return Math.hypot(Math.max(0, Math.abs(hu) - o.en / 2), Math.max(0, Math.abs(hv) - o.boy / 2)); }
+function gecti(o, hu, hv) {
+  var carpti = Math.abs(hu) < o.en / 2 + PAY_U && Math.abs(hv) < o.boy / 2 + PAY_V, m = kenar(o, hu, hv), p = 0, kil = m < KILPAYI;
+  if (!TUR.acik) { if (carpti || m > YAKIN) return; TUR = { puan: 0, kombo: 0, sinyal: 0, sure: 0, bos: 0, acik: true, gecilen: {} }; $('#haber').classList.remove('on'); $('#ipucu').classList.add('sonuk'); }
+  TUR.gecilen[o.id] = carpti ? 2 : 1; TUR.bos = 0;
+  if (carpti) { TUR.kombo = TUR.sure = 0; O.hiz *= .5; O.sarsinti = 1; yaz('Hit!', 'carpti'); can(0); titret([30, 40, 30]); }
+  else if (m <= YAKIN) {
+    TUR.sinyal++; TUR.kombo = Math.min(8, TUR.kombo + 1); TUR.sure = KOMBO_SURE; p = (kil ? 200 : 100) * TUR.kombo; yaz('+' + sayi(p) + (kil ? ' so close!' : ''), '');
+    var f = patlama[patSira++ % patlama.length]; f.k = 1; f.b = kil ? 1.4 : 1; can(TUR.kombo, kil); titret(12);
+  } else { p = 10; yaz('+10', 'uzak'); }
+  TUR.puan += p; turYaz();
+}
+function titret(n) { if (navigator.vibrate && parmakTur === 'touch') navigator.vibrate(n); }
+function yaz(m, sinif) {
+  var e = document.createElement('div'); e.className = 'arti ' + sinif; e.textContent = m;
+  _a.copy(mekik.position).project(kamera); e.style.left = kis((_a.x + 1) * 50, 16, 84) + '%'; e.style.top = kis((1 - _a.y) * 50 - 9, 20, 80) + '%';
+  kap.appendChild(e); setTimeout(function () { e.remove(); }, 950);
+}
+function turBitir() {
+  if (!TUR.acik) return; TUR.acik = false; TUR.gecilen = {}; $('#tur').classList.remove('on');
+  var yeni = TUR.puan > enIyi; if (yeni) { enIyi = TUR.puan; try { localStorage.setItem('luka-ucus-siyirma', enIyi); } catch (e) {} }
+  haber(sayi(TUR.puan) + ' points, ' + TUR.sinyal + (TUR.sinyal === 1 ? ' near miss' : ' near misses') + (yeni ? '. New best!' : '. Best: ' + sayi(enIyi)), 4.5); sayacYaz();
+}
+function turIsle(dt) {
+  if (!TUR.acik) return;
+  if ((TUR.sure -= dt) <= 0) { TUR.sure = 0; if (TUR.kombo) { TUR.kombo = 0; turYaz(); } }
+  TUR.bos = basili.gaz && O.mod === 'uc' ? 0 : TUR.bos + dt;
+  if (TUR.bos > 2.2 || O.mod === 'giris' || O.mod === 'atla') turBitir();
+  $('#tur u').style.transform = 'scaleX(' + TUR.sure / KOMBO_SURE + ')';
+}
+function turYaz() { $('#tur').classList.add('on'); $('#tur b').textContent = sayi(TUR.puan); $('#tur span').textContent = TUR.kombo ? '\u00d7' + TUR.kombo + ' combo' : 'skim past the next one'; }
+/* Çan: her vuruş beşliler çemberinde bir adım, D'den başlayarak. M susturur. */
+var ses = null, sesKapali = false;
+function can(n, tam) {
+  if (sesKapali) return;
+  try {
+    ses = ses || new (window.AudioContext || window.webkitAudioContext)(); if (ses.state === 'suspended') ses.resume();
+    if (!n) { var c = ses.createOscillator(), q = ses.createGain(), w = ses.currentTime; c.frequency.setValueAtTime(130, w); c.frequency.exponentialRampToValueAtTime(48, w + .25); q.gain.setValueAtTime(.2, w); q.gain.exponentialRampToValueAtTime(.0001, w + .3); c.connect(q).connect(ses.destination); c.start(w); c.stop(w + .32); return; }
+    var z = ses.currentTime, f = 293.66 * Math.pow(2, (n - 1) * 7 % 12 / 12);
+    [[1, .11, 1.1], [2, .05, .7], [3, .022, .4]].concat(tam ? [[4, .03, .9]] : []).forEach(function (h) {
+      var o = ses.createOscillator(), g = ses.createGain(); o.frequency.value = f * h[0]; g.gain.setValueAtTime(0, z); g.gain.linearRampToValueAtTime(h[1], z + .008);
+      g.gain.exponentialRampToValueAtTime(.0001, z + h[2]); o.connect(g).connect(ses.destination); o.start(z); o.stop(z + h[2] + .05);
+    });
+  } catch (e) {}
+}
+
+function uc(dt) {
+  var gx = kis((basili.sag ? 1 : 0) - (basili.sol ? 1 : 0) + cubukX + kol.x, -1, 1);
+  var gy = kis((basili.yukari ? 1 : 0) - (basili.asagi ? 1 : 0) + cubukY + kol.y, -1, 1);
+
+  /* dönüş: 180°, bir buçuk saniyede */
+  if (donuyor()) O.donus = O.donusBas + Math.PI * yumusak(kis((O.saat - O.donusSaat) / 1.45, 0, 1));
+  else O.donus = O.yon > 0 ? 0 : Math.PI;
+  var cd = Math.cos(O.donus);
+
+  /* Hız: gaz basılıyken ışıktan çok hızlı, fren basılıyken sinyallerle
+     aynı hızda (göreli hız sıfır), bırakınca seyir. */
+  var istenen = basili.fren ? 0 : basili.gaz ? GAZ : O.yon > 0 && O.s < ILK - 190 ? KALKIS : SEYIR;
+  if (O.hedef && !basili.gaz && !basili.fren && Math.abs(O.hedef.s - O.s) < 95) istenen = SEYIR * .66;   // hedefe girerken nefes payı
+  O.hiz += (istenen - O.hiz) * (1 - Math.exp(-dt * (basili.fren ? 3.2 : istenen < O.hiz ? 2.4 : 1.5)));
+
+  /* Burun: hızlandıkça açı daralıyor, yoksa yana savrulma kontrol edilemez. */
+  var enAci = Math.min(ACI, Math.asin(YANAL / Math.max(YANAL, O.hiz)));
+  var r = 1 - Math.exp(-dt * TEPKI);
+  O.yaw += (gx * enAci - O.yaw) * r;
+  O.pitch += (gy * enAci * .82 - O.pitch) * r;
+  O.yatis += (gx * .85 - O.yatis) * (1 - Math.exp(-dt * 5));
+
+  var cp = Math.cos(O.pitch), manevra = Math.max(O.hiz, 15);
+  var eskiS = O.s, eskiU = O.u, eskiV = O.v;
+  O.s += O.hiz * Math.cos(O.yaw) * cp * cd * dt;
+  O.u += manevra * Math.sin(O.yaw) * cp * cd * dt;
+  O.v += manevra * Math.sin(O.pitch) * dt;
+
+  /* NİŞAN: burnun doğrusu hangi çerçevenin içinden geçiyor? */
+  O.hedef = null; var yakin = null, enD = 260;
+  var acar = O.hiz < GECIS && !basili.gaz;       // hızlıyken kart açılmaz, puan toplanır
+  if (!donuyor()) for (var i = 0; i < gorunen.length; i++) {
+    var o = gorunen[i], D = (o.s - O.s) * O.yon; if (D <= 0 || D > enD || o === O.sonKart) continue;
+    var eu = Math.abs(yatay(D) - o.u), ev = Math.abs(dikey(D) - o.v);
+    if (eu < o.en / 2 + PAY_U && ev < o.boy / 2 + PAY_V) { O.hedef = o; enD = D; }
+    else if (!yakin && D < 130 && eu < o.en * .95 && ev < o.boy * .95) yakin = o;
+  }
+  /* Kumanda bırakılmışsa mekik, neredeyse tutturduğu çerçevenin ortasına
+     hafifçe süzülür. Kumandadayken hiç karışmaz. */
+  var h = O.hedef || yakin;
+  O.siyir = false;
+  if (!acar) { h = null; for (i = 0; i < gorunen.length; i++) { o = gorunen[i]; D = (o.s - O.s) * O.yon; if (D > 4) { O.siyir = D < 260 && !O.hedef && kenar(o, yatay(D) - o.u, dikey(D) - o.v) < YAKIN; break; } } }
+  O.acar = acar;
+  if (h && (h.s - O.s) * O.yon < 150) {
+    if (Math.abs(gx) < .05) O.u += kis((h.u - O.u) * 1.7, -11, 11) * dt;
+    if (Math.abs(gy) < .05) O.v += kis((h.v - O.v) * 1.7, -11, 11) * dt;
+  }
+  var R = Math.hypot(O.u, O.v); if (R > SINIR) { O.u *= SINIR / R; O.v *= SINIR / R; }
+
+  /* DEĞME: bu karede bir çerçevenin düzlemini geçtik mi, içinden mi? */
+  for (i = 0; acar && i < gorunen.length; i++) {
+    o = gorunen[i]; if (o === O.sonKart) { if (Math.abs(o.s - O.s) > 60) O.sonKart = null; continue; }
+    if ((o.s - eskiS) * (o.s - O.s) > 0 || eskiS === O.s) continue;
+    var k = (o.s - eskiS) / (O.s - eskiS), hu = eskiU + (O.u - eskiU) * k, hv = eskiV + (O.v - eskiV) * k;
+    if (Math.abs(hu - o.u) < o.en / 2 + PAY_U && Math.abs(hv - o.v) < o.boy / 2 + PAY_V) { gir(o); break; }
+  }
+  if (!acar) for (i = 0; i < gorunen.length; i++) {
+    o = gorunen[i]; if ((o.s - eskiS) * (o.s - O.s) > 0 || eskiS === O.s || TUR.gecilen[o.id]) continue;
+    k = (o.s - eskiS) / (O.s - eskiS); hu = eskiU + (O.u - eskiU) * k - o.u; hv = eskiV + (O.v - eskiV) * k - o.v;
+    gecti(o, hu, hv);
+  }
+  if (eskiS < 900 && O.s >= 900) haber('Leaving the Solar System. The first letter is ' + ondalik((SIMDI - ogeler[0].t) / YIL_MS, 1) + ' light-years away.', 4);
+  if (O.s < -20 && O.yon < 0) { O.s = -20; haber('You are home: today'); don(); }
+  if (O.s > SON + 160 && O.yon > 0) { O.s = SON + 160; haber('That was the oldest signal'); don(); }
+}
+
+/* ═══ 9 · KART ═══ */
+function gir(o) {
+  O.mod = 'giris'; O.k = 0; O.kart = o; O.hedef = null; O.s = o.s - O.yon * .5;
+  dalga.position.copy(o.p.g.position); birakHepsi();
+}
+/* Mektupların çoğu Türkçe yazıldı: aslı hep bir düğme uzakta, seçim hatırlanır. */
+var asilSec = false; try { asilSec = !!localStorage.getItem('luka-ucus-asil'); } catch (e) {}
+function dilYaz(o, asil) {
+  asil = asil && !!o.metin;
+  var p = $('#metin'), b = $('#asil'); p.textContent = asil ? o.metin : yazi(o); p.lang = asil || !o.ing ? 'tr' : 'en'; p.scrollTop = 0;
+  b.hidden = !(o.ing && o.metin && o.ing !== o.metin.trim()); b.textContent = asil ? 'Show in English' : 'Show original'; b.onclick = function () { asilSec = !asil; try { localStorage.setItem('luka-ucus-asil', asilSec ? 1 : ''); } catch (e) {} dilYaz(o, asilSec); };
+}
+function uzaklikYaz(ly) {
+  var y = [[7.43, 'WISE 0855'], [6.5, 'Luhman 16'], [5.96, 'Barnard\u2019s Star'], [4.36, 'Alpha Centauri'], [4.2465, 'Proxima Centauri']].filter(function (n) { return ly >= n[0]; })[0];
+  return ondalik(ly, 1) + ' light-years away, ' + (y ? 'farther than ' + y[1] : 'far beyond the Solar System');
+}
+function kartDoldur(o) {
+  var m = $('#medya'), a = $('#kart article'), l = $('#govde a'), e; m.innerHTML = ''; m.className = o.dikey ? 'dikey' : '';
+  if (o.yt) { e = document.createElement('iframe'); e.src = 'https://www.youtube-nocookie.com/embed/' + o.yt + '?autoplay=1&rel=0'; e.title = o.ad; e.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; e.allowFullscreen = true; }
+  else if (o.video) { e = document.createElement('video'); e.src = o.video; e.poster = o.gorsel || ''; e.controls = e.loop = e.playsInline = true; }
+  else if (o.gorsel) { e = document.createElement('img'); e.src = o.gorsel; e.alt = ''; }
+  if (e) m.appendChild(e);
+  if (o.video && !o.yt) e.play().catch(function () { e.muted = true; e.play().catch(function () {}); });
+  a.className = (e ? '' : 'medyasiz ') + (o.metin || !o.yt && o.tur !== 'not' ? '' : 'yazisiz');
+  $('#baslik').textContent = baslik(o);
+  $('#govde .alt').textContent = (o.tur === 'not' ? '' : tarihYaz(o.t) + ' · ') + uzaklikYaz((SIMDI - o.t) / YIL_MS);
+  dilYaz(o, asilSec);
+  var adres = o.yt ? 'https://www.youtube.com/watch?v=' + o.yt : o.tur === 'site' && /^https?:/.test(o.url || '') ? o.url : '';
+  l.hidden = !adres; if (adres) { l.href = adres; l.textContent = o.yt ? 'Open on YouTube' : 'Open the website'; }
+}
+function kartAc() {
+  var o = O.kart; O.mod = 'kart'; O.kartSaati = O.saat; birakHepsi(); kartDoldur(o); $('#kart').classList.add('on'); $('#kapat').focus({ preventScroll: true });
+  if (!acilan[o.id]) { acilan[o.id] = 1; try { localStorage.setItem(ANAHTAR, JSON.stringify(Object.keys(acilan))); } catch (e) {} sayacYaz(); seritCiz(); }
+}
+function kartKapat() {
+  if (O.mod !== 'kart') return;
+  $('#kart').classList.remove('on'); $('#medya').innerHTML = ''; document.activeElement && document.activeElement.blur(); window.focus();
+  var o = O.kart; O.sonKart = o; O.mod = 'cikis'; O.k = 1; O.s = o.s + O.yon * 7; O.u = kis(o.u, -30, 30); O.v = kis(o.v, -26, 26);
+  O.yaw = O.pitch = O.yatis = 0; O.hiz = SEYIR * .7; O.kU = O.u * TAKIP(); O.kV = O.v * .84; izSifir = true;
+}
+$('#kapat').addEventListener('click', kartKapat);
+$('#kart').addEventListener('click', function (e) { if (e.target === this) kartKapat(); });
+function sayacYaz() { $('#sayac b').textContent = ogeler.filter(function (o) { return acilan[o.id]; }).length; $('#sayac span').textContent = ogeler.length; $('#enIyi').textContent = enIyi ? ' \u00b7 best run ' + sayi(enIyi) : ''; }
+
+/* ═══ 10 · ZAMAN ÇİZGİSİ ═══ tıklanan yıla atlar */
+var serit = $('#serit'), sT = serit.firstChild, UZUN = SON + 100;
+function seritCiz() {
+  var g = serit.clientWidth, y = serit.clientHeight, d = Math.min(devicePixelRatio || 1, 2), x = sT.getContext('2d');
+  sT.width = g * d; sT.height = y * d; x.scale(d, d);
+  x.fillStyle = 'rgba(160,200,245,.28)'; x.fillRect(0, 9, g, 1);
+  ogeler.forEach(function (o) { x.fillStyle = acilan[o.id] ? '#ffe08a' : o.tur === 'video' ? 'rgba(134,224,174,.75)' : 'rgba(134,184,238,.55)'; x.fillRect(o.s / UZUN * g, 6, 1.6, 7); });
+  x.fillStyle = '#c9d6e8'; x.font = '11px "Helvetica Neue",Arial,sans-serif'; x.fillText('Earth', 0, 29);
+  var son = 44, yil = new Date(SIMDI).getUTCFullYear();
+  for (; yil >= new Date(ogeler[ogeler.length - 1].t).getUTCFullYear(); yil--) {
+    var X = zamaninYeri(Date.UTC(yil + 1, 0, 1) - 1) / UZUN * g; if (X < son) continue; x.fillText(yil, X, 29); son = X + 38;
+  }
+}
+var imlec = document.createElement('i'); imlec.style.cssText = 'position:absolute;top:1px;width:3px;height:17px;margin-left:-1px;border-radius:2px;background:#fff3d2;box-shadow:0 0 10px #ffe08a;pointer-events:none'; serit.appendChild(imlec);
+serit.addEventListener('click', function (e) {
+  if (O.mod !== 'uc' || donuyor()) return; var b = serit.getBoundingClientRect();
+  O.mod = 'atla'; O.k = 0; O.atlaBas = O.s; O.atlaSon = kis((e.clientX - b.left) / b.width * UZUN - O.yon * 170, 0, SON); O.hedef = null; O.yaw = O.pitch = O.yatis = 0;
+});
+
+/* ═══ 11 · KARE ═══ */
+var gorunen = [], sonBakis = -1e9, sonYon = 1;
+function pencere() {
+  if (Math.abs(O.s - sonBakis) < 12 && sonYon === O.yon) return; sonBakis = O.s; sonYon = O.yon; gorunen = [];
+  ogeler.forEach(function (o) {
+    var D = (o.s - O.s) * O.yon, var_ = D > -90 && D < GORUS;
+    if (var_ && !o.p) kur(o); else if (!var_ && o.p && o !== O.kart) yik(o);
+    if (o.p) gorunen.push(o);
+  });
+  gorunen.sort(function (a, b) { return (a.s - b.s) * O.yon; });
+}
+var _a = new T3.Vector3(), _b = new T3.Vector3(), _t = new T3.Vector3(), _r = new T3.Vector3(), _m = new T3.Matrix4(), YUK = new T3.Vector3(0, 1, 0),
+  _q = new T3.Quaternion(), _e = new T3.Euler(0, 0, 0, 'YXZ'), kamYer = new T3.Vector3(), kamQ = new T3.Quaternion(), yakQ = new T3.Quaternion(), SIFIR = new T3.Vector3(), izSifir = true;
+function eksen(s) {           // o noktada bakış yönü: tünelin teğeti, dönüş kadar çevrilmiş
+  _t.set(cx(s + 1) - cx(s - 1), cy(s + 1) - cy(s - 1), -2).normalize(); _r.crossVectors(_t, YUK).normalize();
+  return _t.multiplyScalar(Math.cos(O.donus)).addScaledVector(_r, Math.sin(O.donus));
+}
+function TAKIP() { return kamera.aspect < 1 ? .97 : .84; }      // dar ekranda mekik kenara kaçmasın
+var hudSay = 0, SAKIN = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function kare(dt) {
+  O.saat += dt; kolOku(); pencere();
+  var g = 0;
+  if (O.mod === 'uc') uc(dt);
+  else if (O.mod === 'giris') { O.k = Math.min(1, O.k + dt / .62); if (O.k >= 1) kartAc(); }
+  else if (O.mod === 'cikis') { O.k = Math.max(0, O.k - dt / .6); O.s += O.hiz * O.yon * dt * (1 - O.k); if (O.k <= 0) O.mod = 'uc'; }
+  else if (O.mod === 'atla') { O.k = Math.min(1, O.k + dt / 1.7); O.s = O.atlaBas + (O.atlaSon - O.atlaBas) * yumusak(O.k); O.hiz = SEYIR + GAZ * Math.sin(O.k * Math.PI); if (O.k >= 1) { O.mod = 'uc'; O.hiz = SEYIR; } }
+  turIsle(dt);
+  patlama.forEach(function (f) { f.k = Math.max(0, f.k - dt / .55); f.s.visible = f.h.visible = f.k > 0; f.s.position.copy(mekik.position); f.h.position.copy(mekik.position); f.s.scale.setScalar(f.b * (9 + (1 - f.k) * 12)); f.h.scale.setScalar(f.b * (5 + (1 - f.k) * 15)); f.s.material.opacity = f.k * .4; f.h.material.opacity = f.k; });
+  var durgun = O.mod === 'giris' || O.mod === 'kart', gaz = kis((O.hiz - SEYIR) / (GAZ - SEYIR), 0, 1);
+  /* Sinyallere göre dursan da dışarısı ışık hızında akıyor. */
+  if (O.mod !== 'kart') O.akis += (170 + O.hiz * 1.4) * dt * Math.cos(O.donus);
+
+  /* mekik */
+  var ileri = eksen(O.s); _m.lookAt(SIFIR, ileri, YUK); _q.setFromRotationMatrix(_m);
+  dunya(O.u, O.v, O.s, mekik.position);
+  _e.set(O.pitch, -O.yaw, -O.yatis - Math.sin(O.donus) * .9 * (O.yon > 0 ? -1 : 1)); mekik.quaternion.copy(_q).multiply(yakQ.setFromEuler(_e));
+  mekik.position.y += Math.sin(O.saat * 1.7) * .12;
+  mekik.scale.setScalar(BOYU * (durgun ? Math.max(.001, 1 - O.k * 1.6) : 1)); mekik.visible = !(durgun && O.k > .62);
+  alevler.forEach(function (f, i) { var b = (.8 + O.hiz / SEYIR * .9 + gaz * 2.6) * (1 + .1 * Math.sin(O.saat * (31 + i * 7))); if (basili.fren) b *= .5; f.a.scale.set(1, 1, b); f.g.scale.setScalar(1.3 + gaz * 2.2 + .15 * Math.sin(O.saat * 27 + i)); });
+  mekik.updateMatrixWorld(true);
+  izler.forEach(function (l, i) {
+    var p = l.geometry.attributes.position; kanatUcu[i].getWorldPosition(_a);
+    if (izSifir) for (var j = 0; j < IZ; j++) p.setXYZ(j, _a.x, _a.y, _a.z);
+    else { p.array.copyWithin(3, 0, (IZ - 1) * 3); p.setXYZ(0, _a.x, _a.y, _a.z); }
+    p.needsUpdate = true; l.visible = mekik.visible; l.material.opacity = .25 + Math.min(.7, Math.abs(O.yatis) + gaz);
+  }); izSifir = false;
+
+  /* kamera: mekiğin arkasında, onu biraz geriden izliyor */
+  var y = 1 - Math.exp(-dt * (kamera.aspect < 1 ? 9 : 5.5)); O.kU += (O.u * TAKIP() - O.kU) * y; O.kV += (O.v * .84 - O.kV) * y;
+  var arka = 15.5 + gaz * 3; dunya(O.kU, O.kV + 4.1, O.s, kamYer).addScaledVector(ileri, -arka);
+  /* eğri tünelde kamera da eğrinin üstünde kalsın */
+  _e.set(-.06 + O.pitch * .16, -O.yaw * .2, -O.yatis * .14); kamQ.copy(_q).multiply(yakQ.setFromEuler(_e));
+  if (O.kart && O.k > 0 && O.kart.p) {           // görselin karşısına geç
+    var o = O.kart, k = yumusak(O.k); ileri = eksen(o.s);
+    var uz = Math.max(o.boy / .66, o.en / .66 / kamera.aspect) / 2 / Math.tan(kamera.fov * Math.PI / 360);
+    _b.copy(o.p.g.position).addScaledVector(ileri, -uz); kamYer.lerp(_b, k); _m.lookAt(SIFIR, ileri, YUK); kamQ.slerp(yakQ.setFromRotationMatrix(_m), k);
+  }
+  if (O.sarsinti > 0) { O.sarsinti = Math.max(0, O.sarsinti - dt * 2.4); if (!SAKIN) { kamYer.x += Math.sin(O.saat * 71) * O.sarsinti * 1.1; kamYer.y += Math.sin(O.saat * 59) * O.sarsinti * .9; } }
+  kamera.position.copy(kamYer); kamera.quaternion.copy(kamQ);
+  var f = 62 + gaz * 20 + (kamera.aspect < 1 ? 12 : 0); if (!durgun && Math.abs(f - kamera.fov) > .05) { kamera.fov += (f - kamera.fov) * (1 - Math.exp(-dt * 4)); kamera.updateProjectionMatrix(); }
+  gunes.position.copy(mekik.position).add(_a.set(-30, 50, 40)); gunes.target.position.copy(mekik.position);
+
+  tupMal.uniforms.bas.value = O.s + Math.cos(O.donus) * 560; tupMal.uniforms.akis.value = O.akis; tupMal.uniforms.gaz.value = gaz;
+  yildizMal.uniforms.bas.value = O.s; yildizMal.uniforms.akis.value = O.akis; yildizMal.uniforms.boy.value = 12 + O.hiz * .32;
+  yerler.forEach(function (n) { n.g.visible = Math.abs(n.s - O.s) < 1500; if (n.g.visible) n.n.rotation && (n.n.rotation.y += dt * .05); });
+
+  /* görseller */
+  gorunen.forEach(function (o) {
+    var P = o.p; if (!P) return; var D = (o.s - O.s) * O.yon, hedef = o === O.hedef;
+    P.g.rotation.set(0, -Math.atan2(cx(o.s + 1) - cx(o.s - 1), 2) - O.donus, 0);
+    P.g.position.y = cy(o.s) + o.v;
+    var gor = kis((GORUS - D) / 160, 0, 1); if (D < 0) gor *= kis(1 + D / 26, 0, 1);         // geçilince solar
+    if (TUR.acik && TUR.gecilen[o.id] && D > 0) gor *= .35;
+    if (o === O.sonKart) gor = 0; if (o === O.kart && O.mod !== 'uc') gor = O.mod === 'cikis' ? O.k : 1;
+    P.g.visible = gor > .01; P.resim.material.opacity = P.yazi.material.opacity = gor;
+    P.cerceve.material.opacity = gor * (acilan[o.id] ? .35 : .95); P.isik.material.opacity = gor * (hedef ? .4 : acilan[o.id] ? .06 : .16);
+    P.vur = (P.vur || 0) + ((hedef ? 1 : 0) - (P.vur || 0)) * (1 - Math.exp(-dt * 12)); P.kose.material.opacity = P.vur;
+    var b = 1.35 - .35 * P.vur; P.kose.scale.set((o.en / 2 + 1.5) * b, (o.boy / 2 + 1.5) * b, 1);
+    P.kose.material.color.set(O.acar === false ? 0xff6a55 : 0xffe08a); P.cerceve.material.color.set(TUR.acik && TUR.gecilen[o.id] === 2 || hedef && O.acar === false ? 0xff6a55 : hedef ? 0xffe08a : RENK[tur(o)]);
+  });
+
+  /* nişangâh */
+  var goster = O.mod === 'uc' && !donuyor(), d2 = O.hedef ? Math.max(30, (O.hedef.s - O.s) * O.yon) : 130;
+  [[nisanYakin, Math.min(48, d2 * .5)], [nisanUzak, d2]].forEach(function (n, i) {
+    n[0].visible = goster; dunya(yatay(n[1]), dikey(n[1]), O.s + O.yon * n[1], n[0].position);
+    n[0].scale.setScalar((n[1] + arka) * (i ? .05 : .075)); n[0].material.color.set(O.hedef ? O.acar === false ? 0xff6a55 : 0xffe08a : O.siyir ? 0xffe08a : 0xbfe0ff); n[0].material.opacity = i ? .95 : .55;
+  });
+  dalga.visible = O.mod === 'giris'; dalga.scale.setScalar(20 + O.k * 90); dalga.material.opacity = (1 - O.k) * .8;
+  if (!(hudSay++ % 5)) hud();
+}
+var yildizlar = [[0, 1.6, 'in the Oort cloud'], [1.6, 4.1, 'between the stars'], [4.1, 4.5, 'near Alpha Centauri'], [5.8, 6.15, 'near Barnard\u2019s Star'], [6.35, 6.65, 'near Luhman 16'], [7.3, 7.55, 'near WISE 0855']];
+var komsu = [[95, 'leaving Earth'], [180, 'passing the Moon'], [300, 'passing Mars'], [440, 'passing Jupiter'], [575, 'passing Saturn'], [698, 'passing Uranus'], [815, 'passing Neptune'], [920, 'passing Voyager 1'], [ILK, 'in the Oort cloud']];
+function hud() {
+  var t = O.mod === 'kart' ? O.kart.t : zamanda(O.s), ly = Math.max(0, (SIMDI - t) / YIL_MS), y;
+  if (O.s < ILK - 60 && O.mod !== 'kart') {      // Güneş Sistemi: tarih değil, ışığın süresi
+    y = komsu.filter(function (n) { return O.s < n[0]; })[0];
+    $('#konum b').textContent = O.s < 40 ? 'Today' : sureYaz(isikSuresi(O.s)) + ' from Earth'; $('#konum span').textContent = y ? y[1] : '';
+  } else {
+    y = yildizlar.filter(function (n) { return ly >= n[0] && ly < n[1]; })[0];
+    $('#konum b').textContent = tarihYaz(t); $('#konum span').textContent = ondalik(ly, 1) + ' light-years from Earth' + (y ? ', ' + y[2] : '');
+  }
+  var q = O.mod === 'kart' ? 0 : O.hiz * (O.yon > 0 ? 1 : -1), c = q >= 0 ? 1 + q / 50 : 1 / (1 - q / 60);
+  $('#hiz b').innerHTML = ondalik(c, 2) + '<i>× light speed</i>';
+  $('#hiz span').textContent = Math.abs(q) < 4 ? 'flying with the signals' : q > 0 ? 'going into the past' : 'coming back to today';
+  imlec.style.left = kis(O.s / UZUN, 0, 1) * 100 + '%';
+}
+function olcu() { var g = kap.clientWidth, y = kap.clientHeight; boya.setSize(g, y, false); kamera.aspect = g / y; kamera.updateProjectionMatrix(); seritCiz(); }
+addEventListener('resize', olcu); olcu(); sayacYaz();
+var once = 0, uykuda = false;
+/* Pencere kapanınca çizim durur, açık kart (ve içindeki video) kapanır. */
+function uyu(e) { uykuda = e; birakHepsi(); if (e) kartKapat(); }
+function dongu(z) { requestAnimationFrame(dongu); var dt = Math.min(.05, (z - once) / 1000 || 0); once = z; if (window.LUKA_DUR || uykuda) return; kare(dt); boya.render(sahne, kamera); }
+requestAnimationFrame(dongu);
+/* sınama kapısı: araçlar uçuşu kare kare ilerletebilsin */
+window.LUKA_UCUS = { uyu: uyu, O: O, ogeler: ogeler, kare: kare, ciz: function () { boya.render(sahne, kamera); }, gorunen: function () { return gorunen; } };
+}
+
+/* ═══ 12 · SİTEYLE KONUŞMA ═══
+   Oyun ana sayfanın "Luka'ya mektuplar" penceresinde bir çerçeve olarak durur.
+   Mektupları oradan alır (tek kaynak ana sayfa); kilit açılınca sayfa çerçeveyi
+   yeniden yükleyip kilitli mektuplarla birlikte baştan gönderir. */
+(function () {
+  var ING = JSON.parse(document.getElementById('ingilizce').textContent), ag = /^https?:$/.test(location.protocol), basladi = false;
+  function basla(l) { if (basladi) return; basladi = true; l.forEach(function (o) { if (ING[o.id]) o.ing = ING[o.id]; }); baslat(l); }
+  if (window.parent !== window) {
+    addEventListener('message', function (e) {
+      if (e.source !== window.parent || ag && e.origin !== location.origin) return;
+      var m = e.data || {}, u = window.LUKA_UCUS;
+      if (m.luka === 'veri') basla(m.ogeler); else if (u && m.luka === 'uyu') u.uyu(true); else if (u && m.luka === 'uyan') u.uyu(false);
+    });
+    window.parent.postMessage({ luka: 'hazir' }, ag ? location.origin : '*');
+    return;
+  }
+  /* Tek başına açıldıysa mektupları ana sayfadan oku: yerelde adı uzun, yayında kök. */
+  function dene(l) {
+    if (!l.length) { document.getElementById('hata').textContent = 'The letters could not be loaded. Open the game from the website.'; document.getElementById('hata').style.display = 'grid'; return; }
+    fetch(l[0]).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+      var b = new DOMParser().parseFromString(t, 'text/html'), v = [];
+      ['luka-veri', 'luka-video'].forEach(function (i) { v = v.concat(JSON.parse(b.getElementById(i).textContent)); }); basla(v);
+    }).catch(function () { dene(l.slice(1)); });
+  }
+  dene(['Tolga%20Zafer%20Ozdemir%20website.html', 'index.html']);
+})();
+</script>
+</body>
+</html>

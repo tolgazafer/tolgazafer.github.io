@@ -234,6 +234,14 @@ if (/^https?:$/.test(location.protocol)) {
     font-size:.72rem;opacity:.6;line-height:1.45}
   .menu > ul > li > .row{font-size:1rem;font-weight:700;letter-spacing:.11em;
     text-transform:uppercase;padding:.62em .3em;color:var(--mc,var(--ink))}
+  /* En üstte üç portfolyo: ağacın dışına, /portfolio/ sayfalarına gidiyor. */
+  .menu .portfolyolar{margin:0 0 1rem;padding:0 0 .8rem;border-bottom:1px solid var(--ink-faint)}
+  .menu .pf-bas{padding:.62em .3em .2em;font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-soft)}
+  .menu .portfolyolar .row{font-size:1rem;font-weight:700;letter-spacing:.02em;text-transform:none;
+    padding:.34em .3em;color:var(--ink);text-decoration:none}
+  .menu .portfolyolar .row .n{flex:0 1 auto}     /* ok yazının yanında: telefonda × ile çakışmasın */
+  .menu .portfolyolar .row:focus-visible{outline:1px solid var(--ink-soft);outline-offset:-1px}
   /* Panelin kendi kapatma düğmesi — panelin sağ üst köşesinde durur.
      Farede de işe yarar ama asıl gerekçesi dokunmatik: telefonda hover
      yok, panel bir kez açıldıktan sonra kapanacak yol kalmıyordu. */
@@ -520,6 +528,10 @@ if (/^https?:$/.test(location.protocol)) {
                transform .5s cubic-bezier(.2,.8,.3,1)}
   .pencere.on{opacity:1;visibility:visible;pointer-events:auto;
     transform:translate(-50%,-50%)}
+  /* Uçuş oyunu geniş açılıyor (Tolga, 26 Ara 2026): ağaçtan ince bir şerit kalsın yeter. */
+  @media (min-width:761px){
+    .pencere.tunel{width:min(1920px,96vw);height:94vh;height:94dvh}
+  }
   /* Telefonda pencere küçültülemez: içindeki kart ya da çalgı okunmaz hale
      gelir. Yine de kenarda ince bir ağaç şeridi bırakıyoruz. */
   @media (max-width:760px){
@@ -760,10 +772,10 @@ if (/^https?:$/.test(location.protocol)) {
      eski kaydırmalı sayfa içindi ("alan boşuna yer kaplamasın"); pencerede
      alanı gizlemek mesajı da gizliyor, boş kara pencere kalıyordu. */
   .tunel .ucus-hata{display:block}
-  .ucus-hata::after{content:'tünel yüklenemedi — three.js dosyası bulunamadı';
+  .ucus-hata::after{content:'uçuş yüklenemedi — luka-ucus.html bulunamadı';
     position:absolute;inset:0;display:grid;place-items:center;padding:2rem;
     text-align:center;color:rgba(200,224,250,.7);font-size:.9rem;letter-spacing:.06em}
-  html[lang="en"] .ucus-hata::after{content:'the tunnel could not load — three.js file not found'}
+  html[lang="en"] .ucus-hata::after{content:'the flight could not load — luka-ucus.html not found'}
 
   /* ── Başvuru penceresi: okunacak bir belge ──
      Tünel ve denetçi birer evren; bu üçüncü pencere yalnızca uzun bir
@@ -1669,471 +1681,9 @@ if (/^https?:$/.test(location.protocol)) {
   .gate-logo path{fill:currentColor}
 
 
-/* ═══ ZAMAN TÜNELİ — onizleme/index.html bölüm 11 ve 12 ═══ */
-  :root{--yumusak:cubic-bezier(0.22,0.61,0.36,1)}
-/* ---------- 11. Luka: yıldız uçuşu ---------- */
-.ucus {
-  position: relative;
-  height: min(70vh, 640px);
-  margin: 10px 0 8px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #1B1D1F;   /* sayfanın koyu kâğıdı */
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  touch-action: none;
-}
-/* `.ucus` position:relative — tuval tam uçuş alanını kaplar, başlık şeridinin
-   altında kalır. olcekle() ölçüyü .ucus'tan aldığı için render de bu kutuyla
-   birebir uyuşur. */
-.ucus-tuval { position: absolute; inset: 0; display: block;
-              width: 100%; height: 100%; cursor: crosshair; }
-
-.ucus-sayac {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
-  pointer-events: none;
-}
-.ucus-sayac b {
-  font-size: 16px;
-  color: #fff3d2;
-  font-variant-numeric: tabular-nums;
-  display: inline-block;
-}
-.ucus-sayac i { font-style: normal; }
-.yeni-puan .ucus-sayac b { animation: puan 0.7s var(--yumusak); }
-@keyframes puan {
-  0%   { transform: scale(1); }
-  35%  { transform: scale(1.55); color: #fff; }
-  100% { transform: scale(1); }
-}
-
-/* Sağ ÜSTTE tarihin altına giriyordu; sağ altta kimseye çarpmıyor. */
-.ucus-atla {
-  position: absolute;
-  bottom: 14px;
-  right: 16px;
-  appearance: none;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  font: inherit;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
-  padding: 6px 14px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.ucus-atla:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
-
-.ucus-ipucu {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 0 16px;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.5);
-  text-align: center;
-  pointer-events: none;
-  transition: opacity 0.8s ease;
-}
-.ucus-ipucu.sonuk { opacity: 0; }
-/* Telefonda kalkıyor: "↑ hızlan · ↓ yavaşla · ← →" bir KLAVYE tarifi,
-   parmakta karşılığı yok. Kumanda zaten sol altta duruyor ve kendini
-   anlatıyor. Alt şeridi boşaltınca tünelin kendisi büyüyor. */
-@media (hover:none),(pointer:coarse){ .ucus-ipucu{display:none} }
-
-/* --- Kart: Instagram gönderisi gibi --- */
-/* Kart, varılan yıldızın yanında açılır. Dikeyde tam boy: içerik ne kadar
-   uzun olursa olsun kendi içinde kayar, alandan taşmaz. */
-.ucus-kart {
-  position: absolute;
-  left: 0;
-  top: 14px;
-  height: calc(100% - 28px);
-  width: min(620px, 52%);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border-radius: 14px;
-  background: #16171a;
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.7),
-              0 0 0 1px rgba(255, 255, 255, 0.09);
-  cursor: pointer;
-  animation: belir 0.26s var(--yumusak) both;
-  transform-origin: center center;
-}
-/* Sinyalin duvardaki kutusundan büyüyerek geliyor. Yavaşlama eğrisi
-   sonda uzun: son anda yerine "oturuyor", zıplamıyor. */
-@keyframes ucusYaklas {
-  from { transform: translate(var(--yk-x,0), var(--yk-y,0)) scale(var(--yk-o,.18));
-         opacity: 0 }
-  35%  { opacity: 1 }
-  to   { transform: none; opacity: 1 }
-}
-.ucus-kart.yaklas { animation: ucusYaklas 0.52s cubic-bezier(.17,.79,.24,1) both; }
-.ucus-kart[hidden] { display: none; }
-
-.ucus-ust {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  position: sticky;
-  top: 0;
-  background: #16171a;
-  z-index: 2;
-}
-.ucus-rozet {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #16171a;
-  background: linear-gradient(135deg, #ffd28a, #e8748b 55%, #9b6cd6);
-}
-.ucus-tarih {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #fffdf6;
-}
-/* Eskiden burada "yolculuğa dönmek için bir yön tuşu" yazıyordu: bir
-   KLAVYE tarifi. Telefonda karşılığı yok, kart da tam ekran açıldığı
-   için çıkış yolu kalmıyordu. Yazı yerine düğme — her yerde çalışıyor.
-   Dokunma alanı görünen daireden geniş (44 px), parmak için. */
-.ucus-kapat {
-  margin-left: auto;
-  flex: 0 0 auto;
-  appearance: none;
-  background: rgba(255, 255, 255, 0.07);
-  border: 0;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  font: inherit;
-  font-size: 20px;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.62);
-  cursor: pointer;
-  -webkit-user-select: none; user-select: none;
-  -webkit-touch-callout: none;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.ucus-kapat:hover, .ucus-kapat:focus-visible {
-  background: rgba(255, 255, 255, 0.16); color: #fff; outline: none;
-}
-
-.ucus-medya { background: #000; }
-.ucus-medya[hidden] { display: none; }
-.ucus-medya img,
-.ucus-medya video {
-  display: block;
-  /* DİKEY MEDYA. Instagram reel'leri ve dikey fotoğraflar `width:100%`
-     ile enine geriliyor, kartın boyunu şişiriyordu. Artık kendi
-     oranında, kutunun içine sığdığı kadar: dik olan ortada durur,
-     yatay olan eni doldurur. */
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  background: #000;
-  margin: 0 auto;
-}
-.ucus-medya video { cursor: default; }
-/* YouTube oynatıcısı — video sinyalleri kartın içinde açılır */
-.ucus-medya iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  /* Oynatıcı kartın yarısından fazlasını yemesin: dikey videolarda
-     (Shorts) 16/9 kutu boyu uzatıyor ve ALTINDAKİ METİN ekranın
-     dışında kalıyordu. Kart zaten kendi içinde kayıyor ama insan
-     kaydırılabildiğini görmüyor; en iyisi metnin görünür kalması. */
-  max-height: 46%;
-  border: 0;
-  background: #000;
-}
-/* DİKEY VİDEO (Shorts/reel). YouTube dikey videoyu 16/9 kutuya siyah
-   bantlarla oturtuyor, görüntü küçücük kalıyor. Notaya `dikey: true`
-   yazılırsa çerçeve dik duruyor ve ortalanıyor.
-   Not: bayrak ELLE konuyor — bir videonun dikey olduğunu adresinden
-   ya da küçük resminden anlamanın yolu yok, ikisi de 16/9 geliyor. */
-.ucus-medya.dikey { display: flex; justify-content: center; }
-.ucus-medya.dikey iframe {
-  aspect-ratio: 9 / 16;
-  width: auto;
-  height: 58vh;
-  max-height: 62%;
-}
-
-.ucus-govde { padding: 14px 16px 18px; }
-/* Videoda gövde metni yok; kart oynatıcı kadar yer kaplasın, boş uzamasın */
-/* ── HER KART ESNEK: BAŞLIK SABİT, MEDYA SINIRLI, METİN KAYAR ──
-   Eskiden kart tek bir kaydırma kutusuydu; dikey bir fotoğraf ya da
-   reel geldiğinde medya bütün boyu yiyor ve METİN ekranın altında
-   kalıyordu. İnsan kartın kaydırılabildiğini görmüyor, mektup okunmadan
-   kapanıyordu. Şimdi medyanın tavanı var ve metin kendi içinde kayıyor;
-   her mektupta yazının başı görünüyor. */
-.ucus-kart {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;             /* kaydırma artık gövdenin işi */
-  /* Önizleme kutuları uzaklığa göre 2000'e kadar katman alıyor; kart
-     onların ALTINDA kalıyor ve duvardaki küçük resimler okunacak şeyin
-     önünü kapatıyordu. Kutular kart açılınca zaten gizleniyor, bu da
-     ikinci emniyet: bir kare gecikse bile kart üstte. */
-  z-index: 2500;
-}
-.ucus-kart .ucus-ust { flex: 0 0 auto; }
-.ucus-kart .ucus-medya { flex: 0 1 auto; min-height: 0; overflow: hidden;
-  display: flex; justify-content: center; align-items: center; max-height: 54%; }
-.ucus-kart .ucus-govde { flex: 1 1 auto; min-height: 0; overflow-y: auto;
-  overscroll-behavior: contain; }
-.ucus-kart .ucus-dis { flex: 0 0 auto; }
-/* Videoda gövde metni de olabiliyor: kart oynatıcı kadar yer kaplasın
-   ama metni de göstersin. */
-.ucus-kart.video {
-  height: auto;
-  max-height: calc(100% - 28px);
-  top: 50%;
-  transform: translateY(-50%);
-}
-.ucus-kart.video .ucus-govde { padding: 0; }
-.ucus-kart.video .ucus-rozet {
-  background: linear-gradient(135deg, #b8f2cf, #4fc98a 60%, #2f8f77);
-}
-
-/* Karttan YouTube'a çıkış — yalnızca video sinyallerinde görünür */
-.ucus-dis {
-  display: inline-block;
-  margin: 0 16px 16px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: rgba(190, 245, 214, 0.95);
-  background: rgba(143, 230, 180, 0.13);
-  box-shadow: inset 0 0 0 1px rgba(143, 230, 180, 0.35);
-  text-decoration: none;
-}
-.ucus-dis:hover { background: rgba(143, 230, 180, 0.22); }
-.ucus-dis[hidden] { display: none; }
-.ucus-metin {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.62;
-  color: rgba(255, 255, 255, 0.86);
-  white-space: pre-wrap;   /* mektubun kendi satır düzeni korunur */
-}
-
-/* WebGL yoksa alan boşuna yer kaplamasın */
-.ucus-hata { display: none; }
-
-@media (max-width: 860px) {
-  /* Tünel PENCEREYİ DOLDURUR.
-     `height: min(72vh,560px)` masaüstü ölçüsüydü; telefonda pencere zaten
-     tam ekran açılıyor ve altında 150 px'e yakın boş kâğıt kalıyordu.
-     Kart da o küçülmüş alanın %74'ü olduğu için iki kez küçülüyordu. */
-  .ucus { height: auto; flex: 1; min-height: 0; margin: 0; border-radius: 0; }
-  /* Kart uçuş alanının tamamı, dört yanda 10 px pay. Yükseklik artık
-     yüzdeyle değil, üst ve alt kenardan veriliyor: içerik uzunsa kendi
-     içinde kayıyor, kısaysa kart yine tam boy — mektup okunacak yer. */
-  .ucus-kart {
-    left: 10px !important;
-    right: 10px;
-    top: 10px !important;
-    bottom: 10px;
-    width: auto;
-    height: auto;
-    max-height: none;
-  }
-  /* `.ucus-kart.video` masaüstünde translateY(-50%) ile ortalanıyor;
-     burada üst kenara bağlandığı için o kaydırma kartı yukarı taşırdı.
-     `!important` ile kapatılmıştı ama o, YAKLAŞMA ANİMASYONUNU da
-     eziyordu (önemli bildirim canlandırmayı yener). Yalnızca video
-     kuralı sıfırlanıyor. */
-  .ucus-kart.video { transform: none; }
-  .ucus-medya img, .ucus-medya video { max-height: 34vh; }
-}
-
-
-/* ---------- 12. Zaman tüneli kumandası ---------- */
-
-/* Masaüstünde tek kumanda yön tuşları; şema hangi tuşa bastığını
-   gösteriyor. DOKUNMATİKTE şema kalkıyor — orada kumanda parmağın
-   kendisi: yana sürüklemek yön, yukarı hızlanma, aşağı yavaşlama.
-   Dört kutu hem yer kaplıyordu hem de parmağı tünelin bir köşesine
-   hapsediyordu. Hız göstergesi kalıyor: tek okunur bilgi o. */
-.ucus-tuslar {
-  position: absolute;
-  left: 22px;
-  bottom: 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 34px);
-  grid-template-rows: 34px 34px auto;
-  gap: 5px;
-  pointer-events: none;
-}
-.ucus-tus {
-  pointer-events: auto;      /* dokunmatikte şemanın kendisi kumanda olur */
-  touch-action: none;
-  /* iOS bunları METİN sanıyordu: uzun basınca "Kopyala / Paylaş" balonu
-     açılıyor, gaz da o anda kesiliyordu. Ok işaretleri yazı değil, tuş. */
-  -webkit-user-select: none; user-select: none;
-  -webkit-touch-callout: none;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  line-height: 1;
-  color: rgba(200, 224, 250, 0.6);
-  border-radius: 7px;
-  background: rgba(8, 14, 26, 0.55);
-  box-shadow: inset 0 0 0 1px rgba(160, 200, 245, 0.22);
-  transition: color 0.1s linear, box-shadow 0.1s linear, background 0.1s linear;
-}
-.ucus-tus[data-tus="gaz"]  { grid-area: 1 / 2; }
-.ucus-tus[data-tus="sol"]  { grid-area: 2 / 1; }
-.ucus-tus[data-tus="fren"] { grid-area: 2 / 2; }
-.ucus-tus[data-tus="sag"]  { grid-area: 2 / 3; }
-@media (hover:none),(pointer:coarse){
-  .ucus-tus{display:none}
-  .ucus-tuslar{grid-template-columns:auto;grid-template-rows:auto;left:18px;bottom:16px}
-  .ucus-hiz{grid-area:auto;margin:0;text-align:left}
-}
-.ucus-tus.basili {
-  color: #16171a;
-  background: rgba(255, 243, 210, 0.92);
-  box-shadow: 0 0 14px rgba(255, 236, 180, 0.55);
-}
-
-.ucus-hiz {
-  grid-area: 3 / 1 / 4 / 4;
-  margin: 4px 0 0;
-  text-align: center;
-  font-size: 11.5px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: rgba(255, 243, 210, 0.75);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Konum: hangi tarihteyiz ve sinyal ne kadar yol almış */
-.ucus-konum {
-  position: absolute;
-  right: 22px;
-  top: 56px;
-  text-align: right;
-  pointer-events: none;
-}
-/* Nerede olduğumuzu söyleyen tek şey bu tarih: tünelde uçarken göz onu
-   arıyor. Küçük ve soluktu. */
-.ucus-konum b {
-  display: block;
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #fff6df;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
-  font-variant-numeric: tabular-nums;
-}
-.ucus-konum span {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  color: rgba(160, 200, 245, 0.8);
-}
-
-/* Tünel halkalarına yazılan yıllar */
-.ucus-yillar span {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: rgba(160, 200, 245, 0.55);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-
-/* Kart, notun karşı duvarında açılır */
-.ucus-kart.solda { left: 18px !important; right: auto; }
-
-/* Tünel duvarındaki not kutuları — yaklaştıkça büyür ve netleşir */
-.ucus-onizleme {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #24262a;
-  box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.3),
-              0 10px 34px rgba(0, 0, 0, 0.6);
-  transition: opacity 0.2s linear;
-  will-change: transform, width;
-}
-.ucus-onizleme[hidden] { display: none; }
-.ucus-onizleme.okundu { box-shadow: 0 0 0 1px rgba(111, 159, 208, 0.5); }
-.ucus-onizleme img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  background: #17191b;
-  /* Yeni resim çözülene kadar görünmüyor — eskisi kalmasın diye.
-     Geçiş kısa: hızlı uçarken kutular saniyede birkaç kez el
-     değiştiriyor, uzun bir soluklanma kırpışma gibi duruyor. */
-  opacity: 0;
-  transition: opacity 0.14s linear;
-}
-.ucus-onizleme img.hazir { opacity: 1; }
-.ucus-onizleme span {
-  display: block;
-  padding: 5px 8px 6px;
-  font-size: 11px;
-  line-height: 1.2;
-  color: rgba(255, 240, 200, 0.85);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Luka'nın listesindeki videolar da tünelin içinde; yeşilimsi çerçeveden
-   ve köşedeki oynat işaretinden ayırt edilirler. */
-.ucus-onizleme.video {
-  box-shadow: 0 0 0 1px rgba(143, 230, 180, 0.55),
-              0 10px 34px rgba(0, 0, 0, 0.6);
-}
-.ucus-onizleme.video img { aspect-ratio: 16 / 9; }
-.ucus-onizleme.video span { color: rgba(190, 245, 214, 0.9); }
-.ucus-onizleme.video::after {
-  content: "▶";
-  position: absolute;
-  left: 6px;
-  top: 5px;
-  font-size: 10px;
-  line-height: 1;
-  padding: 3px 5px;
-  border-radius: 4px;
-  color: #0b1410;
-  background: rgba(143, 230, 180, 0.9);
-}
-
+/* ═══ LUKA'NIN UÇUŞU ═══ oyunun kendisi luka-ucus.html, burada yalnızca çerçevesi */
+.ucus { position: relative; overflow: hidden; background: #0a0d15; }
+.ucus iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 </style>
 </head>
 <body>
@@ -2284,7 +1834,9 @@ if (/^https?:$/.test(location.protocol)) {
     </div>
     <button class="pencere-kapat" id="tunelKapat" aria-label="Ağaca dön" data-i18n-aria="Ağaca dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V10"/><path d="M12 14.4 7.6 9.8"/><path d="M12 12.2 16.4 7.6"/><path d="M7.6 9.8 5.2 6"/><path d="M7.6 9.8 9.2 5.2"/><path d="M16.4 7.6 18.8 4"/><path d="M16.4 7.6 14.9 3.2"/><path d="M8.4 22h7.2"/></svg></button>
   </header>
-  <div class="ucus" data-veri="luka-veri"><canvas class="ucus-tuval"></canvas><p class="ucus-sayac"><b>0</b> / <i>0</i> <span data-i18n="mektup">mektup</span></p><button class="ucus-atla" type="button" data-i18n="Beni bir yere ışınla">Beni bir yere ışınla</button><p class="ucus-ipucu" data-i18n="↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır">↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır</p><div class="ucus-yillar" aria-hidden="true"></div><div class="ucus-konum" aria-hidden="true"><b class="ucus-konum-tarih"></b><span class="ucus-konum-uzak"></span></div><div class="ucus-tuslar" aria-hidden="true"><span class="ucus-tus" data-tus="gaz">↑</span><span class="ucus-tus" data-tus="sol">←</span><span class="ucus-tus" data-tus="fren">↓</span><span class="ucus-tus" data-tus="sag">→</span><b class="ucus-hiz"></b></div><article class="ucus-kart" hidden><header class="ucus-ust"><span class="ucus-rozet" aria-hidden="true">TZ</span><span class="ucus-tarih"></span><button class="ucus-kapat" type="button" aria-label="Yolculuğa dön" data-i18n-aria="Yolculuğa dön">×</button></header><div class="ucus-medya" hidden></div><div class="ucus-govde"><p class="ucus-metin"></p></div><a class="ucus-dis" target="_blank" rel="noopener" hidden>YouTube ↗</a></article></div>
+  <div class="ucus"><!-- src bilerek boş: oyun ilk açılışta yükleniyor (openTunnel) -->
+    <iframe id="lukaCerceve" title="Luka'ya mektuplar" data-i18n-title="Luka'ya mektuplar" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; gamepad"></iframe>
+  </div>
 </div>
 <div class="pencere tritonet" id="tritonetPencere" aria-hidden="true" role="dialog" aria-label="Tritonet denetçisi" data-i18n-aria="Tritonet denetçisi">
   <header class="pencere-bar">
@@ -2489,6 +2041,7 @@ window.DIL = (function(){
 const EN = {
   "fragman": "trailer",
   "tanıtım videosu": "teaser",
+  "Görsel": "Image",
   "Spotify kaydı": "Spotify recording",
   "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "Composition — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
   "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "Four movements for kanun and piano · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
@@ -3232,12 +2785,15 @@ const EN = {
   "16 ülkeden 26 çalgı": "26 instruments from 16 countries",
   "yazı": "article",
   "son güncelleme": "last updated",
-  "Yolculuğa dön": "Back to the journey",
   "Tritonet denetçisi": "Tritonet controller",
 
   /* kilit ve başvuru penceresi */
   "Kilitli bölüm": "Locked section",
   "Kısa portfolyo": "Short portfolio",
+  "Portfolyo": "Portfolio",
+  "Besteci": "Composer",
+  "Eğitimci": "Educator",
+  "Yazılım geliştirici": "Software developer",
   "Parola": "Password",
   "parola": "password",
   "aç": "open",
@@ -3336,10 +2892,6 @@ const EN = {
 
   "yeni sekmede": "in a new tab",
   "mektup": "letters",
-  "Beni bir yere ışınla": "Beam me somewhere",
-  "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır":
-    "↑ speed up · ↓ slow down · ← → steer inside the tunnel · fly up to a letter and it opens by itself",
-  "ışık hızı": "light speed",
   " geçmişe": " into the past",
   " bugüne": " toward today",
   "YouTube gömülü oynatıcı buraya gelecek": "the embedded YouTube player goes here",
@@ -3373,6 +2925,7 @@ const DILLER = {
     "Eva Planet — afiş": "Eva Planet — Plakat",
     "fragman": "Trailer",
     "tanıtım videosu": "Teaser",
+    "Görsel": "Bild",
     "Spotify kaydı": "Spotify-Aufnahme",
     "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "Komposition — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
     "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "Vier Sätze für Kanun und Klavier · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
@@ -3789,9 +3342,7 @@ const DILLER = {
     "16 ülkeden 26 çalgı": "26 Instrumente aus 16 Ländern",
     "yazı": "Artikel",
     "son güncelleme": "zuletzt aktualisiert",
-    "Yolculuğa dön": "Zurück zur Reise",
     "Basılı işler": "Publikationen",
-    "Beni bir yere ışınla": "Beam mich irgendwohin",
     "Besteler": "Kompositionen",
     "Bu sayfa ses çıkarır. Dallar imleçle tınlar, düğümler çalınır.": "Diese Seite klingt. Zweige tönen unter dem Zeiger, Knoten werden gezupft.",
     "CV": "Lebenslauf",
@@ -3810,6 +3361,10 @@ const DILLER = {
     "Kilitli belge": "Verschlossenes Dokument",
     "Kilitli bölüm": "Verschlossener Bereich",
     "Kısa portfolyo": "Kurzportfolio",
+    "Portfolyo": "Portfolio",
+    "Besteci": "Komponist",
+    "Eğitimci": "Dozent",
+    "Yazılım geliştirici": "Softwareentwickler",
     "Kim": "Wer",
     "Kimim": "Wer ich bin",
     "Konserler": "Konzerte",
@@ -3851,13 +3406,13 @@ const DILLER = {
     "Önceki sayfa": "Vorherige Seite",
     "Özet": "Profil",
     "İletişim": "Kontakt",
-    "İşler": "Arbeit",
-    "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır": "↑ schneller · ↓ langsamer · ← → im Tunnel steuern · flieg zu einem Brief, er öffnet sich von selbst"
+    "İşler": "Arbeit"
   },
   fr: {
     "Eva Planet — afiş": "Eva Planet — affiche",
     "fragman": "bande-annonce",
     "tanıtım videosu": "teaser",
+    "Görsel": "Image",
     "Spotify kaydı": "enregistrement Spotify",
     "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "composition — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
     "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "quatre mouvements pour kanun et piano · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
@@ -4274,9 +3829,7 @@ const DILLER = {
     "16 ülkeden 26 çalgı": "26 instruments de 16 pays",
     "yazı": "article",
     "son güncelleme": "dernière mise à jour",
-    "Yolculuğa dön": "Retour au voyage",
     "Basılı işler": "Publications",
-    "Beni bir yere ışınla": "Téléporte-moi quelque part",
     "Besteler": "Compositions",
     "Bu sayfa ses çıkarır. Dallar imleçle tınlar, düğümler çalınır.": "Cette page sonne. Les branches résonnent sous le curseur, les nœuds se pincent.",
     "CV": "CV",
@@ -4295,6 +3848,10 @@ const DILLER = {
     "Kilitli belge": "Document verrouillé",
     "Kilitli bölüm": "Section verrouillée",
     "Kısa portfolyo": "Portfolio court",
+    "Portfolyo": "Portfolio",
+    "Besteci": "Compositeur",
+    "Eğitimci": "Enseignant",
+    "Yazılım geliştirici": "Développeur logiciel",
     "Kim": "Qui",
     "Kimim": "Qui je suis",
     "Konserler": "Concerts",
@@ -4336,13 +3893,13 @@ const DILLER = {
     "Önceki sayfa": "Page précédente",
     "Özet": "Profil",
     "İletişim": "Contact",
-    "İşler": "Travaux",
-    "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır": "↑ accélérer · ↓ ralentir · ← → diriger dans le tunnel · approche-toi d’une lettre, elle s’ouvre seule"
+    "İşler": "Travaux"
   },
   es: {
     "Eva Planet — afiş": "Eva Planet — cartel",
     "fragman": "tráiler",
     "tanıtım videosu": "teaser",
+    "Görsel": "Imagen",
     "Spotify kaydı": "grabación en Spotify",
     "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "composición — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
     "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "cuatro movimientos para kanun y piano · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
@@ -4759,9 +4316,7 @@ const DILLER = {
     "16 ülkeden 26 çalgı": "26 instrumentos de 16 países",
     "yazı": "artículo",
     "son güncelleme": "última actualización",
-    "Yolculuğa dön": "Volver al viaje",
     "Basılı işler": "Publicaciones",
-    "Beni bir yere ışınla": "Teletranspórtame",
     "Besteler": "Composiciones",
     "Bu sayfa ses çıkarır. Dallar imleçle tınlar, düğümler çalınır.": "Esta página suena. Las ramas resuenan bajo el cursor; los nudos se pulsan.",
     "CV": "CV",
@@ -4780,6 +4335,10 @@ const DILLER = {
     "Kilitli belge": "Documento cerrado",
     "Kilitli bölüm": "Sección cerrada",
     "Kısa portfolyo": "Portafolio breve",
+    "Portfolyo": "Portafolio",
+    "Besteci": "Compositor",
+    "Eğitimci": "Docente",
+    "Yazılım geliştirici": "Desarrollador de software",
     "Kim": "Quién",
     "Kimim": "Quién soy",
     "Konserler": "Conciertos",
@@ -4821,13 +4380,13 @@ const DILLER = {
     "Önceki sayfa": "Página anterior",
     "Özet": "Perfil",
     "İletişim": "Contacto",
-    "İşler": "Trabajo",
-    "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır": "↑ acelerar · ↓ frenar · ← → dirigir en el túnel · acércate a una carta y se abre sola"
+    "İşler": "Trabajo"
   },
   it: {
     "Eva Planet — afiş": "Eva Planet — manifesto",
     "fragman": "trailer",
     "tanıtım videosu": "teaser",
+    "Görsel": "Immagine",
     "Spotify kaydı": "registrazione su Spotify",
     "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "composizione — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
     "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "quattro movimenti per kanun e pianoforte · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
@@ -5244,9 +4803,7 @@ const DILLER = {
     "16 ülkeden 26 çalgı": "26 strumenti da 16 paesi",
     "yazı": "articolo",
     "son güncelleme": "ultimo aggiornamento",
-    "Yolculuğa dön": "Torna al viaggio",
     "Basılı işler": "Pubblicazioni",
-    "Beni bir yere ışınla": "Teletrasportami",
     "Besteler": "Composizioni",
     "Bu sayfa ses çıkarır. Dallar imleçle tınlar, düğümler çalınır.": "Questa pagina suona. I rami risuonano sotto il cursore, i nodi si pizzicano.",
     "CV": "CV",
@@ -5265,6 +4822,10 @@ const DILLER = {
     "Kilitli belge": "Documento bloccato",
     "Kilitli bölüm": "Sezione bloccata",
     "Kısa portfolyo": "Portfolio breve",
+    "Portfolyo": "Portfolio",
+    "Besteci": "Compositore",
+    "Eğitimci": "Docente",
+    "Yazılım geliştirici": "Sviluppatore software",
     "Kim": "Chi",
     "Kimim": "Chi sono",
     "Konserler": "Concerti",
@@ -5306,13 +4867,13 @@ const DILLER = {
     "Önceki sayfa": "Pagina precedente",
     "Özet": "Profilo",
     "İletişim": "Contatti",
-    "İşler": "Lavori",
-    "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır": "↑ accelera · ↓ rallenta · ← → sterza nel tunnel · avvicinati a una lettera, si apre da sola"
+    "İşler": "Lavori"
   },
   ru: {
     "Eva Planet — afiş": "Eva Planet — афиша",
     "fragman": "трейлер",
     "tanıtım videosu": "тизер",
+    "Görsel": "Изображение",
     "Spotify kaydı": "запись на Spotify",
     "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "композиция — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
     "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "четыре части для кануна и фортепиано · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş",
@@ -5729,9 +5290,7 @@ const DILLER = {
     "16 ülkeden 26 çalgı": "26 инструментов из 16 стран",
     "yazı": "статья",
     "son güncelleme": "последнее обновление",
-    "Yolculuğa dön": "Назад к путешествию",
     "Basılı işler": "Публикации",
-    "Beni bir yere ışınla": "Перенеси меня",
     "Besteler": "Сочинения",
     "Bu sayfa ses çıkarır. Dallar imleçle tınlar, düğümler çalınır.": "Эта страница звучит. Ветви откликаются на курсор, узлы щиплются.",
     "CV": "Резюме",
@@ -5750,6 +5309,10 @@ const DILLER = {
     "Kilitli belge": "Закрытый документ",
     "Kilitli bölüm": "Закрытый раздел",
     "Kısa portfolyo": "Краткое портфолио",
+    "Portfolyo": "Портфолио",
+    "Besteci": "Композитор",
+    "Eğitimci": "Преподаватель",
+    "Yazılım geliştirici": "Разработчик ПО",
     "Kim": "Кто",
     "Kimim": "Кто я",
     "Konserler": "Концерты",
@@ -5791,13 +5354,13 @@ const DILLER = {
     "Önceki sayfa": "Предыдущая страница",
     "Özet": "Профиль",
     "İletişim": "Контакты",
-    "İşler": "Работы",
-    "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır": "↑ быстрее · ↓ медленнее · ← → поворот в тоннеле · подлети к письму — оно откроется само"
+    "İşler": "Работы"
   },
   zh: {
     "Eva Planet — afiş": "Eva Planet — 海报",
     "fragman": "预告片",
     "tanıtım videosu": "宣传片",
+    "Görsel": "图片",
     "Spotify kaydı": "Spotify 录音",
     "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "作曲 — Ex Orient Lux · Karşılama、Aganta Burina Burinata、Cem、Prulliyaş",
     "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "为卡龙琴与钢琴而作的四个乐章 · Karşılama、Aganta Burina Burinata、Cem、Prulliyaş",
@@ -6214,9 +5777,7 @@ const DILLER = {
     "16 ülkeden 26 çalgı": "来自16个国家的26件乐器",
     "yazı": "文章",
     "son güncelleme": "最后更新",
-    "Yolculuğa dön": "返回旅程",
     "Basılı işler": "出版物",
-    "Beni bir yere ışınla": "把我传送走",
     "Besteler": "作曲",
     "Bu sayfa ses çıkarır. Dallar imleçle tınlar, düğümler çalınır.": "这个页面会发声。树枝在指针下鸣响，节点被拨动。",
     "CV": "简历",
@@ -6235,6 +5796,10 @@ const DILLER = {
     "Kilitli belge": "加锁文档",
     "Kilitli bölüm": "加锁部分",
     "Kısa portfolyo": "简短作品集",
+    "Portfolyo": "作品集",
+    "Besteci": "作曲家",
+    "Eğitimci": "教育者",
+    "Yazılım geliştirici": "软件开发者",
     "Kim": "关于",
     "Kimim": "我是谁",
     "Konserler": "音乐会",
@@ -6276,13 +5841,13 @@ const DILLER = {
     "Önceki sayfa": "上一页",
     "Özet": "简介",
     "İletişim": "联系",
-    "İşler": "作品",
-    "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır": "↑ 加速 · ↓ 减速 · ← → 在隧道中转向 · 飞近一封信，它会自己打开"
+    "İşler": "作品"
   },
   ja: {
     "Eva Planet — afiş": "Eva Planet — ポスター",
     "fragman": "予告編",
     "tanıtım videosu": "ティーザー",
+    "Görsel": "画像",
     "Spotify kaydı": "Spotify の録音",
     "Beste — Ex Orient Lux · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "作曲 — Ex Orient Lux · Karşılama、Aganta Burina Burinata、Cem、Prulliyaş",
     "Kanun ve piyano için dört bölüm · Karşılama, Aganta Burina Burinata, Cem, Prulliyaş": "カーヌーンとピアノのための四つの楽章 · Karşılama、Aganta Burina Burinata、Cem、Prulliyaş",
@@ -6699,9 +6264,7 @@ const DILLER = {
     "16 ülkeden 26 çalgı": "16か国から26の楽器",
     "yazı": "記事",
     "son güncelleme": "最終更新",
-    "Yolculuğa dön": "旅に戻る",
     "Basılı işler": "出版物",
-    "Beni bir yere ışınla": "どこかへ飛ばして",
     "Besteler": "作曲",
     "Bu sayfa ses çıkarır. Dallar imleçle tınlar, düğümler çalınır.": "このページは音を出します。枝はカーソルで鳴り、節は弾かれます。",
     "CV": "経歴",
@@ -6720,6 +6283,10 @@ const DILLER = {
     "Kilitli belge": "施錠された文書",
     "Kilitli bölüm": "施錠された領域",
     "Kısa portfolyo": "ショートポートフォリオ",
+    "Portfolyo": "ポートフォリオ",
+    "Besteci": "作曲家",
+    "Eğitimci": "教育者",
+    "Yazılım geliştirici": "ソフトウェア開発者",
     "Kim": "プロフィール",
     "Kimim": "私について",
     "Konserler": "演奏会",
@@ -6761,8 +6328,7 @@ const DILLER = {
     "Önceki sayfa": "前のページ",
     "Özet": "概要",
     "İletişim": "連絡先",
-    "İşler": "仕事",
-    "↑ hızlan · ↓ yavaşla · ← → tünelde yön değiştir · bir mektubun yanına kadar uç, kendiliğinden açılır": "↑ 加速 · ↓ 減速 · ← → トンネル内で方向転換 · 手紙に近づくと自動で開く"
+    "İşler": "仕事"
   }
 };
 const AYLAR_EK = {
@@ -7176,49 +6742,113 @@ const STRUCTURE = [
         "label": "Arpeggiator",
         "href": "/isler/yazilim/kontakt-factory-tools/arpeggiator/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02h-arpeggiator.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        },
        {
         "label": "Chord Builder",
         "href": "/isler/yazilim/kontakt-factory-tools/chord-builder/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02d-chord-builder.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        },
        {
         "label": "Chords",
         "href": "/isler/yazilim/kontakt-factory-tools/chords/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02b-chords.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        },
        {
         "label": "Humanizer",
         "href": "/isler/yazilim/kontakt-factory-tools/humanizer/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02f-humanizer.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        },
        {
         "label": "Patterns",
         "href": "/isler/yazilim/kontakt-factory-tools/patterns/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02c-patterns.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        },
        {
         "label": "Phrases",
         "href": "/isler/yazilim/kontakt-factory-tools/phrases/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02a-phrases.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        },
        {
         "label": "Scale Lock",
         "href": "/isler/yazilim/kontakt-factory-tools/scale-lock/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02g-scale-lock.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        },
        {
         "label": "Velocity Curve",
         "href": "/isler/yazilim/kontakt-factory-tools/velocity-curve/",
         "trail": "İşler · Yazılım · Kontakt Factory Tools",
-        "blurb": "Kontakt 8 · Factory Tools"
+        "blurb": "Kontakt 8 · Factory Tools",
+        "media": {
+         "type": "image",
+         "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-Tools-subpage-02e-velocity-curve.png",
+         "foto": [
+          "Native Instruments",
+          "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+         ]
+        }
        }
       ]
      },
@@ -7405,7 +7035,8 @@ const STRUCTURE = [
       "href": "/isler/cv/ozet/",
       "trail": "İşler · CV",
       "media": {
-       "type": "text",
+       "type": "image",
+       "url": "site/assets/img/portre/tolga-2.jpg",
        "body": "Londra'da yaşayan besteci, müzik teknolojisi tasarımcısı ve etkileşimli armoni sistemleri mimarıyım. 2022'den beri Native Instruments'ta Kıdemli Ürün Tasarımcısı olarak Kontakt için müzik üretim araçları tasarlıyorum. Öncesinde on iki yıl İstanbul Bilgi Üniversitesi'nde doçent olarak kompozisyon, armoni, orkestrasyon ve müzik teknolojisi dersleri verdim; Akdeniz Üniversitesi'nde öğretim görevlisi, University of Memphis'te araştırma görevlisi olarak çalıştım.\n2013'ten beri Tritonet'i geliştiriyorum: beşliler çemberine dayanan, gerçek zamanlı bir armonik gezinme sistemi. Kuramsal temeli 2018'de Cambridge Scholars Publishing'den kitap olarak çıktı; 2022'de Guthman Enstrüman Yarışması'nda yarı finale kaldı.\nKompozisyon doktoramı University of Memphis'te (2008, summa cum laude), yüksek lisansımı İTÜ MIAM'da (2002, summa cum laude) tamamladım."
       },
       "children": []
@@ -7423,7 +7054,15 @@ const STRUCTURE = [
         "trail": "İşler · CV · Eğitim",
         "date": "2008-01",
         "blurb": "University of Memphis, ABD · 2002 – 2008",
-        "role": "Summa cum laude"
+        "role": "Summa cum laude",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Johnson%20Hall%20at%20the%20University%20of%20Memphis.jpg?width=1280",
+         "foto": [
+          "Bubbahotepblues · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Johnson_Hall_at_the_University_of_Memphis.jpg"
+         ]
+        }
        },
        {
         "label": "Yüksek Lisans — Kompozisyon",
@@ -7431,14 +7070,30 @@ const STRUCTURE = [
         "trail": "İşler · CV · Eğitim",
         "date": "2002-01",
         "blurb": "İTÜ MIAM, Müzik İleri Araştırmalar Merkezi · 1999 – 2002",
-        "role": "Summa cum laude"
+        "role": "Summa cum laude",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20asv2020-02%20img69%20Ma%C3%A7ka%20Armory.jpg?width=1280",
+         "foto": [
+          "A.Savin · FAL · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Istanbul_asv2020-02_img69_Ma%C3%A7ka_Armory.jpg"
+         ]
+        }
        },
        {
         "label": "Lisans — İşletme",
         "href": "/isler/cv/egitim/lisans-i-sletme/",
         "trail": "İşler · CV · Eğitim",
         "date": "1999-01",
-        "blurb": "Marmara Üniversitesi · 1992 – 1999"
+        "blurb": "Marmara Üniversitesi · 1992 – 1999",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Marmara%20University%E2%80%99s%20Haydarpa%C5%9Fa%20Campus%2C%20%C4%B0stanbul%20%2814057230358%29.jpg?width=1280",
+         "foto": [
+          "SALT Research · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Marmara_University%E2%80%99s_Haydarpa%C5%9Fa_Campus%2C_%C4%B0stanbul_(14057230358).jpg"
+         ]
+        }
        }
       ],
       "date": "1999-01"
@@ -7469,7 +7124,8 @@ const STRUCTURE = [
         "date": "2021-01",
         "blurb": "İstanbul · 2009 – 2021",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "site/assets/img/luka/2022-07-02-1.jpg",
          "body": "Doçent — kompozisyon, armoni, orkestrasyon, müzik teknolojisi ve prodüksiyon"
         }
        },
@@ -7491,7 +7147,15 @@ const STRUCTURE = [
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "blurb": "Hollanda",
         "role": "Tritonet sunumu — 28 Mayıs 2015",
-        "date": "2015-05"
+        "date": "2015-05",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Amsterdam%20-%20Oosterdokskade%20-%20Amsterdam%20Public%20Library%202007%20by%20Jo%20Coenen%20-%20Conservatorium%20van%20Amsterdam%202008%20by%20Frits%20van%20Dongen%2001.jpg?width=1280",
+         "foto": [
+          "Txllxt TxllxT · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Oosterdokskade_-_Amsterdam_Public_Library_2007_by_Jo_Coenen_-_Conservatorium_van_Amsterdam_2008_by_Frits_van_Dongen_01.jpg"
+         ]
+        }
        },
        {
         "label": "Mathemusical Conversations",
@@ -7505,7 +7169,15 @@ const STRUCTURE = [
           "program",
           "https://imsarchives.nus.edu.sg/oldwww/Programs/015wmusic/index.html"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yong%20Siew%20Toh%20Conservatory%20of%20Music%2C%20National%20University%20of%20Singapore%20-%2020070108.jpg?width=1280",
+         "foto": [
+          "alex.ch · CC BY 2.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Yong_Siew_Toh_Conservatory_of_Music%2C_National_University_of_Singapore_-_20070108.jpg"
+         ]
+        }
        },
        {
         "label": "University of Oxford",
@@ -7513,7 +7185,15 @@ const STRUCTURE = [
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "blurb": "“Arithmetical subjectivism or unconscious knowledge — Harmonic Scale and Heptatonicism in Ancient Near Eastern Music”",
         "role": "Konuşma — Tritonet · ICONEA Konferansı, 11 Aralık 2014",
-        "date": "2014-12"
+        "date": "2014-12",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Radcliffe%20Camera%2C%20Oxford%20-%20Oct%202006.jpg?width=1280",
+         "foto": [
+          "Diliff · CC BY 2.5 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Radcliffe_Camera%2C_Oxford_-_Oct_2006.jpg"
+         ]
+        }
        },
        {
         "label": "3rd International Conference on Complex Dynamical Systems",
@@ -7521,7 +7201,15 @@ const STRUCTURE = [
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "date": "2014-11",
         "role": "Sunum — TOBB, Ankara, 25 Kasım 2014",
-        "blurb": "“New Mathematical Concepts and Applications in Life Sciences”"
+        "blurb": "“New Mathematical Concepts and Applications in Life Sciences”",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOBB%20ETU%20inside.JPG?width=1280",
+         "foto": [
+          "Mcdrwal · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:TOBB_ETU_inside.JPG"
+         ]
+        }
        },
        {
         "label": "Milliyet — röportaj",
@@ -7535,28 +7223,56 @@ const STRUCTURE = [
         "href": "/isler/cv/akademi-ve-konusmalar/akdeniz-universitesi/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "blurb": "Antalya",
-        "role": "Öğretim görevlisi — müzik performansı dersleri"
+        "role": "Öğretim görevlisi — müzik performansı dersleri",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Akdeniz%20Uni%20Turizm.jpg?width=1280",
+         "foto": [
+          "Lipsum · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Akdeniz_Uni_Turizm.jpg"
+         ]
+        }
        },
        {
         "label": "University of Memphis",
         "href": "/isler/cv/akademi-ve-konusmalar/university-of-memphis/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "blurb": "ABD",
-        "role": "Araştırma görevlisi — temel müzik dersleri"
+        "role": "Araştırma görevlisi — temel müzik dersleri",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Johnson%20Hall%20at%20the%20University%20of%20Memphis.jpg?width=1280",
+         "foto": [
+          "Bubbahotepblues · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Johnson_Hall_at_the_University_of_Memphis.jpg"
+         ]
+        }
        },
        {
         "label": "SOAS University of London",
         "href": "/isler/cv/akademi-ve-konusmalar/soas-university-of-london/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "blurb": "Birleşik Krallık",
-        "role": "Konuşma"
+        "role": "Konuşma",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/tritonet/2019-03-25-1.jpg"
+        }
        },
        {
         "label": "Kingston University",
         "href": "/isler/cv/akademi-ve-konusmalar/kingston-university/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "blurb": "Birleşik Krallık",
-        "role": "Konuşma"
+        "role": "Konuşma",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kingston%20University%20Penrhyn%20Road%20Campus%20-%20geograph.org.uk%20-%203196321.jpg?width=1280",
+         "foto": [
+          "David Martin · CC BY-SA 2.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Kingston_University_Penrhyn_Road_Campus_-_geograph.org.uk_-_3196321.jpg"
+         ]
+        }
        },
        {
         "label": "IPEM, University of Ghent",
@@ -7569,7 +7285,15 @@ const STRUCTURE = [
           "IPEM",
           "https://www.ugent.be/ipem/en"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Boekentoren%20in%20Ghent.jpg?width=1280",
+         "foto": [
+          "Loekesss · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Boekentoren_in_Ghent.jpg"
+         ]
+        }
        },
        {
         "label": "The Rattle",
@@ -7590,7 +7314,15 @@ const STRUCTURE = [
           "İTÜ MİAM",
           "https://miam.itu.edu.tr/en/home/2024/04/02/default-calendar/tolga-zafer---music-tech-at-a-close-range"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "https://miam.itu.edu.tr/images/librariesprovider88/events-image/2024-02-04-tolga-zafer-conversation.png",
+         "foto": [
+          "İTÜ MİAM",
+          "https://miam.itu.edu.tr/en/home/2024/04/02/default-calendar/tolga-zafer---music-tech-at-a-close-range"
+         ]
+        }
        },
        {
         "label": "Açık Ders",
@@ -7617,7 +7349,11 @@ const STRUCTURE = [
           "YouTube",
           "https://youtu.be/XIImhhq_mFI"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "XIImhhq_mFI"
+        }
        },
        {
         "label": "Anadolu Üniversitesi",
@@ -7625,14 +7361,30 @@ const STRUCTURE = [
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "date": "2015-04",
         "role": "Tritonet semineri",
-        "blurb": "Eskişehir"
+        "blurb": "Eskişehir",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu%20University%2C%20Eski%C5%9Fehir%2001.jpg?width=1280",
+         "foto": [
+          "Zeynel Cebeci · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Anadolu_University%2C_Eski%C5%9Fehir_01.jpg"
+         ]
+        }
        },
        {
         "label": "Sakarya Üniversitesi",
         "href": "/isler/cv/akademi-ve-konusmalar/sakarya-universitesi/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "date": "2015-03",
-        "role": "Tritonet semineri"
+        "role": "Tritonet semineri",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sakaryauniversity.jpg?width=1280",
+         "foto": [
+          "CC BY-SA 3.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Sakaryauniversity.jpg"
+         ]
+        }
        },
        {
         "label": "Mimar Sinan Üniversitesi",
@@ -7640,28 +7392,60 @@ const STRUCTURE = [
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "date": "2014-11",
         "role": "Tritonet semineri",
-        "blurb": "İstanbul"
+        "blurb": "İstanbul",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mimar%20Sinan%20G%C3%BCzel%20Sanatlar%20%C3%9Cniversitesi%20-%20G%C3%BCzel%20Sanatlar%20Giri%C5%9Fi.jpg?width=1280",
+         "foto": [
+          "Ozsoygur · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Mimar_Sinan_G%C3%BCzel_Sanatlar_%C3%9Cniversitesi_-_G%C3%BCzel_Sanatlar_Giri%C5%9Fi.jpg"
+         ]
+        }
        },
        {
         "label": "İstanbul Teknik Üniversitesi",
         "href": "/isler/cv/akademi-ve-konusmalar/istanbul-teknik-universitesi/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "date": "2013-10",
-        "role": "Tritonet semineri"
+        "role": "Tritonet semineri",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ITU%20Ta%C5%9Fk%C4%B1%C5%9Fla%20Campus.JPG?width=1280",
+         "foto": [
+          "CeeGee · CC BY-SA 3.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:ITU_Ta%C5%9Fk%C4%B1%C5%9Fla_Campus.JPG"
+         ]
+        }
        },
        {
         "label": "Yıldız Teknik Üniversitesi",
         "href": "/isler/cv/akademi-ve-konusmalar/yildiz-teknik-universitesi/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "date": "2013-05",
-        "role": "Tritonet semineri"
+        "role": "Tritonet semineri",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Y%C4%B1ld%C4%B1z%20Teknik%20%C3%9Cniversitesi%2006.jpg?width=1280",
+         "foto": [
+          "Chapultepec · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Y%C4%B1ld%C4%B1z_Teknik_%C3%9Cniversitesi_06.jpg"
+         ]
+        }
        },
        {
         "label": "MİAM, İTÜ",
         "href": "/isler/cv/akademi-ve-konusmalar/miam-itu/",
         "trail": "İşler · CV · Akademi ve konuşmalar",
         "date": "2013-04",
-        "role": "Tritonet semineri"
+        "role": "Tritonet semineri",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ITU%20Ma%C3%A7ka%20Campus.JPG?width=1280",
+         "foto": [
+          "CeeGee · CC BY-SA 3.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:ITU_Ma%C3%A7ka_Campus.JPG"
+         ]
+        }
        }
       ],
       "date": "2020-01"
@@ -7689,7 +7473,11 @@ const STRUCTURE = [
           "16 ülkeden 26 çalgı",
           "https://guthman.gatech.edu/2022-finalists"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/tritonet/2021-11-09-2-1.jpg"
+        }
        },
        {
         "label": "Visby Composer Centre",
@@ -7703,7 +7491,15 @@ const STRUCTURE = [
           "Visby International Centre for Composers",
           "https://vicc.se/"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Visby%20ringmur%20June%202026%2001.jpg?width=1280",
+         "foto": [
+          "ArildV · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Visby_ringmur_June_2026_01.jpg"
+         ]
+        }
        },
        {
         "label": "Bilim, Sanayi ve Teknoloji Bakanlığı — başarı belgesi",
@@ -7725,7 +7521,11 @@ const STRUCTURE = [
         "trail": "İşler · CV · Ödüller",
         "date": "2013-01",
         "blurb": "Türkiye",
-        "role": "Tritonet donanımı için hibe"
+        "role": "Tritonet donanımı için hibe",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/tritonet/2021-08-26-1.jpg"
+        }
        },
        {
         "label": "London International Awards",
@@ -7803,7 +7603,15 @@ const STRUCTURE = [
         "href": "/isler/cv/konserler/in-memoriam/",
         "trail": "İşler · CV · Konserler",
         "date": "2014-04",
-        "role": "İstanbul Kongre Merkezi · 22 Nisan 2014"
+        "role": "İstanbul Kongre Merkezi · 22 Nisan 2014",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20Congress%20Center.JPG?width=1280",
+         "foto": [
+          "CeeGee · CC BY-SA 3.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Istanbul_Congress_Center.JPG"
+         ]
+        }
        }
       ]
      }
@@ -7827,7 +7635,15 @@ const STRUCTURE = [
         "native-instruments.com",
         "https://www.native-instruments.com/"
        ]
-      ]
+      ],
+      "media": {
+       "type": "image",
+       "url": "https://www.native-instruments.com/cdn/shop/files/Kontakt-8-product-page-05-Tools-update.png",
+       "foto": [
+        "Native Instruments",
+        "https://www.native-instruments.com/en/products/kontakt?tab=tools"
+       ]
+      }
      },
      {
       "label": "Point Blank Music School",
@@ -7841,7 +7657,15 @@ const STRUCTURE = [
         "Point Blank",
         "https://www.pointblankmusicschool.com/locations/london/"
        ]
-      ]
+      ],
+      "media": {
+       "type": "image",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Point%20Blank%20Music%20School%202.jpg?width=1280",
+       "foto": [
+        "Mx. Granger · CC0 · Wikimedia Commons",
+        "https://commons.wikimedia.org/wiki/File:Point_Blank_Music_School_2.jpg"
+       ]
+      }
      },
      {
       "label": "Deplike",
@@ -7865,7 +7689,11 @@ const STRUCTURE = [
       "trail": "İşler · Görevler",
       "date": "2013-01",
       "role": "Kurucu ve CEO — Tritonet donanımı Ar-Ge",
-      "blurb": "İstanbul · 2013 – 2015"
+      "blurb": "İstanbul · 2013 – 2015",
+      "media": {
+       "type": "image",
+       "url": "site/assets/img/luka/2021-02-20-6.jpg"
+      }
      },
      {
       "label": "Star TV Haber",
@@ -7944,7 +7772,12 @@ const STRUCTURE = [
         "date": "2012-01",
         "blurb": "Ricciotti Ensemble · Gijs Kramers",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/RicciottiEnsembleAmsterdam2026.jpg?width=1280",
+         "foto": [
+          "Vysotsky · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:RicciottiEnsembleAmsterdam2026.jpg"
+         ],
          "body": "Senfoni orkestrası için müzikli tiyatro · Hollanda ve Türkiye'de toplam 20 icra"
         },
         "role": "Senfoni orkestrası için müzikli tiyatro"
@@ -7996,7 +7829,11 @@ const STRUCTURE = [
         "trail": "İşler · Müzik · Besteler",
         "date": "2022-01",
         "blurb": "Sierra Ensemble · San Francisco, Ankara · Tam tấu, Vietnam · 2012 – 2022",
-        "role": "Oda müziği · CEC ArtsLink siparişi"
+        "role": "Oda müziği · CEC ArtsLink siparişi",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/luka/2022-01-02-2.jpg"
+        }
        },
        {
         "label": "Yek",
@@ -8005,7 +7842,8 @@ const STRUCTURE = [
         "date": "2009-01",
         "blurb": "İstanbul Modern Music Ensemble · Kamran İnce",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "site/assets/img/luka/2019-11-09-v1.jpg",
          "body": "Oda müziği · University of Memphis siparişi · Contemporary Chamber Players, ABD"
         },
         "role": "Oda müziği"
@@ -8017,7 +7855,8 @@ const STRUCTURE = [
         "date": "2009-01",
         "blurb": "Trio Comet · Borusan Müzik, İstanbul ve Atina",
         "media": {
-         "type": "text",
+         "type": "youtube",
+         "id": "qhWlMEr1d28",
          "body": "Alto saksofon, keman ve piyano için · Lutz Koppetsch siparişi · ilk icra Trio Comet, 2009"
         },
         "role": "Alto saksofon, keman ve piyano için",
@@ -8039,7 +7878,8 @@ const STRUCTURE = [
         "date": "2016-01",
         "blurb": "Stefan Adam, Patrycja Furman, Anton Loginov, Cehic Kim (yaylılar) · Teresa Vilaplana (piyano) · Berlin",
         "media": {
-         "type": "text",
+         "type": "youtube",
+         "id": "WvWTunV7SIo",
          "body": "Mehmet Güreli'nin Gölge filmi için yazdığım müzik; süit olarak da kaydedildi"
         },
         "bag": [
@@ -8081,7 +7921,11 @@ const STRUCTURE = [
         "trail": "İşler · Müzik · Besteler",
         "date": "2012-01",
         "blurb": "Jerfi Aji · İstanbul",
-        "role": "Solo enstrüman · Jerfi Aji siparişi"
+        "role": "Solo enstrüman · Jerfi Aji siparişi",
+        "media": {
+         "type": "youtube",
+         "id": "rAkf-_YyGZU"
+        }
        },
        {
         "label": "Ex Oriente Lux",
@@ -8332,7 +8176,12 @@ const STRUCTURE = [
         "date": "2009-01",
         "blurb": "Bursa Devlet Senfoni Orkestrası · şef Orhan Şallıel",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bursa%20B%C3%B6lge%20Devlet%20Senfoni%20Orkestras%C4%B1.jpg?width=1280",
+         "foto": [
+          "Basak · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Bursa_B%C3%B6lge_Devlet_Senfoni_Orkestras%C4%B1.jpg"
+         ],
          "body": "Orkestra düzenlemesi · klarnet Serkan Çağrı, piyano ben · koro: Bursa seyircisi"
         },
         "role": "Orkestra düzenlemesi"
@@ -8343,7 +8192,15 @@ const STRUCTURE = [
         "trail": "İşler · Müzik · Düzenlemeler",
         "date": "2009-01",
         "blurb": "İstanbul Senfoni Orkestrası",
-        "role": "Orkestra düzenlemesi"
+        "role": "Orkestra düzenlemesi",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20Hagia%20Eirene%20Main%20Hall%20north%20side%20in%202009%2002%200913.jpg?width=1280",
+         "foto": [
+          "Dosseman · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Istanbul_Hagia_Eirene_Main_Hall_north_side_in_2009_02_0913.jpg"
+         ]
+        }
        },
        {
         "label": "Necip Celal Andel — Viyolonsel Konçertosu",
@@ -8430,7 +8287,8 @@ const STRUCTURE = [
         "date": "2017-01",
         "blurb": "Khan Baji (Mohsen Namjoo) · Djunadori · İstanbul Kopie ve Dance of Joy (David Orlowsky) · Kürdili Hicazkâr Longa (Kemani Sebuh) · Rewend (Aynur) · Turquoise (Kamran İnce) · 2006 – 2016",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "site/assets/img/albumler/in-godsnaam.jpg",
          "body": "Topluluk için düzenlemeler · albümler: In Godsnaam (2017), Men Zegt Liefde (2013)"
         },
         "role": "Topluluk için düzenlemeler"
@@ -8490,7 +8348,11 @@ const STRUCTURE = [
           "YouTube",
           "https://www.youtube.com/watch?v=n4PywPFI7Ow"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "n4PywPFI7Ow"
+        }
        },
        {
         "label": "Hera and Leandros",
@@ -8503,7 +8365,11 @@ const STRUCTURE = [
           "YouTube",
           "https://www.youtube.com/watch?v=u4T5qBBMJSY"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "u4T5qBBMJSY"
+        }
        },
        {
         "label": "Chaopolis",
@@ -8516,14 +8382,22 @@ const STRUCTURE = [
           "CEC ArtsLink",
           "https://www.cecartslink.org/"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/luka/2022-01-02-2.jpg"
+        }
        },
        {
         "label": "Thumbnails",
         "href": "/isler/muzik/siparisler/thumbnails/",
         "trail": "İşler · Müzik · Siparişler",
         "date": "2012-01",
-        "blurb": "Jerfi Aji, Türkiye"
+        "blurb": "Jerfi Aji, Türkiye",
+        "media": {
+         "type": "youtube",
+         "id": "rAkf-_YyGZU"
+        }
        },
        {
         "label": "Likya Dede",
@@ -8648,7 +8522,11 @@ const STRUCTURE = [
             },
             "role": "Ney Ahmet Cemal Öksüz · kanun Esra Berkman · bağlama Alican Karapınar · arp Senem Çine · vurmalar Ömer Avcı · sözleri Senli Benli ile aynı"
            }
-          ]
+          ],
+          "media": {
+           "type": "image",
+           "url": "site/assets/img/likya-album/bolum-1.jpg"
+          }
          }
         ],
         "bag": [
@@ -8664,14 +8542,26 @@ const STRUCTURE = [
           "YouTube albüm",
           "https://www.youtube.com/playlist?list=OLAK5uy_lCM8eWcSE_WiKT0tGZtjE4oZfzJuKKz90"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/likya-album/kapak.jpg"
+        }
        },
        {
         "label": "Kesitler",
         "href": "/isler/muzik/siparisler/kesitler/",
         "trail": "İşler · Müzik · Siparişler",
         "date": "2010-01",
-        "blurb": "Serkan Çağrı, Türkiye"
+        "blurb": "Serkan Çağrı, Türkiye",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Serkan%20cagri%20vikipedia%20icin.JPG?width=1280",
+         "foto": [
+          "Ebru Çağrı · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Serkan_cagri_vikipedia_icin.JPG"
+         ]
+        }
        },
        {
         "label": "Bana Seni Gerek Seni",
@@ -8705,7 +8595,11 @@ const STRUCTURE = [
         "href": "/isler/muzik/siparisler/yek/",
         "trail": "İşler · Müzik · Siparişler",
         "date": "2009-01",
-        "blurb": "University of Memphis, ABD"
+        "blurb": "University of Memphis, ABD",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/luka/2019-11-09-v1.jpg"
+        }
        },
        {
         "label": "N. Andel Çello Konçertosu",
@@ -8718,7 +8612,11 @@ const STRUCTURE = [
           "YouTube",
           "https://www.youtube.com/watch?v=eQT23N389_Q"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "eQT23N389_Q"
+        }
        },
        {
         "label": "Affordable Escape",
@@ -8735,7 +8633,11 @@ const STRUCTURE = [
           "ISCM World New Music Days",
           "https://iscm.org/wnmd/2010-sydney/"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "qhWlMEr1d28"
+        }
        },
        {
         "label": "Gölge — film müziği",
@@ -8752,7 +8654,11 @@ const STRUCTURE = [
           "fragman",
           "https://www.youtube.com/watch?v=Up6z_0RqGTw"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "Up6z_0RqGTw"
+        }
        },
        {
         "label": "Karadeniz",
@@ -8765,7 +8671,11 @@ const STRUCTURE = [
           "nota — Edition Avantus",
           "https://www.edition-avantus.de/akkordeon-kammermusik/karadeniz.html"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "vnSRZpfu04I"
+        }
        },
        {
         "label": "Googlechestra",
@@ -8786,7 +8696,11 @@ const STRUCTURE = [
           "YouTube",
           "https://www.youtube.com/watch?v=c95pBvz84jE"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "c95pBvz84jE"
+        }
        },
        {
         "label": "Karpathia",
@@ -8803,7 +8717,11 @@ const STRUCTURE = [
           "Spotify kaydı",
           "https://open.spotify.com/track/3U9xHb77tI0YXPwro6wJLd"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "trf4TSxD4nY"
+        }
        }
       ],
       "date": "2006-01"
@@ -8879,7 +8797,11 @@ const STRUCTURE = [
           "YouTube albüm",
           "https://www.youtube.com/playlist?list=OLAK5uy_lCM8eWcSE_WiKT0tGZtjE4oZfzJuKKz90"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/likya-album/kapak.jpg"
+        }
        }
       ],
       "date": "2011-01"
@@ -8974,7 +8896,11 @@ const STRUCTURE = [
         "href": "/isler/muzik/dogaclamalar/anatolian-fusion-ensemble/",
         "trail": "İşler · Müzik · Doğaçlamalar",
         "blurb": "Nardis Jazz Club · Londra pop-up · Turquazz",
-        "role": "Anadolu seslerini caz kulübüne taşıyan topluluk"
+        "role": "Anadolu seslerini caz kulübüne taşıyan topluluk",
+        "media": {
+         "type": "youtube",
+         "id": "kNnEhoJMWRw"
+        }
        },
        {
         "label": "The Origins",
@@ -9015,7 +8941,11 @@ const STRUCTURE = [
           "YouTube",
           "https://www.youtube.com/watch?v=prVDux72Tww"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "prVDux72Tww"
+        }
        }
       ],
       "date": "2009-01"
@@ -9033,7 +8963,15 @@ const STRUCTURE = [
         "trail": "İşler · Müzik · Ses deneyleri",
         "date": "2017-01",
         "blurb": "Yaybahar: Görkem Şen · vokal ve klavye: ben",
-        "role": "Sözleri Likya Dede'nin \"Işık Ol\" bölümüyle aynı"
+        "role": "Sözleri Likya Dede'nin \"Işık Ol\" bölümüyle aynı",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gorkem%20Sen%20Yaybahar.jpg?width=1280",
+         "foto": [
+          "Barmych · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Gorkem_Sen_Yaybahar.jpg"
+         ]
+        }
        },
        {
         "label": "Feedback Piano with Tritonet",
@@ -9041,7 +8979,11 @@ const STRUCTURE = [
         "trail": "İşler · Müzik · Ses deneyleri",
         "date": "2013-01",
         "blurb": "Gökhan Deneç'in MIAM doktora enstrümanı · giriş sesi: Can Karadoğan",
-        "role": "Geri beslemeli piyanoyu Tritonet ile sürmek"
+        "role": "Geri beslemeli piyanoyu Tritonet ile sürmek",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/tritonet/2018-04-30-v1.jpg"
+        }
        },
        {
         "label": "Mandelbrot Çello",
@@ -9059,14 +9001,26 @@ const STRUCTURE = [
         "href": "/isler/muzik/ses-deneyleri/pianeer/",
         "trail": "İşler · Müzik · Ses deneyleri",
         "date": "2005-01",
-        "role": "Ebow kullanılarak yapılan piyano kayıtları"
+        "role": "Ebow kullanılarak yapılan piyano kayıtları",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/EBow.jpg?width=1280",
+         "foto": [
+          "Matt Eason · CC BY 2.5 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:EBow.jpg"
+         ]
+        }
        },
        {
         "label": "Gazel — Sabret Gönül Eyyamı Safa",
         "href": "/isler/muzik/ses-deneyleri/gazel-sabret-gonul-eyyami-safa/",
         "trail": "İşler · Müzik · Ses deneyleri",
         "blurb": "Kazancı Bedih · güfte: Şair Nezihe",
-        "role": "Oda akustiğini klavyeden çalarak değiştirmek"
+        "role": "Oda akustiğini klavyeden çalarak değiştirmek",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/luka/2019-11-04-2-v1.jpg"
+        }
        },
        {
         "label": "Resonance Room",
@@ -9482,7 +9436,11 @@ const STRUCTURE = [
         "Biletix",
         "https://www.biletix.com/etkinlik/2NV18/TURKIYE/tr"
        ]
-      ]
+      ],
+      "media": {
+       "type": "youtube",
+       "id": "t_ifqVgEOEY"
+      }
      },
      {
       "label": "2+1 Sounds From the Bridge — Londra",
@@ -9495,7 +9453,11 @@ const STRUCTURE = [
         "Eurovizyon",
         "https://www.eurovizyon.co.uk/uc-muzisyenden-londrada-muzik-koprusu"
        ]
-      ]
+      ],
+      "media": {
+       "type": "youtube",
+       "id": "t_ifqVgEOEY"
+      }
      },
      {
       "label": "Momento Temporis",
@@ -9516,7 +9478,15 @@ const STRUCTURE = [
         "Turquazz",
         "https://www.turquazz.com/event/anatolian-fusion-ensemble/"
        ]
-      ]
+      ],
+      "media": {
+       "type": "image",
+       "url": "https://i0.wp.com/www.turquazz.com/wp-content/uploads/2022/06/Anatolian-Fusion-Ensemble.jpg",
+       "foto": [
+        "Turquazz",
+        "https://www.turquazz.com/event/anatolian-fusion-ensemble/"
+       ]
+      }
      },
      {
       "label": "Çağdaş Dans Festivali",
@@ -9530,7 +9500,11 @@ const STRUCTURE = [
       "href": "/isler/festivaller/turquazz/",
       "trail": "İşler · Festivaller",
       "date": "2019-01",
-      "role": "Londra"
+      "role": "Londra",
+      "media": {
+       "type": "image",
+       "url": "site/assets/img/tritonet/2019-02-12-2-1.jpg"
+      }
      },
      {
       "label": "Kaş Caz Festivali",
@@ -9558,14 +9532,22 @@ const STRUCTURE = [
       "href": "/isler/festivaller/sonar-istanbul/",
       "trail": "İşler · Festivaller",
       "date": "2018-01",
-      "role": "İstanbul"
+      "role": "İstanbul",
+      "media": {
+       "type": "image",
+       "url": "site/assets/img/tritonet/2018-04-06-1.jpg"
+      }
      },
      {
       "label": "XJAZZ Festival",
       "href": "/isler/festivaller/xjazz-festival/",
       "trail": "İşler · Festivaller",
       "date": "2018-01",
-      "role": "İstanbul"
+      "role": "İstanbul",
+      "media": {
+       "type": "image",
+       "url": "site/assets/img/tritonet/2018-04-12-1.jpg"
+      }
      },
      {
       "label": "34. Asian Composers League",
@@ -9616,7 +9598,11 @@ const STRUCTURE = [
         "Karpathia",
         "https://www.youtube.com/watch?v=trf4TSxD4nY"
        ]
-      ]
+      ],
+      "media": {
+       "type": "youtube",
+       "id": "trf4TSxD4nY"
+      }
      },
      {
       "label": "15. World Saxophone Congress",
@@ -9637,7 +9623,15 @@ const STRUCTURE = [
         "ISCM",
         "https://iscm.org/wnmd/2010-sydney/"
        ]
-      ]
+      ],
+      "media": {
+       "type": "image",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%281%29Joan%20Sutherland%20Performing%20Arts%20Centre-1.jpg?width=1280",
+       "foto": [
+        "Sardaka · CC BY-SA 3.0 · Wikimedia Commons",
+        "https://commons.wikimedia.org/wiki/File:(1)Joan_Sutherland_Performing_Arts_Centre-1.jpg"
+       ]
+      }
      },
      {
       "label": "Stromberg–Duong Festival",
@@ -9750,7 +9744,15 @@ const STRUCTURE = [
       "href": "/isler/film-tiyatro-ve-yerlestirme/industrial-sufi/",
       "trail": "İşler · Film, tiyatro ve yerleştirme",
       "date": "2005-01",
-      "role": "E-bow ile piyano"
+      "role": "E-bow ile piyano",
+      "media": {
+       "type": "image",
+       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/EBow.jpg?width=1280",
+       "foto": [
+        "Matt Eason · CC BY 2.5 · Wikimedia Commons",
+        "https://commons.wikimedia.org/wiki/File:EBow.jpg"
+       ]
+      }
      },
      {
       "label": "Piece of Mind",
@@ -10135,7 +10137,8 @@ const STRUCTURE = [
       "date": "2018-01",
       "blurb": "Cambridge Scholars Publishing, Birleşik Krallık",
       "media": {
-       "type": "text",
+       "type": "image",
+       "url": "site/assets/img/kitaplar/tritonet-en.jpg",
        "body": "Beşliler çemberine dayanan armonik gezinme için kuramsal ve pratik bir çerçeve."
       },
       "bag": [
@@ -10169,7 +10172,11 @@ const STRUCTURE = [
         "tritonetcalculator.com",
         "https://www.tritonetcalculator.com/"
        ]
-      ]
+      ],
+      "media": {
+       "type": "image",
+       "url": "site/assets/img/kitaplar/tritonet-tr.jpg"
+      }
      }
     ],
     "date": "2017-01"
@@ -10225,7 +10232,11 @@ const STRUCTURE = [
       "trail": "Kim · Gönüllü işler",
       "date": "2018-10",
       "role": "Hikâye anlatıcısı",
-      "blurb": "Mardin"
+      "blurb": "Mardin",
+      "media": {
+       "type": "image",
+       "url": "site/assets/img/likyadede/2018-10-02-1.jpg"
+      }
      },
      {
       "label": "Yaşam Okulu",
@@ -10233,7 +10244,11 @@ const STRUCTURE = [
       "trail": "Kim · Gönüllü işler",
       "date": "2014-01",
       "role": "Armoni öğretmeni",
-      "blurb": "Çanakkale"
+      "blurb": "Çanakkale",
+      "media": {
+       "type": "youtube",
+       "id": "WuCF-ZZsEAs"
+      }
      },
      {
       "label": "Composers Cauldron — çocuk atölyeleri",
@@ -10296,13 +10311,21 @@ const STRUCTURE = [
           "YouTube",
           "https://www.youtube.com/watch?v=EJJJyx8lqxY"
          ]
-        ]
+        ],
+        "media": {
+         "type": "youtube",
+         "id": "EJJJyx8lqxY"
+        }
        },
        {
         "label": "Dorian — Ableton Live performansı",
         "href": "/evren/tritonet/ne-yapar/dorian-ableton-live-performansi/",
         "trail": "Güçler · Tritonet · Ne yapar",
-        "role": "Tek bir modun üzerinde gerçek zamanlı armonik gezinme"
+        "role": "Tek bir modun üzerinde gerçek zamanlı armonik gezinme",
+        "media": {
+         "type": "youtube",
+         "id": "D8T88QmXgXA"
+        }
        },
        {
         "label": "Tritonet Engine",
@@ -10393,7 +10416,8 @@ const STRUCTURE = [
       "blurb": "2017'den bugüne, geliştirirken tuttuğum kayıtlar. Prototipler, çıkmaz sokaklar, açık dersler ve işe yarayan anlar — sırasıyla.",
       "role": "348 kayıt",
       "media": {
-       "type": "text",
+       "type": "image",
+       "url": "site/assets/img/tritonet/2018-10-21-v1.jpg",
        "body": "2017'den bugüne, geliştirirken tuttuğum kayıtlar. Prototipler, çıkmaz sokaklar, açık dersler ve işe yarayan anlar — sırasıyla."
       }
      },
@@ -10409,7 +10433,8 @@ const STRUCTURE = [
         "href": "/evren/tritonet/neler-yapiyorum/etkilesimli-muzik-sistemleri/",
         "trail": "Güçler · Tritonet · Neler yapıyorum",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "site/assets/img/tritonet/2022-12-27-1.jpg",
          "body": "Uyarlanabilir armoni, duruma bağlı müzikal davranış, geçiş tasarımı, katman mantığı"
         }
        },
@@ -10417,20 +10442,29 @@ const STRUCTURE = [
         "label": "Gerçek zamanlı MIDI",
         "href": "/evren/tritonet/neler-yapiyorum/gercek-zamanli-midi/",
         "trail": "Güçler · Tritonet · Neler yapıyorum",
-        "role": "Akor, gam ve ilerleme mantığı; perde eşleme; MIDI dönüşümü"
+        "role": "Akor, gam ve ilerleme mantığı; perde eşleme; MIDI dönüşümü",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/tritonet/2022-12-27-6.jpg"
+        }
        },
        {
         "label": "Prototipleme",
         "href": "/evren/tritonet/neler-yapiyorum/prototipleme/",
         "trail": "Güçler · Tritonet · Neler yapıyorum",
-        "role": "Max/MSP, Max for Live, KSP, Java, Ableton Live, Kontakt"
+        "role": "Max/MSP, Max for Live, KSP, Java, Ableton Live, Kontakt",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/tritonet/2019-03-26-v1.jpg"
+        }
        },
        {
         "label": "Ürün ve etkileşim tasarımı",
         "href": "/evren/tritonet/neler-yapiyorum/urun-ve-etkilesim-tasarimi/",
         "trail": "Güçler · Tritonet · Neler yapıyorum",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "site/assets/img/tritonet/2022-12-27-2.jpg",
          "body": "Müzik yazılımı UX'i, yaratıcı iş akışı tasarımı, tasarım dokümantasyonu"
         }
        },
@@ -10438,7 +10472,11 @@ const STRUCTURE = [
         "label": "Beste ve orkestrasyon",
         "href": "/evren/tritonet/neler-yapiyorum/beste-ve-orkestrasyon/",
         "trail": "Güçler · Tritonet · Neler yapıyorum",
-        "role": "Orkestra, oda müziği, elektronik, tiyatro ve medya"
+        "role": "Orkestra, oda müziği, elektronik, tiyatro ve medya",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/luka/2022-01-02-1.jpg"
+        }
        }
       ]
      },
@@ -10455,42 +10493,90 @@ const STRUCTURE = [
         "href": "/evren/tritonet/sunumlar/conservatorium-van-amsterdam/",
         "trail": "Güçler · Tritonet · Sunumlar",
         "date": "2015-05",
-        "role": "28 Mayıs 2015"
+        "role": "28 Mayıs 2015",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Amsterdam%20-%20Oosterdokskade%20-%20Amsterdam%20Public%20Library%202007%20by%20Jo%20Coenen%20-%20Conservatorium%20van%20Amsterdam%202008%20by%20Frits%20van%20Dongen%2005.jpg?width=1280",
+         "foto": [
+          "Txllxt TxllxT · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Oosterdokskade_-_Amsterdam_Public_Library_2007_by_Jo_Coenen_-_Conservatorium_van_Amsterdam_2008_by_Frits_van_Dongen_05.jpg"
+         ]
+        }
        },
        {
         "label": "Dijital Deneyimler Kollektifi — Bilgi Üniversitesi",
         "href": "/evren/tritonet/sunumlar/dijital-deneyimler-kollektifi-bilgi-universitesi/",
         "trail": "Güçler · Tritonet · Sunumlar",
         "date": "2015-05",
-        "role": "16 Mayıs 2015"
+        "role": "16 Mayıs 2015",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20Bilgi%20University%20Santralistanbul%20Campus%20in%20March%202023.jpg?width=1280",
+         "foto": [
+          "Kurmanbek · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Istanbul_Bilgi_University_Santralistanbul_Campus_in_March_2023.jpg"
+         ]
+        }
        },
        {
         "label": "Sakarya Üniversitesi Devlet Konservatuvarı",
         "href": "/evren/tritonet/sunumlar/sakarya-universitesi-devlet-konservatuvar/",
         "trail": "Güçler · Tritonet · Sunumlar",
         "date": "2015-05",
-        "role": "4 Mayıs 2015"
+        "role": "4 Mayıs 2015",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sakaryauniversity.jpg?width=1280",
+         "foto": [
+          "CC BY-SA 3.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Sakaryauniversity.jpg"
+         ]
+        }
        },
        {
         "label": "Anadolu Üniversitesi Devlet Konservatuvarı",
         "href": "/evren/tritonet/sunumlar/anadolu-universitesi-devlet-konservatuvar/",
         "trail": "Güçler · Tritonet · Sunumlar",
         "date": "2015-03",
-        "role": "24 Mart 2015"
+        "role": "24 Mart 2015",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87SM%2C%20Anadolu%20University.jpg?width=1280",
+         "foto": [
+          "Zeynel Cebeci · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:%C3%87SM%2C_Anadolu_University.jpg"
+         ]
+        }
        },
        {
         "label": "Boğaziçi Gösteri Sanatları Topluluğu",
         "href": "/evren/tritonet/sunumlar/bogazici-gosteri-sanatlar-toplulugu/",
         "trail": "Güçler · Tritonet · Sunumlar",
         "date": "2015-02",
-        "role": "12 Şubat 2015"
+        "role": "12 Şubat 2015",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anderson%20Hall%2C%20Bo%C4%9Fazi%C3%A7i%20University%20-%20December%202016.jpg?width=1280",
+         "foto": [
+          "MHIRM · CC BY-SA 2.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Anderson_Hall%2C_Bo%C4%9Fazi%C3%A7i_University_-_December_2016.jpg"
+         ]
+        }
        },
        {
         "label": "Türkiye Girişimi — Boğaziçi Üniversitesi",
         "href": "/evren/tritonet/sunumlar/turkiye-girisimi-bogazici-universitesi/",
         "trail": "Güçler · Tritonet · Sunumlar",
         "date": "2014-12",
-        "role": "21 Aralık 2014"
+        "role": "21 Aralık 2014",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wisteria%20south%20campus%20Bogazici%20University%202022.jpg?width=1280",
+         "foto": [
+          "Furkan Akkurt · CC BY-SA 4.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Wisteria_south_campus_Bogazici_University_2022.jpg"
+         ]
+        }
        },
        {
         "label": "Surrey University",
@@ -10503,7 +10589,15 @@ const STRUCTURE = [
           "University of Surrey",
           "https://www.surrey.ac.uk/"
          ]
-        ]
+        ],
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Surrey%20campus%20-%20geograph.org.uk%20-%207947909.jpg?width=1280",
+         "foto": [
+          "Mr Ignavy · CC BY-SA 2.0 · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:University_of_Surrey_campus_-_geograph.org.uk_-_7947909.jpg"
+         ]
+        }
        },
        {
         "label": "Walter Fabeck — IceBreaker Studios",
@@ -10517,7 +10611,15 @@ const STRUCTURE = [
         "href": "/evren/tritonet/sunumlar/mimar-sinan-universitesi-devlet-konservatuvar/",
         "trail": "Güçler · Tritonet · Sunumlar",
         "date": "2014-10",
-        "role": "21 Ekim 2014"
+        "role": "21 Ekim 2014",
+        "media": {
+         "type": "image",
+         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Twin%20Palaces%20-%20Mimar%20Sinan%20Fine%20Arts%20University%2C%20%C4%B0stanbul%20%2813080332014%29.jpg?width=1280",
+         "foto": [
+          "SALT Research · Wikimedia Commons",
+          "https://commons.wikimedia.org/wiki/File:Twin_Palaces_-_Mimar_Sinan_Fine_Arts_University%2C_%C4%B0stanbul_(13080332014).jpg"
+         ]
+        }
        }
       ]
      }
@@ -10541,13 +10643,21 @@ const STRUCTURE = [
        {
         "label": "Özet",
         "href": "/evren/likya-dede/eser/ozet/",
-        "trail": "Güçler · Likya Dede · Eser"
+        "trail": "Güçler · Likya Dede · Eser",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/likya-album/kapak-2015.jpg"
+        }
        },
        {
         "label": "Anadolu'dan modern bir senfonik masal",
         "href": "/evren/likya-dede/eser/anadolu-dan-modern-bir-senfonik-masal/",
         "trail": "Güçler · Likya Dede · Eser",
-        "role": "Albüm hakkında"
+        "role": "Albüm hakkında",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/likya-album/kapak.jpg"
+        }
        },
        {
         "label": "Dokuz bölüm",
@@ -10555,7 +10665,8 @@ const STRUCTURE = [
         "trail": "Güçler · Likya Dede · Eser",
         "blurb": "Farkında Ol · Devingen Ol · Dengeli Ol · Bereketli Ol · Bilge Ol · Su Ol · Özgür Ol · Aşık Ol · Işık Ol",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "site/assets/img/likya-album/bolum-5.jpg",
          "body": "Erginlenme töreninin dokuz basamağı · her biri albümde anlatı ve müzik olarak iki kez · bölümlerin bir kısmı daha önce başka adlarla dolaştı: Aganta Burina Burinata sonunda \"Su Ol\" oldu, Ex Oriente Lux da Likya Dede'den sahnelerdi"
         },
         "role": "Erginlenme töreninin dokuz basamağı"
@@ -10564,7 +10675,11 @@ const STRUCTURE = [
         "label": "Zeytin'in hikâyesi",
         "href": "/evren/likya-dede/eser/zeytin-in-hik-yesi/",
         "trail": "Güçler · Likya Dede · Eser",
-        "blurb": "Milas Ata Ağaç"
+        "blurb": "Milas Ata Ağaç",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/likya-ata-agac.jpg"
+        }
        },
        {
         "label": "Kadro",
@@ -10606,7 +10721,11 @@ const STRUCTURE = [
         "trail": "Güçler · Likya Dede · Eser",
         "date": "2025-01",
         "blurb": "18 parça · her bölüm hem anlatı hem müzik olarak",
-        "role": "Albümün tamamı YouTube'da"
+        "role": "Albümün tamamı YouTube'da",
+        "media": {
+         "type": "image",
+         "url": "site/assets/img/likya-album/kapak.jpg"
+        }
        },
        {
         "label": "Albümü dinle — Apple Music",
@@ -10616,7 +10735,8 @@ const STRUCTURE = [
         "blurb": "18 parça · 58 dakika",
         "role": "19 Eylül 2025'te çıktı · CT Music Productions",
         "media": {
-         "type": "text",
+         "type": "image",
+         "url": "site/assets/img/likya-album/kapak.jpg",
          "body": "19 Eylül 2025'te çıktı · CT Music Productions"
         }
        }
@@ -10630,7 +10750,8 @@ const STRUCTURE = [
       "blurb": "Bestelenişinden albüm olarak çıkışına kadar biriktirdiğim her şey — kayıt fotoğrafları, prova notları, bölümlerin ilk halleri.",
       "role": "60 kayıt",
       "media": {
-       "type": "text",
+       "type": "image",
+       "url": "site/assets/img/likyadede/2018-05-16-1.jpg",
        "body": "Bestelenişinden albüm olarak çıkışına kadar biriktirdiğim her şey — kayıt fotoğrafları, prova notları, bölümlerin ilk halleri."
       }
      }
@@ -10669,6 +10790,13 @@ const fmtDate = d => {
   return DIL.ay(parseInt(m,10)-1) + ' ' + y;
 };
 
+/* ═══ PORTFOLYOLAR ═══ dizinin en üstündeki üç satır ve beyin simgesi.
+   Aynı sayfanın (portfolio-baloncuk.html) üç rolü; içerik orada. */
+const PORTFOLYO_YEREL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const PORTFOLYO_ADRES = PORTFOLYO_YEREL ? 'portfolio-baloncuk.html' : '/portfolio/';
+const PORTFOLYOLAR = [['composer','Besteci'],['educator','Eğitimci'],['developer','Yazılım geliştirici']]
+  .map(([rol, ad]) => ({ ad, href: PORTFOLYO_YEREL ? PORTFOLYO_ADRES + '?p=' + rol : PORTFOLYO_ADRES + rol + '/' }));
+
 /* ekran okuyucular ve arama motorları için gerçek menü — aynı veriden.
    Dil değişince baştan yazılıyor: burada gezinme yok, tazelemenin
    bedeli de yok. */
@@ -10676,7 +10804,8 @@ function buildSrNav(){
   const ul = items => '<ul>' + items.map(it =>
     '<li><a href="' + it.href + '">' + DIL.T(it.label) + '</a>' +
     (it.children && it.children.length ? ul(it.children) : '') + '</li>').join('') + '</ul>';
-  document.getElementById('srnav').innerHTML = ul(STRUCTURE);
+  document.getElementById('srnav').innerHTML =
+    ul(PORTFOLYOLAR.map(p => ({ label: p.ad, href: p.href }))) + ul(STRUCTURE);
 }
 buildSrNav();
 DIL.dinle(buildSrNav);
@@ -11138,6 +11267,27 @@ const hrefIndex = new Map();          // href → node (her build'de tazelenir)
     });
     return u;
   };
+  /* Portfolyolar: gerçek bağlantılar (yeni sekmede de açılabilsin). */
+  const pf = document.createElement('div');
+  pf.className = 'portfolyolar';
+  const bas = document.createElement('div');
+  bas.className = 'pf-bas';
+  bas.dataset.i18n = 'Portfolyo'; bas.textContent = DIL.T('Portfolyo');
+  pf.appendChild(bas);
+  PORTFOLYOLAR.forEach(p => {
+    const a = document.createElement('a');
+    a.className = 'row'; a.href = p.href;
+    a.innerHTML = '<span class="n"></span><span class="tw" aria-hidden="true">→</span>';
+    const n = a.querySelector('.n');
+    n.dataset.i18n = p.ad; n.textContent = DIL.T(p.ad);
+    a.addEventListener('mouseenter', () => {
+      menuEl.querySelectorAll('.row.sel').forEach(r => r.classList.remove('sel'));
+      if (menuHot){ setTrace(menuHot, false); menuHot = null; }
+      hidePreview(null);
+    });
+    pf.appendChild(a);
+  });
+  menuEl.appendChild(pf);
   menuEl.appendChild(ul(STRUCTURE, null, 0));
   menuEl.querySelectorAll(':scope > ul > li').forEach(li => li.classList.add('open'));
 })();
@@ -11299,7 +11449,7 @@ function vwMetniYaz(n){
   document.getElementById('vwTrail').textContent = DIL.Tyol(n.meta.trail);
   document.getElementById('vwRole').textContent  = DIL.T(n.meta.role);
   document.getElementById('vwBody').textContent  = DIL.T(
-    (n.meta.media && n.meta.media.type === 'text') ? n.meta.media.body : (n.meta.blurb || ''));
+    (n.meta.media && n.meta.media.body) || n.meta.blurb || '');   // görselli kartın da gövdesi olabilir
   /* Videosu olan kayıtlarda Spotify bağlantısı oynatıcının yerine geçmiyor,
      metnin altına bir bağlantı olarak ekleniyor — ikisi de kalsın. */
   const dinle = document.getElementById('vwDinle');
@@ -11321,7 +11471,17 @@ function vwMetniYaz(n){
     a.textContent = DIL.T(etiket);
     bagKap.appendChild(a);
   });
-  bagKap.hidden = !baglar.length;
+  /* Görselin künyesi: başkasının fotoğrafıysa [kim · lisans, kaynak].
+     Wikimedia lisansları bu satırı ŞART koşuyor, silinmesin. */
+  const foto = n.meta && n.meta.media && n.meta.media.foto;
+  if (foto){
+    const a = document.createElement('a');
+    a.className = 'vw-link';
+    a.href = foto[1]; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = DIL.T('Görsel') + ': ' + foto[0];
+    bagKap.appendChild(a);
+  }
+  bagKap.hidden = !baglar.length && !foto;
 }
 
 /* BOŞ GRUP KART AÇMAZ.
@@ -11481,9 +11641,28 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && vw.classList.contai
    dışındaki şeritte imleç ağacı çalmaya devam eder. Bu yüzden çıkış yolu
    şeritteki yazılı "ağaca dön" düğmesi (ve Escape) — dışarıya tıklamak
    pencereyi kapatmaz, çünkü orası ağacın kendi tıklama alanı.
-   three.js ilk açılışta yüklenir, ana dosyayı bekletmez. */
+   Oyun ayrı bir dosya (luka-ucus.html) ve bir çerçevede duruyor: ilk açılışta
+   yüklenir, ana dosyayı bekletmez. Mektuplar burada kalır (#luka-veri,
+   #luka-video); çerçeve hazır olunca ona gönderilir. */
 const tunelEl = document.getElementById('tunel');
-let tunelAcik = false, tunelKuruldu = false, tunelYukleniyor = false;
+const lukaCerceve = document.getElementById('lukaCerceve');
+let tunelAcik = false, tunelKuruldu = false;
+let lukaKilitliNotlar = [];               // parola girilince dolar
+
+function lukaSoyle(m){
+  if (tunelKuruldu) lukaCerceve.contentWindow.postMessage(m, ADRES_VAR ? location.origin : '*');
+}
+function lukaKur(){ tunelKuruldu = true; lukaCerceve.src = 'luka-ucus.html'; }
+addEventListener('message', e => {
+  if (e.source !== lukaCerceve.contentWindow || !e.data) return;
+  if (e.data.luka === 'hazir'){
+    const oku = id => JSON.parse(document.getElementById(id).textContent);
+    lukaSoyle({ luka:'veri', ogeler:[...oku('luka-veri'), ...oku('luka-video'), ...lukaKilitliNotlar] });
+    if (!tunelAcik) lukaSoyle({ luka:'uyu' });
+    else lukaCerceve.contentWindow.focus();
+  }
+  if (e.data.luka === 'kapat' && tunelAcik) closeTunnel();
+});
 
 function openTunnel(){
   adresYaz('/evren/luka-ya-mektuplar/');
@@ -11496,27 +11675,8 @@ function openTunnel(){
   tunelEl.setAttribute('aria-hidden','false');
   pencereAcilirken();
   // ses kesilmez: tünel ağacın önünde açılır, ağaç arkada çalmaya devam eder
-  document.getElementById('tunelKapat').focus();
-  if (tunelKuruldu || tunelYukleniyor) return;
-  tunelYukleniyor = true;
-  const sc = document.createElement('script');
-  sc.src = 'site/assets/js/three.min.js';
-  sc.onload = () => {
-    tunelYukleniyor = false;
-    if (window.LUKA_TUNEL){
-      window.LUKA_TUNEL.kur(); tunelKuruldu = true;
-      /* three.js yüklenirken kilit açıldıysa notlar bekliyordu */
-      if (bekleyenLukaNotlari){
-        window.LUKA_TUNEL.ekle(bekleyenLukaNotlari);
-        bekleyenLukaNotlari = null;
-      }
-    }
-  };
-  sc.onerror = () => {
-    tunelYukleniyor = false;
-    tunelEl.querySelector('.ucus').classList.add('ucus-hata');
-  };
-  document.head.appendChild(sc);
+  if (!tunelKuruldu) lukaKur();
+  else { lukaSoyle({ luka:'uyan' }); lukaCerceve.contentWindow.focus(); }
 }
 
 function closeTunnel(){
@@ -11524,13 +11684,17 @@ function closeTunnel(){
   tunelAcik = false;
   tunelEl.classList.remove('on');
   tunelEl.setAttribute('aria-hidden','true');
+  lukaSoyle({ luka:'uyu' });         // çizim dursun, açık video sussun
+  window.focus();
   prev = performance.now();          // ağaç zamanı kaldığı yerden akmasın
 }
 document.getElementById('tunelKapat').addEventListener('click', closeTunnel);
 addEventListener('keydown', e => {
-  /* Tünelin kendi kart mantığı Escape'i önce yakalar; buraya ancak
-     kart kapalıyken düşer — o zaman da ağaca dönmek demektir. */
-  if (e.key === 'Escape' && tunelAcik) closeTunnel();
+  if (!tunelAcik || e.target.closest && e.target.closest('input')) return;
+  /* Escape odak çerçevedeyken buraya düşmez; oyun 'kapat' iletisi yollar. */
+  if (e.key === 'Escape') closeTunnel();
+  /* Şeride tıklanınca odak buraya geçiyor: ilk uçuş tuşu onu oyuna geri versin. */
+  else if (e.key.startsWith('Arrow')){ e.preventDefault(); lukaCerceve.contentWindow.focus(); }
 });
 
 /* ── Likya Dede penceresi ──
@@ -12778,17 +12942,15 @@ lukaKilitFormEl.addEventListener('submit', async e => {
     lukaKilitEl.classList.add('cozuldu');
     lukaKilitAcEl.setAttribute('aria-expanded','false');
     lukaParolaEl.value = '';
-    /* Tünel henüz kurulmadıysa (three.js yükleniyor) notlar beklesin;
-       kur() bittiğinde eklenirler. */
-    if (window.LUKA_TUNEL) window.LUKA_TUNEL.ekle(notlar);
-    else bekleyenLukaNotlari = notlar;
+    /* Oyun yeni mektuplarla baştan yüklenir. */
+    lukaKilitliNotlar = notlar;
+    lukaKur();
   } catch(err){
     lukaKilidiSars();
   } finally {
     lukaKilitEl.classList.remove('calisiyor');
   }
 });
-let bekleyenLukaNotlari = null;
 
 /* ── Tritonet denetçisi: ikinci pencere ──
    Tünelle aynı çerçeve, içinde başka bir adreste yaşayan bir uygulama
@@ -13173,9 +13335,8 @@ function kilidiSars(){
 /* Beyin artık kısa portfolyoyu açıyor (29 Eki 2026); başvurunun parola
    penceresine giden giriş kalktı. Aşağıdaki çözme kodu yerinde duruyor,
    yalnızca ona ulaşan düğme yok. Yayında /portfolio/ (yayina-hazirla.py
-   portfolio-baloncuk.html'i oraya koyuyor); file:// ya da localhost'ta kaynak dosya. */
-const PORTFOLYO_YEREL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-const PORTFOLYO_ADRES = PORTFOLYO_YEREL ? 'portfolio-baloncuk.html' : '/portfolio/';
+   portfolio-baloncuk.html'i oraya koyuyor); file:// ya da localhost'ta kaynak dosya.
+   Adresler yukarıda, dizinin yanında (PORTFOLYO_ADRES). */
 kilitAcEl.addEventListener('click', () => { location.href = PORTFOLYO_ADRES; });
 
 kilitFormEl.addEventListener('submit', async e => {
@@ -14558,1320 +14719,6 @@ DIL.dinle(dil => {
    açılsın. Buraya kadar bütün data-i18n'li elemanlar kurulmuş oldu. */
 DIL.uygula();
 })();
-</script>
-<script>
-
-/* Luka'ya mektuplar — zaman tüneli.
- *
- * Kurgu: her not, paylaşıldığı gün uzaya salınmış bir ışık sinyalidir ve o
- * günden beri yol alır. Eski not daha uzağa gitmiştir. Tünelin derinliği
- * zamandır: girişte bugün, dipte 2019. Notların arasında Luka için
- * biriktirilmiş videolar da savruluyor — onlar da birer sinyal.
- *
- * Kumanda yalnızca yön tuşları:
- *   ↑ ↓  hızlan / yavaşla · orta bant ışık hızı, orada sinyalle aynı hizada kalırsın
- *   ← →  tünelin içinde yön değiştir
- *
- * Kart kendiliğinden açılmaz. Bir sinyalin gerçekten yanına kadar uçman
- * gerekir; yanından geçmek yetmez. Bu yüzden sabır ister.
- */
-(function () {
-  'use strict';
-
-  var ANAHTAR = 'luka-okunan';
-  /* Kilidi açılmış notlar — yalnızca bellekte. Sayfa yenilenince boşalır,
-     yani parola her açılışta yeniden sorulur. Diske yazmak metni orada
-     bırakmak olurdu. */
-  var ekNotlar = [];
-
-  var DERINLIK = 32000;    // tünelin uzunluğu (bugün → en eski not)
-  var YARICAP = 340;       // tünel yarıçapı
-  var HALKA = 64;          // kaç tel kafes halkası
-  /* Hız iki parçalı. Manivelanın ilk yarısı doğrusal ve yavaş: nişan almak,
-     bir sinyalin yanına sokulmak için. Sonu dördüncü kuvvetle açılıyor:
-     tünel ileride 1975'e ve daha da geriye uzayacak, oralara gitmek isteyen
-     tam gaz verip uzun mesafeyi hızla katedebilsin. */
-  var TEMEL = 2.6;         // manivela tam açıkken doğrusal pay
-  var ATILIM = 26;         // tam gazda eklenen fırlama payı
-  var YANAL = 2.2;         // sağa sola süzülme hızı
-  /* Açılma penceresi. Sağ/sol oyuncunun elinde, o yüzden dar; yükseklik
-     yön tuşlarıyla kontrol edilmediği için bol. Sinyal önümüzde olmalı —
-     arkada kalanı almasın diye. */
-  var YANASMA_X = 90;      // yanal (soldan sağa) yakınlık
-  var YANASMA_Y = 140;     // dikey yakınlık
-  var BOY = 220;           // önümüzde bu kadar mesafedeyken açılır
-  var ISIK = 0.08;         // göstergede "ışık hızı" sayılan bant
-  var BELIRME = 2400;      // sinyaller bu mesafeden itibaren görünür
-  var YAKIN = 320;         // bu mesafede tam netlik
-  var KUTU = 10;           // aynı anda kaç önizleme kutusu
-  var KART_BOY = 120;      // önizlemenin dünya birimindeki boyu (küçük dursun)
-  var YIL_UZAK = 8000;     // bundan uzaktaki halkaya yıl yazma, üst üste biniyor
-
-  /* Ay adı sözlükten geliyor; tünelde baş harf büyük yazılıyor (ağacın
-     kartlarında küçük — orada tarih ikincil bir bilgi). */
-  function ayAdi(i) {
-    var a = window.DIL ? window.DIL.ay(i) : '';
-    return a ? a.charAt(0).toUpperCase() + a.slice(1) : '';
-  }
-  /* ISO tarihi (2019-05-23) doğrudan parçalanıyor: new Date() ile
-     okumak saat dilimi negatifse günü bir geri kaydırıyordu. */
-  function isoYaz(iso) {
-    var p = String(iso).split('-');
-    return Number(p[2]) + ' ' + ayAdi(Number(p[1]) - 1) + ' ' + p[0];
-  }
-  /* Notların "ad" alanı Türkçe bir tarih ("23 Mayıs 2019"), videoların
-     "ad" alanı ise İngilizce bir başlık. Tarihi iso'dan üretiyoruz ki
-     dille birlikte dönsün; başlığa dokunmuyoruz. */
-  function adYaz(m) {
-    return (m.tur === 'not' && m.iso) ? isoYaz(m.iso) : m.ad;
-  }
-
-  function okunanlariAl() {
-    try { return new Set(JSON.parse(localStorage.getItem(ANAHTAR) || '[]')); }
-    catch (e) { return new Set(); }
-  }
-  function okunanlariYaz(kume) {
-    try { localStorage.setItem(ANAHTAR, JSON.stringify([].slice.call(kume))); }
-    catch (e) { /* gizli sekmede yazılamayabilir */ }
-  }
-
-  /* Sinyallerin tünel içindeki yeri.
-     z  = yaşa göre derinlik (eski = uzak)
-     x  = dönüşümlü olarak sol ve sağ duvar
-     y  = duvarda hafif yükselti farkı; sol/sağ tuşları tek başına yetsin diye az */
-  function yerlestir(ogeler) {
-    var zaman = [], enYeni = -Infinity, enEski = Infinity;
-    var i;
-
-    for (i = 0; i < ogeler.length; i++) {
-      var t = Date.parse(ogeler[i].iso || '');
-      if (isNaN(t)) t = null;
-      zaman.push(t);
-      if (t !== null) {
-        if (t > enYeni) enYeni = t;
-        if (t < enEski) enEski = t;
-      }
-    }
-    if (enYeni === -Infinity) { enYeni = Date.now(); enEski = enYeni - 86400000; }
-    var aralik = Math.max(1, enYeni - enEski);
-
-    /* Türü ne olursa olsun — metin, fotoğraf, video, link — tarihi olan her
-       mektup tek bir kronolojik dizide sıralanır ve tünele o sırayla dizilir.
-       Tarihi henüz girilmemiş olanlar (ör. tarihini bilmediğimiz videolar)
-       kendi liste sıralarına göre araya serpilir; tarih eklendiği an
-       kendiliğinden doğru yerine geçerler. */
-    var tarihliler = [];
-    for (i = 0; i < ogeler.length; i++) {
-      if (zaman[i] !== null) tarihliler.push({ i: i, t: zaman[i] });
-    }
-    tarihliler.sort(function (a, b) { return a.t - b.t; });   // eskiden yeniye
-    var kronoNo = {};
-    for (var kn = 0; kn < tarihliler.length; kn++) kronoNo[tarihliler[kn].i] = kn;
-
-    var ham = [];
-    for (i = 0; i < ogeler.length; i++) {
-      var o = ogeler[i], oran;
-      if (zaman[i] !== null) {
-        var takvim = (enYeni - zaman[i]) / aralik;            // 0 en yeni, 1 en eski
-        var sira = kronoNo[i] / Math.max(1, tarihliler.length - 1);
-        /* Salt takvim kullanınca 2019–2020 yığılıyor; sırayla harmanlayıp
-           her mektuba nefes payı veriyoruz. "Eski = uzak" bozulmuyor. */
-        oran = takvim * 0.4 + (1 - sira) * 0.6;
-      } else {
-        var top = Math.max(1, (o.toplam || 1) - 1);
-        oran = 0.05 + (1 - (o.sira || 0) / top) * 0.9;
-      }
-      ham.push({ i: i, oran: oran });
-    }
-
-    /* Duvarları derinlik sırasına göre paylaştır: art arda gelen iki sinyal
-       hep karşı duvarlarda olsun, aynı tarafta üst üste binmesinler. */
-    var sirali = ham.slice().sort(function (a, b) { return a.oran - b.oran; });
-    var noktalar = new Array(ogeler.length);
-    for (var r = 0; r < sirali.length; r++) {
-      var h = sirali[r], sag = r % 2 === 0;
-      /* Her şey mektuptur: metin, fotoğraf, video, link. Hepsi aynı biçimde
-         tünelin sağında ve solunda durur; orta hat mekiğe kalır, hiçbir şey
-         yolu kesmez. */
-      noktalar[h.i] = {
-        x: (sag ? 1 : -1) * YARICAP * 0.7,
-        /* Yükseklik farkı bilerek küçük: yön tuşları yalnızca sağa sola
-           götürüyor, dikeyde hedefi kaçırmak oyuncunun elinde olmamalı. */
-        y: Math.sin(r * 0.9) * YARICAP * 0.07,
-        z: -h.oran * DERINLIK,
-        sag: sag,
-        zaman: zaman[h.i] || (enYeni - h.oran * aralik)
-      };
-    }
-    return { noktalar: noktalar, enYeni: enYeni, enEski: enEski };
-  }
-
-  function tarihYaz(t) {
-    var d = new Date(t);
-    return d.getDate() + ' ' + ayAdi(d.getMonth()) + ' ' + d.getFullYear();
-  }
-
-  /* "3 yıl 2 ay önce" — sinyalin Dünya'dan ne kadar uzaklaştığı.
-     Çoğul/tekil kuralları iki dilde farklı, o yüzden metni sözlük kuruyor. */
-  function neKadarOnce(t) {
-    var fark = Date.now() - t;
-    var gun = Math.floor(fark / 86400000);
-    var yil = Math.floor(gun / 365);
-    var ay = Math.floor((gun - yil * 365) / 30);
-    return window.DIL.once(yil, ay, gun);
-  }
-
-  function baslat(kap) {
-    var veriDugum = document.getElementById(kap.dataset.veri);
-    if (!veriDugum) return;
-    var notlar;
-    try { notlar = JSON.parse(veriDugum.textContent); } catch (e) { return; }
-    if (!notlar.length) return;
-
-    /* Luka'nın YouTube listesi de tünelin içinde. Ayrı sayfa yok. */
-    var videolar = [];
-    var videoDugum = document.getElementById('luka-video');
-    if (videoDugum) {
-      try { videolar = JSON.parse(videoDugum.textContent) || []; } catch (e) { videolar = []; }
-    }
-    /* Kilidi açılmış notlar. Açık veride yoklar — şifreli duruyorlar ve
-       ancak parola girilince buraya düşüyorlar (bkz. LUKA_TUNEL.ekle). */
-    var mektuplar = notlar.concat(videolar).concat(ekNotlar);
-
-    var tuval = kap.querySelector('.ucus-tuval');
-    var kartEl = kap.querySelector('.ucus-kart');
-    var sayacEl = kap.querySelector('.ucus-sayac b');
-    var ipucu = kap.querySelector('.ucus-ipucu');
-    var hizEl = kap.querySelector('.ucus-hiz');
-    var tarihEl = kap.querySelector('.ucus-konum-tarih');
-    var uzakEl = kap.querySelector('.ucus-konum-uzak');
-    var disEl = kap.querySelector('.ucus-dis');
-    var tusEl = {};
-    [].forEach.call(kap.querySelectorAll('.ucus-tus'), function (el) {
-      tusEl[el.dataset.tus] = el;
-    });
-    kap.querySelector('.ucus-sayac i').textContent = mektuplar.length;
-
-    var okunan = okunanlariAl();
-    var okunanSayisi = 0;
-    for (var o0 = 0; o0 < mektuplar.length; o0++) {
-      if (okunan.has(mektuplar[o0].id)) okunanSayisi++;
-    }
-    sayacEl.textContent = okunanSayisi;
-
-    var yerlesim = yerlestir(mektuplar);
-    var noktalar = yerlesim.noktalar;
-
-    /* Derinlik → tarih eğrisi. Notların yerleşimi takvimle sırayı harmanladığı
-       için düz orantı yanlış tarih veriyordu; göstergeyi ve halka yıllarını
-       doğrudan notların kendi konumlarından okuyoruz. */
-    var zEgri = [];
-    for (var ze = 0; ze < mektuplar.length; ze++) {
-      /* Tarihi olan her mektup eğriye girer — türü fark etmez. */
-      if (!isNaN(Date.parse(mektuplar[ze].iso || ''))) {
-        zEgri.push({ z: noktalar[ze].z, t: noktalar[ze].zaman });
-      }
-    }
-    /* TÜNELİN AĞZI BUGÜN.
-       Eğri yalnızca notaların bulunduğu z aralığını kapsıyordu; kamera
-       tünelin ağzında (z ≈ 900) o aralığın DIŞINDA olduğu için tarih
-       en yeni notanınkine kenetlenip ilk notaya varana kadar hiç
-       değişmiyordu — "ilk başta tarihlerde takılı kalıyor" denen şey
-       buydu. Ağza bugünün tarihi bir çapa olarak konuyor; aradaki yol
-       artık ara değerle geçiliyor.
-       Derin uçta çapa YOK: en eski notadan daha geriye tarih uydurmak
-       olurdu, orada kenetlenmek doğru. */
-    zEgri.push({ z: 1000, t: Date.now() });
-    zEgri.sort(function (a, b) { return a.z - b.z; });
-
-    function zamandaNe(z) {
-      if (!zEgri.length) return Date.now();
-      if (z <= zEgri[0].z) return zEgri[0].t;
-      var son = zEgri[zEgri.length - 1];
-      if (z >= son.z) return son.t;
-      var alt = 0, ust = zEgri.length - 1;
-      while (ust - alt > 1) {
-        var ort = (alt + ust) >> 1;
-        if (zEgri[ort].z <= z) alt = ort; else ust = ort;
-      }
-      var a = zEgri[alt], c = zEgri[ust];
-      var pay = (z - a.z) / Math.max(1, c.z - a.z);
-      return a.t + (c.t - a.t) * pay;
-    }
-
-    /* ---------- sahne ---------- */
-    var sahne = new THREE.Scene();
-    /* ARKA PLAN SİTENİN ZEMİNİ.
-       Tünel mavi-siyahtı (#05080f), sayfanın kâğıdı ise ılık koyu
-       (#1B1D1F): pencere sayfanın içinde ayrı bir delik gibi duruyordu.
-       Zemin artık sayfanın koyu kâğıdıyla aynı.
-       Açık temada da KOYU kalıyor: tel kafes açık mavi, krem bir zeminde
-       hiç okunmuyor — burası gece, tema değil mesele. */
-    var ZEMIN = 0x1B1D1F;
-    sahne.fog = new THREE.FogExp2(ZEMIN, 0.00030);
-
-    var kamera = new THREE.PerspectiveCamera(71, 1, 1, 40000);   // hızla 88°ye açılıyor
-    /* Tünelin ağzının biraz dışında başlıyoruz: ilk saniyede ne olduğu görünsün */
-    kamera.position.set(0, 0, 900);
-
-    var boyayici;
-    try {
-      boyayici = new THREE.WebGLRenderer({ canvas: tuval, antialias: true });
-    } catch (e) {
-      kap.classList.add('ucus-hata');
-      return;
-    }
-    boyayici.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    boyayici.setClearColor(ZEMIN, 1);
-
-    /* ---------- tel kafes tünel ---------- */
-    var tunel = new THREE.Group();
-    sahne.add(tunel);
-
-    /* Tel kafes bilerek belirgin: tünelin nerede olduğu her an okunmalı */
-    var telMal = new THREE.LineBasicMaterial({
-      color: 0x8fc0f0, transparent: true, opacity: 0.9
-    });
-    var telKoyu = new THREE.LineBasicMaterial({
-      color: 0x4d80b8, transparent: true, opacity: 0.6
-    });
-
-    var KENAR = 16;                       // halkanın kaç köşesi var
-    function halkaNoktalari(z) {
-      var p = [];
-      for (var k = 0; k <= KENAR; k++) {
-        var a = (k / KENAR) * Math.PI * 2;
-        p.push(new THREE.Vector3(Math.cos(a) * YARICAP, Math.sin(a) * YARICAP, z));
-      }
-      return p;
-    }
-
-    /* enine halkalar */
-    var halkaZ = [];
-    for (var h2 = 0; h2 <= HALKA; h2++) {
-      var z = -(h2 / HALKA) * DERINLIK;
-      halkaZ.push(z);
-      var g = new THREE.BufferGeometry().setFromPoints(halkaNoktalari(z));
-      tunel.add(new THREE.Line(g, h2 % 4 === 0 ? telMal : telKoyu));
-    }
-
-    /* boyuna teller */
-    for (var b = 0; b < KENAR; b++) {
-      var aci = (b / KENAR) * Math.PI * 2;
-      var gb = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(Math.cos(aci) * YARICAP, Math.sin(aci) * YARICAP, 0),
-        new THREE.Vector3(Math.cos(aci) * YARICAP, Math.sin(aci) * YARICAP, -DERINLIK)
-      ]);
-      tunel.add(new THREE.Line(gb, telKoyu));
-    }
-
-    /* akıp giden hız çizgileri — hız hissi */
-    var cizgiSayisi = 120;
-    var cizgiGeo = new THREE.BufferGeometry();
-    var cizgiler = new Float32Array(cizgiSayisi * 6);
-    for (var c = 0; c < cizgiSayisi; c++) {
-      var ac = Math.random() * Math.PI * 2;
-      var rr = YARICAP * (0.45 + Math.random() * 0.5);
-      var zz = -Math.random() * DERINLIK;
-      cizgiler[c * 6] = Math.cos(ac) * rr;
-      cizgiler[c * 6 + 1] = Math.sin(ac) * rr;
-      cizgiler[c * 6 + 2] = zz;
-      cizgiler[c * 6 + 3] = Math.cos(ac) * rr;
-      cizgiler[c * 6 + 4] = Math.sin(ac) * rr;
-      cizgiler[c * 6 + 5] = zz - 40;
-    }
-    cizgiGeo.setAttribute('position', new THREE.BufferAttribute(cizgiler, 3));
-    var cizgiMal = new THREE.LineBasicMaterial({
-      color: 0xbcd8ff, transparent: true, opacity: 0
-    });
-    tunel.add(new THREE.LineSegments(cizgiGeo, cizgiMal));
-
-    /* ---------- sinyallerin ışıkları ---------- */
-    var isikGeo = new THREE.BufferGeometry();
-    var yer = new Float32Array(mektuplar.length * 3);
-    var renk = new Float32Array(mektuplar.length * 3);
-    for (var i = 0; i < mektuplar.length; i++) {
-      yer[i * 3] = noktalar[i].x;
-      yer[i * 3 + 1] = noktalar[i].y;
-      yer[i * 3 + 2] = noktalar[i].z;
-    }
-    /* Videolar daha iri parlıyor: tünelde seyrek durdukları için uzaktan
-       seçilebilmeleri, oyuncunun onlara nişan alabilmesi gerekiyor. */
-    var buyukluk = new Float32Array(mektuplar.length);
-    for (var bb = 0; bb < mektuplar.length; bb++) {
-      buyukluk[bb] = mektuplar[bb].tur === 'video' ? 92 : 46;
-    }
-    isikGeo.setAttribute('position', new THREE.BufferAttribute(yer, 3));
-    isikGeo.setAttribute('renk', new THREE.BufferAttribute(renk, 3));
-    isikGeo.setAttribute('buyukluk', new THREE.BufferAttribute(buyukluk, 1));
-
-    var OKUNMAMIS = new THREE.Color(0xfff0c8);
-    var VIDEO = new THREE.Color(0x9dffc4);       // Luka'nın videoları yeşil ve parlak
-    var OKUNMUS = new THREE.Color(0x6f9fd0);
-    function renkleriTazele() {
-      for (var i = 0; i < mektuplar.length; i++) {
-        var k = okunan.has(mektuplar[i].id) ? OKUNMUS
-              : (mektuplar[i].tur === 'video' ? VIDEO : OKUNMAMIS);
-        renk[i * 3] = k.r; renk[i * 3 + 1] = k.g; renk[i * 3 + 2] = k.b;
-      }
-      isikGeo.attributes.renk.needsUpdate = true;
-    }
-    renkleriTazele();
-
-    function isikDokusu() {
-      var cv = document.createElement('canvas');
-      cv.width = cv.height = 64;
-      var x = cv.getContext('2d');
-      var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gr.addColorStop(0, 'rgba(255,255,255,1)');
-      gr.addColorStop(0.3, 'rgba(255,255,255,0.55)');
-      gr.addColorStop(1, 'rgba(255,255,255,0)');
-      x.fillStyle = gr;
-      x.fillRect(0, 0, 64, 64);
-      var d = new THREE.CanvasTexture(cv);
-      d.needsUpdate = true;
-      return d;
-    }
-
-    var isikMal = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { doku: { value: isikDokusu() } },
-      vertexShader: [
-        'attribute vec3 renk;',
-        'attribute float buyukluk;',
-        'varying vec3 vRenk;',
-        'void main() {',
-        '  vRenk = renk;',
-        '  vec4 gorus = modelViewMatrix * vec4(position, 1.0);',
-        '  gl_PointSize = buyukluk * (300.0 / max(-gorus.z, 1.0));',
-        '  gl_Position = projectionMatrix * gorus;',
-        '}'
-      ].join('\n'),
-      fragmentShader: [
-        'uniform sampler2D doku;',
-        'varying vec3 vRenk;',
-        'void main() {',
-        '  vec4 d = texture2D(doku, gl_PointCoord);',
-        '  if (d.a < 0.02) discard;',
-        '  gl_FragColor = vec4(vRenk, d.a);',
-        '}'
-      ].join('\n')
-    });
-    sahne.add(new THREE.Points(isikGeo, isikMal));
-
-    /* ---------- MEKİK ----------
-       Eskisi bir koni + bir kutu + bir küreydi: yandan bakınca kâğıt
-       uçağa benziyordu ve sahnede ışık olmadığı için tamamen düz bir
-       siluetti. Yeniden çizildi:
-
-         · gövde üç parçadan (burun konisi, orta silindir, kuyruk daralması)
-           — tek koni "roket" gibi duruyordu, mekik gövdesi silindirik;
-         · delta kanatlar GERÇEK üçgen (Shape → Extrude), kutu değil;
-         · dikey dümen + iki yatay kuyruk kanadı;
-         · üç motor lülesi ve her birinin kendi alevi;
-         · kokpit camı yassı bir kubbe, koyu ve parlak.
-
-       Sahneye IŞIK eklendi ve gövde Phong'a geçti: düz renkli yüzeyler
-       hacim vermiyordu. `flatShading` bilerek — yüzeyler kırıklı kalsın,
-       tünelin tel kafes diliyle aynı ailede dursun. */
-    function ucgen(a, b, c, kalinlik, mal){
-      var sh = new THREE.Shape();
-      sh.moveTo(a[0], a[1]); sh.lineTo(b[0], b[1]); sh.lineTo(c[0], c[1]); sh.closePath();
-      var geo = new THREE.ExtrudeGeometry(sh, { depth: kalinlik, bevelEnabled: false });
-      geo.translate(0, 0, -kalinlik / 2);
-      return new THREE.Mesh(geo, mal);
-    }
-
-    function mekikYap() {
-      var g = new THREE.Group();
-      var govdeMal = new THREE.MeshPhongMaterial({
-        color: 0xf2f5fa, shininess: 26, flatShading: true });
-      var koyuMal = new THREE.MeshPhongMaterial({
-        color: 0x8794ab, shininess: 14, flatShading: true });
-      var isiMal  = new THREE.MeshPhongMaterial({          // karın kalkanı
-        color: 0x3d4657, shininess: 8, flatShading: true });
-      var camMal  = new THREE.MeshPhongMaterial({
-        color: 0x0e2438, shininess: 120, specular: 0x9fd8ff, flatShading: true });
-      var luleMal = new THREE.MeshPhongMaterial({
-        color: 0x5b6478, shininess: 40, flatShading: true });
-
-      /* ── gövde: burun · orta · kuyruk ── */
-      var burun = new THREE.Mesh(new THREE.ConeGeometry(0.86, 2.4, 16), govdeMal);
-      burun.rotation.x = -Math.PI / 2;        // sivri uç -Z, yani ileri
-      burun.position.z = -2.5;
-      g.add(burun);
-
-      var orta = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 1.02, 3.4, 16), govdeMal);
-      orta.rotation.x = Math.PI / 2;
-      orta.position.z = 0.4;
-      g.add(orta);
-
-      var kuyruk = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 0.78, 1.5, 16), koyuMal);
-      kuyruk.rotation.x = Math.PI / 2;
-      kuyruk.position.z = 2.85;
-      g.add(kuyruk);
-
-      /* Karın kalkanı: gövdenin altına yapışık yassı bir kabuk. Mekiği
-         mekik yapan şeylerden biri — altı koyu, üstü açık. */
-      var karin = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.04, 5.4, 16, 1, false, 0, Math.PI), isiMal);
-      karin.rotation.x = Math.PI / 2;
-      karin.rotation.y = Math.PI / 2;
-      karin.position.set(0, -0.06, 0.3);
-      karin.scale.y = 1.02;
-      g.add(karin);
-
-      /* ── delta kanatlar ──
-         Üçgen XY düzleminde çiziliyor; X ekseni açıklık, Y ekseni
-         veter. `rotation.x = -90°` ile düzlem YATIYOR: yerel +Y dünyada
-         -Z (ileri) oluyor, kalınlık da dikeye geçiyor.
-         (Önce Y ekseninde döndürülmüştü — kanatlar DİK duruyordu,
-         mekik yandan bakınca yelkenli gibiydi.) */
-      var kanatSag = ucgen([0.55, 1.9], [4.6, -1.5], [0.55, -1.9], 0.16, koyuMal);
-      kanatSag.rotation.x = -Math.PI / 2;
-      kanatSag.position.set(0, -0.24, 0.9);
-      g.add(kanatSag);
-      var kanatSol = kanatSag.clone();
-      kanatSol.scale.x = -1;                  // aynası
-      g.add(kanatSol);
-
-      /* ── dikey dümen ──
-         Bu üçgen DİK kalacak: `rotation.y = 90°` ile YZ düzlemine
-         geçiyor, yerel +X dünyada -Z (ileri). */
-      var dumen = ucgen([-1.6, 0], [1.2, 0], [0.15, 1.5], 0.16, koyuMal);
-      dumen.rotation.y = Math.PI / 2;
-      dumen.position.set(0, 0.72, 2.5);
-      g.add(dumen);
-
-      /* ── yatay kuyruk kanatçıkları ── */
-      var kanatcik = ucgen([0, 0.5], [1.5, -0.35], [0, -0.5], 0.11, koyuMal);
-      kanatcik.rotation.x = -Math.PI / 2;
-      kanatcik.position.set(0, 0.35, 3.1);
-      g.add(kanatcik);
-      var kanatcik2 = kanatcik.clone(); kanatcik2.scale.x = -1; g.add(kanatcik2);
-
-      /* ── kokpit camı: yassı kubbe ── */
-      var kokpit = new THREE.Mesh(new THREE.SphereGeometry(0.62, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), camMal);
-      kokpit.position.set(0, 0.44, -1.75);
-      kokpit.scale.set(1, 0.52, 1.75);
-      g.add(kokpit);
-
-      /* ── üç motor lülesi ve alevleri ── */
-      /* ALEVLER ARKADAN GÖRÜNÜYOR — kamera mekiğin ardında, yani
-         lülelere cepheden bakıyoruz. Uzun bir koni buradan damla gibi
-         duruyordu; alev İNCE ve kısa, üstüne çekirdek için ikinci bir
-         katman kondu. Toplayıcı harman iki katmanı beyaza doğru
-         parlatıyor — motorun ağzı öyle görünüyor. */
-      var alevMal = new THREE.MeshBasicMaterial({
-        color: 0xff9a3c, transparent: true, opacity: 0.75,
-        blending: THREE.AdditiveBlending, depthWrite: false });
-      var cekirdekMal = new THREE.MeshBasicMaterial({
-        color: 0xbfe4ff, transparent: true, opacity: 0.8,
-        blending: THREE.AdditiveBlending, depthWrite: false });
-      var alevler = [];
-      var yerler = [[0, 0.5], [-0.66, -0.16], [0.66, -0.16]];
-      for (var i = 0; i < yerler.length; i++){
-        var lule = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.75, 12), luleMal);
-        lule.rotation.x = Math.PI / 2;
-        lule.position.set(yerler[i][0], yerler[i][1], 3.8);
-        g.add(lule);
-
-        var alev = new THREE.Mesh(new THREE.ConeGeometry(0.22, 2.2, 12), alevMal.clone());
-        alev.rotation.x = -Math.PI / 2;       // sivri uç +Z, arkaya
-        alev.position.set(yerler[i][0], yerler[i][1], 5.2);
-        g.add(alev);
-
-        var cekirdek = new THREE.Mesh(new THREE.ConeGeometry(0.12, 1.1, 10), cekirdekMal.clone());
-        cekirdek.rotation.x = -Math.PI / 2;
-        cekirdek.position.set(yerler[i][0], yerler[i][1], 4.6);
-        g.add(cekirdek);
-
-        alev.userData.cekirdek = cekirdek;
-        alevler.push(alev);
-      }
-      g.userData.alevler = alevler;
-      g.userData.alev = alevler[0];           // eski ad, geriye dönük
-      return g;
-    }
-
-    /* Sahnede ışık YOKTU: bütün gövdeler tek düz renkti ve mekik bir
-       siluete iniyordu. İki ışık kameraya bağlı — mekik dönerken
-       aydınlatma sabit kalsın, tünelin içinde gölge gezinmesin.
-       Tel kafes `LineBasicMaterial` olduğu için ışıktan etkilenmiyor. */
-    var isikOrtam = new THREE.AmbientLight(0x4a5a78, 1.15);
-    kamera.add(isikOrtam);
-    var isikYon = new THREE.DirectionalLight(0xdfe9ff, 1.25);
-    isikYon.position.set(-3, 5, 2);
-    kamera.add(isikYon);
-    var isikDolgu = new THREE.DirectionalLight(0x6f86b8, 0.55);
-    isikDolgu.position.set(4, -2, -3);
-    kamera.add(isikDolgu);
-
-    var mekik = mekikYap();
-    mekik.scale.setScalar(1.5);
-    /* Mekiğin dinlenme yeri. Kamera onun arkasında ve biraz üstünde:
-       aşağıda durması gökyüzünü açık bırakıyor, tünelin halkaları
-       kesilmiyor. Dönerken bu noktadan SAPIYOR, geri de buraya
-       yaslanıyor (bkz. cerceve). */
-    var MEKIK_YER = new THREE.Vector3(0, -6.4, -30);
-    /* Burun konisinin ucu, mekiğin kendi merkezine göre: koni z=-2.5'te
-       ve boyu 2.4 → ucu -3.7; ölçek 1.5 ile 5.55. Kabul testi bu noktayı
-       kullanıyor, kameranın kendisini değil. */
-    var BURUN_UCU = 5.55;
-    /* Bir önceki karedeki burun z'si: değme testi bu iki nokta arasındaki
-       ARALIĞA bakıyor, tek bir noktaya değil. */
-    var oncekiBurunZ = null;
-    mekik.position.copy(MEKIK_YER);
-    kamera.add(mekik);
-    sahne.add(kamera);
-
-    /* ---------- halka yılları (HTML etiketler) ---------- */
-    var yilKabi = kap.querySelector('.ucus-yillar');
-    var yilEtiketleri = [];
-    if (yilKabi) {
-      for (var y = 0; y <= HALKA; y += 8) {
-        var el = document.createElement('span');
-        el.hidden = true;
-        yilKabi.appendChild(el);
-        yilEtiketleri.push({ el: el, z: halkaZ[y] });
-      }
-    }
-
-    /* ── ÖNDEN YÜKLEME ──
-       Kutu el değiştirdiğinde resim henüz inmemişse çerçeve boş kalıyor;
-       hızlı uçarken bu sık oluyor. Uçuş yönünde, henüz GÖRÜNMEYEN ama
-       yaklaşan notaların küçük resimleri sessizce indiriliyor: kutuya
-       sıra geldiğinde tarayıcı önbelleğinden anında geliyor.
-       İstek başına bir kez; ne kadar ileriye bakılacağı hıza bağlı,
-       çünkü yavaşken önden yüklemenin anlamı yok, hızlıyken şart. */
-    var yuklendi = new Set();
-    function resimAdresi(m){
-      return m.tur === 'video'
-        ? 'https://i.ytimg.com/vi/' + m.yt + '/mqdefault.jpg'
-        : (m.gorsel || '');
-    }
-    var onYukleSayac = 0;
-    function ondenYukle(){
-      if (++onYukleSayac % 12) return;          // her karede değil
-      var ileri = BELIRME + Math.abs(hizi()) * 120;
-      var kalan = 6;                            // kare başına en çok altı istek
-      for (var i = 0; i < mektuplar.length && kalan > 0; i++){
-        if (yuklendi.has(i)) continue;
-        var dz = noktalar[i].z - kamera.position.z;
-        var d = manivela < 0 ? dz : -dz;        // gidiş yönünde uzaklık
-        if (d < 0 || d > ileri) continue;
-        var u = resimAdresi(mektuplar[i]);
-        yuklendi.add(i);
-        if (!u) continue;
-        var im = new Image(); im.decoding = 'async'; im.src = u;
-        kalan--;
-      }
-    }
-
-    /* ---------- önizleme kutuları ---------- */
-    var kutular = [];
-    for (var q = 0; q < KUTU; q++) {
-      var kt = document.createElement('div');
-      kt.className = 'ucus-onizleme';
-      kt.hidden = true;
-      kt.innerHTML = '<img alt=""><span></span>';
-      kap.appendChild(kt);
-      /* `load` bir kez bağlanıyor: kutu ömür boyu aynı <img>'i taşıyor,
-         her `src` değişiminde yeniden tetikleniyor. */
-      (function (im){
-        im.addEventListener('load', function (){ im.classList.add('hazir'); });
-        im.addEventListener('error', function (){ im.classList.add('hazir'); });
-      })(kt.firstChild);
-      kutular.push({ el: kt, resim: kt.firstChild, yazi: kt.lastChild, indeks: -1 });
-    }
-
-    /* ---------- uçuş durumu ---------- */
-    var manivela = 0.45;        // -1 .. +1 · 0 = ışık hızı
-    var sapmaX = 0, sapmaY = 0; // kumanda yüzeylerinin eğimi (girdiye yaklaşır)
-    var hizX = 0, hizY = 0;     // gövdenin yanal hızı (eğime yaklaşır)
-    var kameraYat = 0;          // dönüşte tünelin devrilmesi
-    var acikOlan = -1;
-    var ortayaDon = false;
-    var beklet = -1;
-    var basili = {};
-    var ekranNok = new THREE.Vector3();
-
-    function olcekle() {
-      var g = kap.clientWidth, yh = kap.clientHeight;
-      if (!g || !yh) return false;
-      var op = boyayici.getPixelRatio();
-      if (tuval.width !== Math.round(g * op) || tuval.height !== Math.round(yh * op)) {
-        boyayici.setSize(g, yh, false);
-        kamera.aspect = g / yh;
-        kamera.updateProjectionMatrix();
-      }
-      return true;
-    }
-
-    /* ---------- kart ---------- */
-    function medyayiDurdur() {
-      var v = kartEl.querySelector('video');
-      if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
-      var f = kartEl.querySelector('iframe');
-      if (f) f.parentNode.removeChild(f);
-    }
-    function kartiKapat() {
-      if (kartEl.hidden) return;
-      medyayiDurdur();
-      kartEl.hidden = true;
-      beklet = acikOlan;
-      acikOlan = -1;
-      /* Mekik tünelin ortasına döner; yoksa duvara yapışık kaldığı için
-         hemen komşu sinyal açılıyordu. */
-      ortayaDon = true;
-      sapmaX = 0; sapmaY = 0; hizX = 0; hizY = 0;
-    }
-    kartEl.addEventListener('click', function (e) {
-      if (e.target.closest('a, video, iframe')) return;
-      kartiKapat();
-    });
-
-    /* ── KART YAKLAŞARAK AÇILIYOR ──
-       Eskiden kart olduğu yerde birdenbire belirip büyüyordu; oysa
-       oraya UÇARAK gidiliyor. Şimdi kart, o sinyalin duvardaki
-       önizleme kutusunun bulunduğu yerden ve onun boyundan başlayıp
-       yerine oturuyor — yani gözün az önce baktığı noktadan.
-       Önizleme kutusu ekranda yoksa (çok hızlı geçildi, kutu
-       kullanılmıyor) eski belirme animasyonuna düşülüyor; kart her
-       hâlükârda açılıyor. */
-    function kartaYaklas(i) {
-      kartEl.classList.remove('yaklas');
-      var kutu = null;
-      for (var k = 0; k < kutular.length; k++) {
-        if (kutular[k].indeks === i && !kutular[k].el.hidden) { kutu = kutular[k]; break; }
-      }
-      if (!kutu) return;
-      var kr = kartEl.getBoundingClientRect();
-      var pr = kutu.el.getBoundingClientRect();
-      if (!kr.width || !pr.width) return;
-      var olcek = Math.max(0.06, Math.min(0.9, pr.width / kr.width));
-      kartEl.style.setProperty('--yk-x',
-        Math.round((pr.left + pr.width / 2) - (kr.left + kr.width / 2)) + 'px');
-      kartEl.style.setProperty('--yk-y',
-        Math.round((pr.top + pr.height / 2) - (kr.top + kr.height / 2)) + 'px');
-      kartEl.style.setProperty('--yk-o', olcek.toFixed(3));
-      void kartEl.offsetWidth;                 // animasyon baştan başlasın
-      kartEl.classList.add('yaklas');
-    }
-
-    function kartiAc(i) {
-      var m = mektuplar[i];
-      acikOlan = i;
-      kartEl.querySelector('.ucus-tarih').textContent = adYaz(m);
-      kartEl.querySelector('.ucus-metin').textContent = m.metin || '';
-
-      var medya = kartEl.querySelector('.ucus-medya');
-      medya.innerHTML = '';
-      /* Dikey video bayrağı veriden geliyor; bkz. `.ucus-medya.dikey`. */
-      medya.classList.toggle('dikey', !!m.dikey);
-      if (m.tur === 'video') {
-        /* Luka'nın listesinden bir video — YouTube oynatıcısı kartın içinde */
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + m.yt +
-                '?autoplay=1&rel=0&modestbranding=1';
-        f.title = m.ad;
-        f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.setAttribute('allowfullscreen', '');
-        f.frameBorder = '0';
-        medya.appendChild(f);
-        medya.hidden = false;
-      } else if (m.video) {
-        var v = document.createElement('video');
-        v.src = m.video;
-        v.poster = m.gorsel || '';
-        v.controls = true; v.playsInline = true; v.loop = true;
-        v.autoplay = true; v.preload = 'auto';
-        medya.appendChild(v);
-        medya.hidden = false;
-        var sz = v.play();
-        if (sz && sz.catch) sz.catch(function () { v.muted = true; v.play().catch(function () {}); });
-      } else if (m.gorsel) {
-        var im = document.createElement('img');
-        im.src = m.gorsel; im.alt = '';
-        medya.appendChild(im);
-        medya.hidden = false;
-      } else {
-        medya.hidden = true;
-      }
-
-      if (disEl) {
-        if (m.tur === 'video') {
-          disEl.href = 'https://www.youtube.com/watch?v=' + m.yt + '&list=PLCo5XkegcVbg';
-          disEl.hidden = false;
-        } else {
-          disEl.hidden = true;
-        }
-      }
-
-      kartEl.classList.toggle('video', m.tur === 'video');
-      /* Kart, sinyalin bulunduğu duvarın karşı tarafına açılır */
-      kartEl.classList.toggle('solda', noktalar[i].sag);
-      kartEl.scrollTop = 0;
-      kartEl.hidden = false;
-      kartaYaklas(i);
-
-      if (!okunan.has(m.id)) {
-        okunan.add(m.id);
-        okunanlariYaz(okunan);
-        renkleriTazele();
-        sayacEl.textContent = String(Number(sayacEl.textContent) + 1);
-        kap.classList.add('yeni-puan');
-        setTimeout(function () { kap.classList.remove('yeni-puan'); }, 700);
-      }
-    }
-
-    /* Tünelin öbür yazıları (konum tarihi, hız, önizleme kutuları) her
-       karede yeniden yazıldığı için dil değişimini kendiliğinden yakalıyor.
-       Açık kartın tarihi ise yalnızca açılışta yazılıyor — onu burada
-       tazeliyoruz, oynayan videoya dokunmadan. */
-    window.DIL.dinle(function () {
-      if (acikOlan >= 0) {
-        kartEl.querySelector('.ucus-tarih').textContent = adYaz(mektuplar[acikOlan]);
-      }
-    });
-
-    /* ---------- hız ---------- */
-    /* Manivela → birim/kare. İşareti yönü, büyüklüğü hızı verir. */
-    function hizi() {
-      var m = Math.abs(manivela);
-      var h = m * TEMEL + Math.pow(m, 4) * ATILIM;
-      return manivela < 0 ? -h : h;
-    }
-    function hiziCiz() {
-      if (!hizEl) return;
-      if (Math.abs(manivela) <= ISIK) { hizEl.textContent = window.DIL.T('ışık hızı'); return; }
-      var kat = (1 + Math.abs(hizi()) / TEMEL).toFixed(1);
-      hizEl.textContent = '× ' + kat + window.DIL.T(manivela > 0 ? ' geçmişe' : ' bugüne');
-    }
-
-    /* ---------- klavye: tek kumanda ---------- */
-    var TUS = {
-      ArrowLeft: 'sol', ArrowRight: 'sag', a: 'sol', A: 'sol', d: 'sag', D: 'sag',
-      ArrowUp: 'gaz', ArrowDown: 'fren', w: 'yukari', W: 'yukari', s: 'asagi', S: 'asagi'
-    };
-    function tusIsigi(ad, acikMi) {
-      if (tusEl[ad]) tusEl[ad].classList.toggle('basili', acikMi);
-    }
-    /* Tünel GERÇEKTEN önde mi? Eskiden `!kap.offsetParent` sorulurdu; pencere
-       display:none ile gizlendiği sürece bu işe yarıyordu. Pencere artık
-       visibility ile gizleniyor ve `.pencere` position:fixed — yani kap
-       kapalıyken de offsetParent döndürüyor, koruma hiç tutmuyordu.
-
-       Sonucu: tünel bir kez kurulduktan sonra 'a', 'd', 'w', 's' tuşları
-       SAYFANIN HER YERİNDE yutuluyordu (dinleyici capture modunda ve
-       preventDefault çağırıyor). İçinde bu harfler geçen parolalar bu yüzden
-       yazılamıyordu; sayfa yenilenince tünel henüz kurulmamış olduğu için
-       kendiliğinden düzeliyordu. Kaydedelim: parolayı buraya YAZMAYIN,
-       kilitle.js'in sızıntı denetimi (haklı olarak) hata veriyor. */
-    function tunelOnde() {
-      var p = kap.closest('.tunel');
-      return !!(p && p.classList.contains('on'));
-    }
-    /* Bir yazı alanına yazılıyorsa uçuş tuşları hiç devreye girmesin —
-       tünelin kendi parola alanı da buna dahil. */
-    function yaziAlani(el) {
-      if (!el) return false;
-      return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' ||
-             el.tagName === 'SELECT' || el.isContentEditable === true;
-    }
-    document.addEventListener('keydown', function (e) {
-      if (!tunelOnde() || yaziAlani(e.target)) return;
-      var t = TUS[e.key];
-      /* Kart açıkken herhangi bir yön tuşu — ya da Enter/Esc — yolculuğa
-         döndürür. O basış uçuşa geçmez, yalnızca kartı kapatır. */
-      if (!kartEl.hidden) {
-        if (t || e.key === 'Enter' || e.key === 'Escape') {
-          e.preventDefault(); e.stopPropagation();
-          kartiKapat();
-        }
-        return;
-      }
-      if (e.key === ' ' || e.code === 'Space') {   // ışık hızına dön
-        manivela = 0; hiziCiz(); e.preventDefault(); return;
-      }
-      if (!t) return;
-      basili[t] = true;
-      tusIsigi(t, true);
-      e.preventDefault();
-    }, true);
-    document.addEventListener('keyup', function (e) {
-      /* keydown'da tuşu almadıysak bırakmasını da dinlemeyelim; ayrıca
-         kapalı tünelin durumunu kurcalamasın. */
-      if (!tunelOnde() || yaziAlani(e.target)) return;
-      var t = TUS[e.key];
-      if (t) { basili[t] = false; tusIsigi(t, false); }
-    });
-    window.addEventListener('blur', function () {
-      basili = {};
-      for (var k in tusEl) tusIsigi(k, false);
-    });
-
-    /* ---------- parmakla sürüklemek ----------
-       Dokunmatikte asıl kumanda bu. Ekranın herhangi bir yerinden
-       tutup çekiyorsun:
-         yana  → tünelde yön        (analog: ne kadar çektiysen o kadar)
-         yukarı → hızlan   aşağı → yavaşla
-       Ölçü BAŞPARMAK mesafesi: 84 px'te tam güç. Daha uzun bir eşik
-       telefonda ekrandan taşıyor, daha kısası titriyor.
-       Yön tuşlarıyla aynı değişkenlere yazmıyor, kendi payını ekliyor —
-       böylece klavye ve parmak birbirini bozmuyor. */
-    var surukleX = 0, surukleGaz = 0, surukluyor = false, sX0 = 0, sY0 = 0;
-    var SURUKLE_TAM = 84;
-    function kavra(x, y){ surukluyor = true; sX0 = x; sY0 = y; }
-    function suruklendi(x, y){
-      if (!surukluyor) return;
-      var kirp = function (v){ return Math.max(-1, Math.min(1, v)); };
-      surukleX   = kirp((x - sX0) / SURUKLE_TAM);
-      surukleGaz = kirp((sY0 - y) / SURUKLE_TAM);   // yukarı = hızlan
-    }
-    function birakildi(){ surukluyor = false; surukleX = 0; surukleGaz = 0; }
-    kap.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.ucus-atla, .ucus-tus, a, button')) return;
-      /* Kart açıkken: DIŞINA dokunmak yolculuğa döndürür — telefonda kart
-         neredeyse bütün alanı kaplıyor, üstte kalan şeride dokunmak en
-         doğal çıkış. O dokunuş direksiyona geçmiyor; yoksa kartı
-         kapatan parmak mekiği de savuruyordu. */
-      if (!kartEl.hidden) {
-        if (!e.target.closest('.ucus-kart')) kartiKapat();
-        return;
-      }
-      kavra(e.clientX, e.clientY);
-      /* Yakalama şart: parmak tünelin kenarından taşsa da direksiyon
-         elde kalsın. Yakalama varken pointerleave gelmiyor, o yüzden
-         bırakmayı yalnızca up/cancel dinliyor. */
-      if (kap.setPointerCapture) { try { kap.setPointerCapture(e.pointerId); } catch(x){} }
-    });
-    kap.addEventListener('pointermove', function (e) { suruklendi(e.clientX, e.clientY); });
-    kap.addEventListener('pointerup', birakildi);
-    kap.addEventListener('pointercancel', birakildi);
-
-    /* Dokunmatikte klavye yok; şemanın kendisi tuş olur. */
-    Object.keys(tusEl).forEach(function (ad) {
-      var el = tusEl[ad];
-      function bas(e) { basili[ad] = true; tusIsigi(ad, true); e.preventDefault(); }
-      function birak() { basili[ad] = false; tusIsigi(ad, false); }
-      el.addEventListener('pointerdown', bas);
-      el.addEventListener('pointerup', birak);
-      el.addEventListener('pointerleave', birak);
-      el.addEventListener('pointercancel', birak);
-    });
-
-    var atlaDugme = kap.querySelector('.ucus-atla');
-    if (atlaDugme) {
-      atlaDugme.addEventListener('click', function () {
-        kartiKapat();
-        var kalan = [];
-        for (var i = 0; i < mektuplar.length; i++) {
-          if (!okunan.has(mektuplar[i].id)) kalan.push(i);
-        }
-        if (!kalan.length) return;
-        var hh = kalan[Math.floor(Math.random() * kalan.length)];
-        kamera.position.set(0, 0, noktalar[hh].z + 1400);
-        ortayaDon = false;
-        beklet = -1;
-        manivela = 0.35;
-        hiziCiz();
-      });
-    }
-
-    /* ---------- döngü ---------- */
-    function cerceve() {
-      istek = requestAnimationFrame(cerceve);
-      if (!kap.isConnected) { cancelAnimationFrame(istek); return; }
-      /* Pencere kapalıyken çizmeye devam etmesin. Eskiden kap display:none
-         olduğu için offsetParent null geliyordu; artık visibility ile
-         gizlendiğinden bunu açıkça sormak gerekiyor. */
-      var pencere = kap.closest('.tunel');
-      if (pencere && !pencere.classList.contains('on')) return;
-      if (!kap.offsetParent || !olcekle()) return;
-
-      /* hız yön tuşlarıyla ya da parmakla, yumuşak — birden fırlamasın.
-         Parmak analog: yarım çektiysen yarım ivme. */
-      if (basili.gaz) { manivela = Math.min(1, manivela + 0.008); hiziCiz(); }
-      if (basili.fren) { manivela = Math.max(-1, manivela - 0.008); hiziCiz(); }
-      if (surukleGaz) {
-        manivela = Math.max(-1, Math.min(1, manivela + surukleGaz * 0.008));
-        hiziCiz();
-      }
-
-      /* yanal girdi: tuş + parmak, ikisi de −1..1 */
-      var kx = (basili.sag ? 1 : 0) - (basili.sol ? 1 : 0) + surukleX;
-      kx = Math.max(-1, Math.min(1, kx));
-      var ky = (basili.yukari ? 1 : 0) - (basili.asagi ? 1 : 0);
-      /* İKİ KADEMELİ ATALET — uçuş hissini veren şey bu.
-         Önce KUMANDA yüzeyleri girdiye yaklaşıyor (sapma), sonra
-         GÖVDE o eğime göre hızlanıyor (hizX/hizY). Tek kademeli
-         yumuşatmada tuşa basınca mekik anında kayıyordu: hafif, ıvır
-         zıvır bir his. Şimdi önce yatıyor, sonra sürükleniyor; tuşu
-         bırakınca da bir süre kaymaya devam ediyor. */
-      sapmaX += (kx - sapmaX) * 0.052;
-      sapmaY += (ky - sapmaY) * 0.052;
-      /* ── YANAL YETKİ HIZLA ARTIYOR ──
-         Asıl "kartlardan sekme" sebebi kabul kutusu değil, DİREKSİYONDU:
-         yanal hız sabit (2,2 birim/kare) olduğu için tam gazda notaya
-         varmadan önce duvara yanaşacak zaman kalmıyordu. Ölçüldü
-         (`araclar/ucus-yaklasma.js`): manivela 0,9 ve 1,0'da nota
-         hiçbir karede kabul kutusuna girmiyordu — kutuyu genişletmek
-         tek başına bunu çözmedi, çünkü sorun erişimdi.
-         Uçakta da böyle: hız arttıkça kumanda yüzeyleri daha çok iş
-         görür. 1,6 kat yetiyor; daha fazlası ölçümde bir şey
-         değiştirmiyor ama alçak hızdaki nişan hissini bozardı. */
-      var yanalHiz = YANAL * (1 + Math.min(1, Math.abs(manivela)) * 1.6);
-      hizX += (sapmaX * yanalHiz - hizX) * 0.045;
-      hizY += (sapmaY * yanalHiz - hizY) * 0.045;
-
-      if (kartEl.hidden) {
-        /* Kart kapandıktan sonra mekik ekseni bulana kadar toparlanır */
-        if (ortayaDon) {
-          kamera.position.x *= 0.92;
-          kamera.position.y *= 0.92;
-          if (Math.abs(kamera.position.x) < 6 && Math.abs(kamera.position.y) < 6) {
-            kamera.position.x = 0; kamera.position.y = 0;
-            ortayaDon = false;
-          }
-        }
-
-        /* İlerleme: manivela > 0 geçmişe (−z), < 0 bugüne (+z) */
-        kamera.position.z -= hizi();
-        if (kamera.position.z > 1000) kamera.position.z = 1000;
-        if (kamera.position.z < -DERINLIK - 400) kamera.position.z = -DERINLIK - 400;
-
-        /* Tünel içinde sağa sola, yukarı aşağı — gövdenin kendi hızıyla */
-        if (!ortayaDon) {
-          kamera.position.x += hizX;
-          kamera.position.y += hizY;
-        }
-        var yaricap = Math.sqrt(
-          kamera.position.x * kamera.position.x + kamera.position.y * kamera.position.y
-        );
-        var sinir = YARICAP * 0.84;
-        if (yaricap > sinir) {
-          kamera.position.x *= sinir / yaricap;
-          kamera.position.y *= sinir / yaricap;
-        }
-      }
-
-      /* ── MEKİĞİN DURUŞU ──
-         Yatış (roll) bilerek ABARTILI: uçağın döndüğünü anlatan şey
-         yön değil, kanadın yere göre açısı. Buna sapma (yaw) ve
-         yunuslama (pitch) ekleniyor; üçü birlikte "manevra" oluyor.
-         Ayrıca mekik dinlenme noktasından KAYIYOR — kamera onu bir
-         yay gibi geriden takip ediyor, dönüşte gövde biraz dışarı
-         çıkıyor. Tek başına dönme yetmiyordu, gövde sabit kalınca
-         maket gibi duruyordu. */
-      mekik.rotation.z += (-sapmaX * 0.85 - mekik.rotation.z) * 0.07;
-      mekik.rotation.y += (-sapmaX * 0.22 - mekik.rotation.y) * 0.07;
-      mekik.rotation.x += (sapmaY * 0.3 - mekik.rotation.x) * 0.07;
-      mekik.position.x += (MEKIK_YER.x + sapmaX * 3.4 - mekik.position.x) * 0.06;
-      mekik.position.y += (MEKIK_YER.y + sapmaY * 2.6 - mekik.position.y) * 0.06;
-      /* Hızlanırken gövde geriye yaslanıyor, frende öne düşüyor. */
-      mekik.position.z += (MEKIK_YER.z + Math.max(0, manivela) * 2.2 - mekik.position.z) * 0.05;
-
-      /* Alevler: boy manivelaya bağlı, üstüne küçük bir titreşim —
-         sabit boy alev "çizim" gibi duruyordu. */
-      var t = performance.now() / 1000;      // alev titremesi için
-      var alevBoy = 0.35 + Math.max(0, manivela) * 3.0;
-      var alevler = mekik.userData.alevler;
-      for (var ai = 0; ai < alevler.length; ai++){
-        var titre = 1 + Math.sin(t * (7 + ai * 1.7) + ai) * 0.09;
-        var al = alevler[ai];
-        al.scale.z += (alevBoy * titre - al.scale.z) * 0.16;
-        al.scale.x = al.scale.y = 0.85 + Math.max(0, manivela) * 0.5;
-        al.material.opacity = 0.22 + Math.max(0, manivela) * 0.6;
-        var ck = al.userData.cekirdek;
-        if (ck){
-          ck.scale.z = al.scale.z * 0.55;
-          ck.scale.x = ck.scale.y = al.scale.x;
-          ck.material.opacity = 0.3 + Math.max(0, manivela) * 0.55;
-        }
-      }
-
-      /* hız çizgileri yalnızca hızlanınca görünür, tam gazda tünel çizgileşir */
-      cizgiMal.opacity += (Math.max(0, Math.abs(manivela) - 0.25) * 0.95 - cizgiMal.opacity) * 0.1;
-
-      /* Bakış dönüşe eşlik eder. YATIŞ da eklendi: tünel biraz yana
-         devrilince dönüş gerçekten hissediliyor — kokpitten bakmak
-         buna benziyor. Fazlası hedefi kaydırdığı için ölçülü. */
-      kameraYat += (-sapmaX * 0.16 - kameraYat) * 0.05;
-      kamera.rotation.set(sapmaY * 0.08, -sapmaX * 0.09, kameraYat, 'YXZ');
-
-      /* GÖRÜŞ AÇISI HIZLA AÇILIYOR.
-         Hız hissini veren en güçlü ipucu bu: gaz verince kenarlar
-         savrulur, yavaşlayınca dünya toplanır. Yalnız konum değişimiyle
-         hız anlatılmaya çalışılınca tünel hep aynı hızda akıyormuş gibi
-         duruyordu — çünkü tel kafes düzenli ve göz düzenli şeye alışıyor.
-         71°'den 88°'ye: fazlası balık gözü, azı fark edilmiyor. */
-      var hedefGorus = 71 + Math.min(1, Math.abs(manivela)) * 17;
-      if (Math.abs(kamera.fov - hedefGorus) > 0.05){
-        kamera.fov += (hedefGorus - kamera.fov) * 0.055;
-        kamera.updateProjectionMatrix();
-      }
-      kamera.updateMatrixWorld(true);
-      kamera.matrixWorldInverse.copy(kamera.matrixWorld).invert();
-
-      var g = kap.clientWidth, yh = kap.clientHeight;
-
-      ondenYukle();
-
-      /* --- konum göstergesi: hangi tarihteyiz, ne kadar önce --- */
-      var suanki = zamandaNe(kamera.position.z);
-      /* KART AÇIKKEN TARİH MEKTUBUN TARİHİ.
-         Gösterge z → zaman eğrisinden okunuyor; kart ise notanın 220
-         birim kadar ÖNÜNDEN açılabiliyor ve o mesafede eğri başka bir
-         tarih veriyor. Ekranda "25 Aralık 2022" yazan kartın yanında
-         "1 Şubat 2023" duruyordu. Üstelik notaların yerleşimi takvimle
-         birebir aynı sırada değil (yerleşim takvimi harmanlıyor), o
-         yüzden eğriyi "düzeltmek" de çözüm değil.
-         Mektup açıkken tek doğru tarih MEKTUBUN tarihi. */
-      var gosterZaman = suanki;
-      if (!kartEl.hidden && acikOlan > -1){
-        var az = Date.parse(mektuplar[acikOlan].iso || '');
-        if (!isNaN(az)) gosterZaman = az;
-      }
-      if (tarihEl) tarihEl.textContent = tarihYaz(gosterZaman);
-      if (uzakEl) uzakEl.textContent = neKadarOnce(gosterZaman);
-
-      /* --- halka yılları --- */
-      for (var yy = 0; yy < yilEtiketleri.length; yy++) {
-        var ye = yilEtiketleri[yy];
-        /* Uzaktaki halkalar perspektifte üst üste biner; oralara yazmıyoruz */
-        if (kamera.position.z - ye.z > YIL_UZAK) { ye.el.hidden = true; continue; }
-        ekranNok.set(0, YARICAP * 0.92, ye.z).project(kamera);
-        if (ekranNok.z > 1 || ekranNok.z < -1) { ye.el.hidden = true; continue; }
-        var ex = (ekranNok.x * 0.5 + 0.5) * g;
-        var ey = (-ekranNok.y * 0.5 + 0.5) * yh;
-        if (ex < -80 || ex > g + 80 || ey < -40 || ey > yh + 40) { ye.el.hidden = true; continue; }
-        ye.el.textContent = new Date(zamandaNe(ye.z)).getFullYear();
-        ye.el.style.left = Math.round(ex) + 'px';
-        ye.el.style.top = Math.round(ey) + 'px';
-        ye.el.hidden = false;
-      }
-
-      /* --- kart açıkken önizlemeler kapalı --- */
-      if (!kartEl.hidden) {
-        for (var gz = 0; gz < kutular.length; gz++) {
-          if (!kutular[gz].el.hidden) { kutular[gz].el.hidden = true; kutular[gz].indeks = -1; }
-        }
-        boyayici.render(sahne, kamera);
-        return;
-      }
-
-      /* --- öndeki sinyalleri kutulara ata --- */
-      var adaylar = [];
-      for (var i2 = 0; i2 < mektuplar.length; i2++) {
-        var dz = noktalar[i2].z - kamera.position.z;
-        if (dz > 90) continue;                       // arkamızda kalanlar
-        var d = -dz;
-        if (d > BELIRME) continue;
-        adaylar.push({ i: i2, d: d });
-      }
-      adaylar.sort(function (a, b) { return a.d - b.d; });
-      adaylar.length = Math.min(adaylar.length, KUTU);
-
-      /* KART AÇIKKEN ÖNİZLEMELER KAYBOLUYOR.
-         Kutuların z sırası uzaklıkla veriliyor (2000'e kadar) ve kart
-         onların ALTINDA kalıyordu: mektup açıldığında ekranda duvardaki
-         küçük resimler kartın üstünde asılı duruyor, okunacak şeyin
-         önünü kapatıyordu. Okurken zaten uçulmuyor; kutuların işi bitti. */
-      var kartAcik = !kartEl.hidden;
-      for (var p = 0; p < kutular.length; p++) {
-        var kt2 = kutular[p], ad = adaylar[p];
-        if (kartAcik){ kt2.el.hidden = true; continue; }
-        if (!ad) {
-          if (kt2.indeks !== -1) { kt2.indeks = -1; kt2.el.hidden = true; }
-          continue;
-        }
-        var mm = mektuplar[ad.i];
-        if (kt2.indeks !== ad.i) {
-          kt2.indeks = ad.i;
-          /* KUTU YENİDEN KULLANILIRKEN ESKİ RESİM DURUYORDU.
-             `src` değişince tarayıcı yenisi çözülene kadar ESKİ kareyi
-             göstermeye devam ediyor. Hızlı uçarken on kutu saniyede
-             birkaç kez el değiştirdiği için ekranda hep bir öncekinin
-             resmi kalıyordu — "son görüneni tekrarlıyor" buydu.
-             Resim yüklenene kadar saklanıyor; `load` gelince açılıyor.
-             Yanlış resim göstermektense boş çerçeve göstermek yeğ. */
-          kt2.resim.classList.remove('hazir');
-          kt2.resim.src = mm.tur === 'video'
-            ? 'https://i.ytimg.com/vi/' + mm.yt + '/mqdefault.jpg'
-            : (mm.gorsel || '');
-          if (kt2.resim.complete && kt2.resim.naturalWidth > 0){
-            kt2.resim.classList.add('hazir');       // önbellekten geldi
-          }
-          kt2.yazi.textContent = adYaz(mm);
-          kt2.el.classList.toggle('okundu', okunan.has(mm.id));
-        }
-        /* Her karede tazele: kutu yeniden kullanıldığında eski yeşil çerçeve
-           kalıyordu, nota video süsü veriyordu. */
-        kt2.el.classList.toggle('video', mm.tur === 'video');
-        ekranNok.set(noktalar[ad.i].x, noktalar[ad.i].y, noktalar[ad.i].z).project(kamera);
-        if (ekranNok.z > 1) { kt2.el.hidden = true; continue; }
-
-        /* dünya birimindeki KART_BOY kaç piksel eder */
-        var boy = (KART_BOY * (yh / 2)) / (Math.tan(0.611) * Math.max(ad.d, 60));
-        boy = Math.max(26, Math.min(yh * 0.3, boy));
-        var netlik = Math.max(0, Math.min(1, (BELIRME - ad.d) / (BELIRME - YAKIN)));
-
-        kt2.el.style.width = Math.round(boy) + 'px';
-        kt2.el.style.left = Math.round((ekranNok.x * 0.5 + 0.5) * g) + 'px';
-        kt2.el.style.top = Math.round((-ekranNok.y * 0.5 + 0.5) * yh) + 'px';
-        kt2.el.style.opacity = (0.18 + netlik * 0.82).toFixed(2);
-        kt2.el.style.zIndex = String(2000 - Math.round(ad.d / 10));
-        kt2.el.hidden = false;
-      }
-
-      /* --- okuma: gerçekten yanına uçarsan açılır ---
-         Yanından geçmek yetmez. Sinyalin bulunduğu duvara kadar sokulup
-         onunla aynı hizaya gelmen gerekir; bu da sabır ve nişan ister. */
-      if (!ortayaDon) {
-        /* ── EN YAKIN ÖNDEKİ SİNYAL ──
-           İki hata birden vardı ve ikisi birlikte "bir öncekini
-           yakalıyor" davranışını üretiyordu:
-
-           1) `adaylar` uzaklığa göre sıralı ama uzaklık `-dz`; ARKADA
-              kalan sinyalin uzaklığı NEGATİF çıkıyor ve sıralamada en
-              başa geçiyordu. Döngü ilk uyanı alıp `break` dediği için
-              önündeki karta yaklaşırken az önce geçtiğin kart açılıyordu.
-           2) Pencere `dz2 > 20` ile yirmi birim ARKAYI da kabul
-              ediyordu; geçtiğin kart o aralıkta hâlâ uygun sayılıyordu.
-
-           Şimdi: yalnızca ÖNDEKİLER (küçük bir kare payı dışında) ve
-           uyanlar arasından EN YAKINI seçiliyor — ilk bulunan değil. */
-        /* ── PENCERE HIZLA AÇILIYOR ──
-           Sabit pencerede belli bir hızın üstünde kartlardan SEKİLİYOR:
-           üstüne uçsan da açılmıyordu. İki sebep birden:
-             · O kare boyunca kat edilen yol pencereden büyük olabiliyor
-               (tam gazda ~29 birim) — nişan alacak kare kalmıyor.
-             · Yanal atalet hızda nişanı zorlaştırıyor; mekik ağırlaştı,
-               bu bilinçliydi ama kabul kutusu ona göre büyümemişti.
-           Kutu hızla ölçeklendi: yavaşken eskisi gibi dar (sabır ve
-           nişan ister), hızlıyken cömert — hızlı geçerken sinyali
-           yakalayamamak zaten fizik değil, aksaklık gibi duruyor.
-           Z penceresi de en az bir karelik yolu kapsıyor. */
-        /* ── ÖLÇÜ NOKTASI: MEKİĞİN BURNU ──
-           Kabul testi KAMERANIN konumuna bakıyordu. Oysa mekik kameranın
-           35 birim ÖNÜNDE çiziliyor: nota mekiğin burnuna değdiğinde
-           kamera ona daha 35 birim uzakta oluyor, kart açılmıyor; kart
-           ancak nota KAMERAYA ulaşınca açılıyordu — yani ekranda mekik
-           çoktan notanın üstünden geçmiş oluyordu. "Üstünden geçtikten
-           sonra seçiyor" denen şey buydu.
-           Artık ölçü noktası burnun kendisi: mekiğin yeri (kamera
-           uzayında) + koni ucu. Mekik dönüşte yana kaydığı için x/y de
-           ondan alınıyor — göz neyi görüyorsa o. */
-        var burunZ = kamera.position.z + mekik.position.z - BURUN_UCU;
-        if (oncekiBurunZ === null) oncekiBurunZ = burunZ;
-        var burunX = kamera.position.x + mekik.position.x;
-        var burunY = kamera.position.y + mekik.position.y;
-
-        /* ── DEĞME TESTİ ──
-           Eski pencere `-BOY … +pay` idi: nota 220 birim ÖNDEYKEN kart
-           açılıyordu. Yani kart, mekik daha yanına varmadan patlıyordu;
-           ölçüldü, açılma mesafesi hep 220 çıkıyordu.
-           Şimdi kart, burun notayı GEÇTİĞİ karede açılıyor: bu karede
-           burnun kat ettiği z ARALIĞI notayı içine alıyor mu? Test
-           hızdan bağımsız doğru — tam gazda bir karede 29 birim atlansa
-           bile aralık o 29 birimi kapsıyor, nota arada kaybolmuyor.
-           `DEGME` burnun kendi kalınlığı: çok yavaşken aralık sıfıra
-           yaklaşıyor, o zaman da değmek mümkün olsun. */
-        var DEGME = 18;
-        var zA = Math.min(oncekiBurunZ, burunZ) - DEGME;
-        var zB = Math.max(oncekiBurunZ, burunZ) + DEGME;
-
-        var hizAn = Math.abs(hizi());
-        var carpan = 1 + Math.min(1, hizAn / 26) * 0.85;   // 1 … 1.85
-        var yanX = YANASMA_X * carpan, yanY = YANASMA_Y * carpan;
-        /* `beklet` = az önce KAPATILAN mektup; hemen yeniden açılmasın
-           diye tutuluyor. Eskiden yalnızca ADAY LİSTESİNDEYKEN serbest
-           bırakılıyordu (`aday.d > BOY*4`) — ama uzaklaşınca nota
-           listeden düşüyor ve o satır bir daha hiç çalışmıyordu: mektup
-           kalıcı olarak "beklemede" kalıyor, geri dönüldüğünde
-           açılmıyordu. Serbest bırakma artık listeden bağımsız ve iki
-           yönlü: yeterince uzaklaştıysan unutuluyor. */
-        if (beklet > -1 &&
-            Math.abs(noktalar[beklet].z - burunZ) > BOY) beklet = -1;
-
-        var enIyi = -1, enIyiUzak = Infinity;
-        for (var s2 = 0; s2 < adaylar.length; s2++) {
-          var aday = adaylar[s2], n2 = noktalar[aday.i];
-          if (aday.i === beklet) continue;
-          /* OKUNMUŞ MEKTUP DA AÇILIR.
-             Burada `okunan.has(...)` ile okunmuş mektuplar atlanıyordu:
-             bir kez açtığın mektup bir daha ASLA açılmıyordu. Sonuç,
-             "kartı atlıyor, bir sonrakini seçiyor" şikâyeti — kapatıp
-             geri döndüğünde o mektup artık görünmez oluyor ve tünel
-             seni bir sonrakine götürüyordu.
-             Kural kalktı. `okunan` yalnızca SAYAÇ ve duvardaki "okundu"
-             işareti için duruyor; okumayı engellemiyor.
-             Kapattığın mektubun hemen yeniden açılmasını `beklet`
-             engelliyor, o yeter. */
-          if (n2.z < zA || n2.z > zB) continue;   // bu karede burun değdi mi
-          if (Math.abs(n2.x - burunX) > yanX) continue;
-          if (Math.abs(n2.y - burunY) > yanY) continue;
-          var uzak = Math.abs(n2.z - burunZ);
-          if (uzak < enIyiUzak){ enIyiUzak = uzak; enIyi = aday.i; }
-        }
-        if (enIyi > -1) kartiAc(enIyi);
-        oncekiBurunZ = burunZ;
-      }
-
-      boyayici.render(sahne, kamera);
-    }
-
-    hiziCiz();
-    var istek = requestAnimationFrame(cerceve);
-    if (ipucu) setTimeout(function () { ipucu.classList.add('sonuk'); }, 20000);
-  }
-
-  function kur() {
-    var kaplar = [].slice.call(document.querySelectorAll('.ucus'));
-    if (!kaplar.length) return;
-    if (!window.THREE) {
-      kaplar.forEach(function (k) { k.classList.add('ucus-hata'); });
-      return;
-    }
-    kaplar.forEach(function (kap) {
-      /* Kilit açılırsa tünel yeni sinyallerle yeniden kurulacak. Dokunulmamış
-         bir kopyasını şimdiden saklıyoruz: baslat() kabın içine three.js
-         tuvali, olay dinleyicileri ve durum bırakıyor, onu geri sarmaktansa
-         temizinden başlamak hem kısa hem güvenli. */
-      if (!kap._temiz) kap._temiz = kap.cloneNode(true);
-      baslat(kap);
-    });
-  }
-
-  /* Kilit açılınca: kabı temiz kopyasıyla değiştirip baştan kur.
-     Eski örneğin çizim döngüsü kendi kendine duruyor (cerceve() içinde
-     `!kap.isConnected` denetimi var), klavye dinleyicileri de kopuk kapta
-     `!kap.offsetParent` ile sessizleşiyor. */
-  function yenile() {
-    [].slice.call(document.querySelectorAll('.ucus')).forEach(function (kap) {
-      if (!kap._temiz || !kap.parentNode) return;
-      var taze = kap._temiz.cloneNode(true);
-      taze._temiz = kap._temiz;
-      kap.parentNode.replaceChild(taze, kap);
-      if (window.DIL) window.DIL.uygula();      // taze kopyanın metni doğru dilde olsun
-      baslat(taze);
-    });
-  }
-
-  /* Çözülmüş notları ekler ve tüneli yeniden kurar. */
-  function ekle(yeniNotlar) {
-    if (!yeniNotlar || !yeniNotlar.length) return;
-    var varOlan = {};
-    ekNotlar.forEach(function (n) { varOlan[n.id] = true; });
-    yeniNotlar.forEach(function (n) { if (!varOlan[n.id]) ekNotlar.push(n); });
-    yenile();
-  }
-
-  /* Ağaç sitesinde tünel istendiğinde kurulur — sayfa açılışında değil. */
-  window.LUKA_TUNEL = { kur: kur, yenile: yenile, ekle: ekle };
-})();
-
-
 </script>
 <!-- ZİYARET SAYACI — Cloudflare Web Analytics.
      Çerez koymuyor, kişi takip etmiyor; yalnızca sayfa görüntülemesi sayıyor.
