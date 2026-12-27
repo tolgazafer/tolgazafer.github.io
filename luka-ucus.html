@@ -439,7 +439,7 @@ ogeler.forEach(function (o, i) {
 var SON = ogeler[ogeler.length - 1].s;
 /* Dünya'dan ilk mektuba: ışığın buraya gelme süresi (saniye). Gezegenler
    ışık dakikaları ve saatleri ölçeğinde; en yeni mektup bile çoktan dışarıda. */
-var DURAK = [[-150, .05], [70, 1.3], [175, 750], [310, 2600], [450, 4800], [600, 9600], [745, 14900], [870, 87000], [ILK, (SIMDI - ogeler[0].t) / 1000]];
+var DURAK = [[-150, .05], [70, 1.3], [175, 750], [310, 2600], [450, 4800], [600, 9600], [745, 14900], [870, 87000], [ILK, Math.max(90000, (SIMDI - ogeler[0].t) / 1000)]];
 function isikSuresi(s) {
   if (s <= DURAK[0][0]) return DURAK[0][1];
   for (var i = 1; i < DURAK.length; i++) if (s <= DURAK[i][0]) {
@@ -452,6 +452,8 @@ function sureYaz(sn) {
   var b = sn < 60 ? [sn, 'second'] : sn < 3600 ? [sn / 60, 'minute'] : sn < 86400 ? [sn / 3600, 'hour'] : sn < 86400 * 60 ? [sn / 86400, 'day'] : [sn / 86400 / 30.44, 'month'];
   var n = ondalik(b[0], b[0] < 10 ? 1 : 0); return n + ' light-' + b[1] + (n === '1.0' ? '' : 's');
 }
+/* Birkaç günlük kartlarda "0.0 light-years" yazmasın: ışık günü. */
+function uzak(t) { var ly = Math.max(0, (SIMDI - t) / YIL_MS); return ly < .1 ? sureYaz(Math.max(3600, (SIMDI - t) / 1000)) : ondalik(ly, 1) + ' light-years'; }
 function zamanda(s) {
   if (s <= ILK) return SIMDI - isikSuresi(s) * 1000;
   var k = (s - ILK) / ARA, i = Math.min(ogeler.length - 1, Math.floor(k)), j = Math.min(ogeler.length - 1, i + 1);
@@ -684,7 +686,7 @@ function yaziliYuz(o) { return tuvalYap(640, 440, function (x) {
   sar(x, yazi(o) || o.ad || '', 44, 78, 550, 48, 7);
   if (o.tur === 'video') { x.fillStyle = '#c4302b'; x.beginPath(); x.moveTo(290, 300); x.lineTo(290, 380); x.lineTo(360, 340); x.fill(); }
 }); }
-function resimAdresi(o) { return o.gorsel || (o.yt ? 'https://i.ytimg.com/vi/' + o.yt + '/hqdefault.jpg' : ''); }
+function resimAdresi(o) { return o.gorsel || (o.yt ? 'https://i.ytimg.com/vi/' + o.yt + (o.dikey && !o.dikeyYok ? '/oar2.jpg' : '/hqdefault.jpg') : ''); }
 /* Çözme ve küçültme ana iş parçacığının dışında: uçuş takılmasın. */
 function resimAl(o, bitti) {
   var u = resimAdresi(o); if (!u) return bitti(null);
@@ -693,11 +695,11 @@ function resimAl(o, bitti) {
     .then(function (b) {
       var k = Math.min(1, 720 / Math.max(b.width, b.height)), c = document.createElement('canvas');
       /* YouTube'un 4:3 küçük resminde üst ve alt siyah şerit var; kesiliyor. */
-      var kes = o.gorsel ? 0 : Math.max(0, (b.height - b.width * 9 / 16) / 2);
+      var kes = o.gorsel || b.height > b.width ? 0 : Math.max(0, (b.height - b.width * 9 / 16) / 2);
       c.width = Math.round(b.width * k); c.height = Math.round((b.height - 2 * kes) * k);
       c.getContext('2d').drawImage(b, 0, kes, b.width, b.height - 2 * kes, 0, 0, c.width, c.height); b.close();
       var t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; bitti(t, c.width / c.height);
-    }).catch(function () { bitti(null); });
+    }).catch(function () { if (o.dikey && !o.gorsel && !o.dikeyYok) { o.dikeyYok = true; resimAl(o, bitti); } else bitti(null); });
 }
 function olcule(o, oran) {     // alan aşağı yukarı sabit: dikey de yatay da aynı kolaylıkta
   var A = 300; oran = kis(oran, .52, 1.9); o.boy = Math.sqrt(A / oran); o.en = o.boy * oran;
@@ -933,7 +935,7 @@ function uc(dt) {
     k = (o.s - eskiS) / (O.s - eskiS); hu = eskiU + (O.u - eskiU) * k - o.u; hv = eskiV + (O.v - eskiV) * k - o.v;
     gecti(o, hu, hv);
   }
-  if (eskiS < 900 && O.s >= 900) haber('Leaving the Solar System. The first letter is ' + ondalik((SIMDI - ogeler[0].t) / YIL_MS, 1) + ' light-years away.', 4);
+  if (eskiS < 900 && O.s >= 900) haber('Leaving the Solar System. The first signal is ' + uzak(ogeler[0].t) + ' away.', 4);
   if (O.s < -20 && O.yon < 0) { O.s = -20; haber('You are home: today'); don(); }
   if (O.s > SON + 160 && O.yon > 0) { O.s = SON + 160; haber('That was the oldest signal'); don(); }
 }
@@ -950,9 +952,10 @@ function dilYaz(o, asil) {
   var p = $('#metin'), b = $('#asil'); p.textContent = asil ? o.metin : yazi(o); p.lang = asil || !o.ing ? 'tr' : 'en'; p.scrollTop = 0;
   b.hidden = !(o.ing && o.metin && o.ing !== o.metin.trim()); b.textContent = asil ? 'Show in English' : 'Show original'; b.onclick = function () { asilSec = !asil; try { localStorage.setItem('luka-ucus-asil', asilSec ? 1 : ''); } catch (e) {} dilYaz(o, asilSec); };
 }
-function uzaklikYaz(ly) {
+function uzaklikYaz(t) {
+  var ly = (SIMDI - t) / YIL_MS;
   var y = [[7.43, 'WISE 0855'], [6.5, 'Luhman 16'], [5.96, 'Barnard\u2019s Star'], [4.36, 'Alpha Centauri'], [4.2465, 'Proxima Centauri']].filter(function (n) { return ly >= n[0]; })[0];
-  return ondalik(ly, 1) + ' light-years away, ' + (y ? 'farther than ' + y[1] : 'far beyond the Solar System');
+  return uzak(t) + ' away, ' + (y ? 'farther than ' + y[1] : ly < .003 ? 'still close to home' : 'far beyond the planets');
 }
 function kartDoldur(o) {
   var m = $('#medya'), a = $('#kart article'), l = $('#govde a'), e; m.innerHTML = ''; m.className = o.dikey ? 'dikey' : '';
@@ -963,7 +966,7 @@ function kartDoldur(o) {
   if (o.video && !o.yt) e.play().catch(function () { e.muted = true; e.play().catch(function () {}); });
   a.className = (e ? '' : 'medyasiz ') + (o.metin || !o.yt && o.tur !== 'not' ? '' : 'yazisiz');
   $('#baslik').textContent = baslik(o);
-  $('#govde .alt').textContent = (o.tur === 'not' ? '' : tarihYaz(o.t) + ' · ') + uzaklikYaz((SIMDI - o.t) / YIL_MS);
+  $('#govde .alt').textContent = (o.tur === 'not' ? '' : tarihYaz(o.t) + ' · ') + uzaklikYaz(o.t);
   dilYaz(o, asilSec);
   var adres = o.yt ? 'https://www.youtube.com/watch?v=' + o.yt : o.tur === 'site' && /^https?:/.test(o.url || '') ? o.url : '';
   l.hidden = !adres; if (adres) { l.href = adres; l.textContent = o.yt ? 'Open on YouTube' : 'Open the website'; }
@@ -1091,7 +1094,7 @@ function kare(dt) {
   dalga.visible = O.mod === 'giris'; dalga.scale.setScalar(20 + O.k * 90); dalga.material.opacity = (1 - O.k) * .8;
   if (!(hudSay++ % 5)) hud();
 }
-var yildizlar = [[0, 1.6, 'in the Oort cloud'], [1.6, 4.1, 'between the stars'], [4.1, 4.5, 'near Alpha Centauri'], [5.8, 6.15, 'near Barnard\u2019s Star'], [6.35, 6.65, 'near Luhman 16'], [7.3, 7.55, 'near WISE 0855']];
+var yildizlar = [[0, .03, 'beyond the planets'], [.03, 1.6, 'in the Oort cloud'], [1.6, 4.1, 'between the stars'], [4.1, 4.5, 'near Alpha Centauri'], [5.8, 6.15, 'near Barnard\u2019s Star'], [6.35, 6.65, 'near Luhman 16'], [7.3, 7.55, 'near WISE 0855']];
 var komsu = [[95, 'leaving Earth'], [180, 'passing the Moon'], [300, 'passing Mars'], [440, 'passing Jupiter'], [575, 'passing Saturn'], [698, 'passing Uranus'], [815, 'passing Neptune'], [920, 'passing Voyager 1'], [ILK, 'in the Oort cloud']];
 function hud() {
   var t = O.mod === 'kart' ? O.kart.t : zamanda(O.s), ly = Math.max(0, (SIMDI - t) / YIL_MS), y;
@@ -1100,7 +1103,7 @@ function hud() {
     $('#konum b').textContent = O.s < 40 ? 'Today' : sureYaz(isikSuresi(O.s)) + ' from Earth'; $('#konum span').textContent = y ? y[1] : '';
   } else {
     y = yildizlar.filter(function (n) { return ly >= n[0] && ly < n[1]; })[0];
-    $('#konum b').textContent = tarihYaz(t); $('#konum span').textContent = ondalik(ly, 1) + ' light-years from Earth' + (y ? ', ' + y[2] : '');
+    $('#konum b').textContent = tarihYaz(t); $('#konum span').textContent = uzak(t) + ' from Earth' + (y ? ', ' + y[2] : '');
   }
   var q = O.mod === 'kart' ? 0 : O.hiz * (O.yon > 0 ? 1 : -1), c = q >= 0 ? 1 + q / 50 : 1 / (1 - q / 60);
   $('#hiz b').innerHTML = ondalik(c, 2) + '<i>× light speed</i>';
