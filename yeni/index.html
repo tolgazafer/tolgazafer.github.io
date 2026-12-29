@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Tolga Zafer Özdemir</title>
+<meta name="claude:search" content="A 3D personal website and life archive drawn as a living tree standing in still water, with mountains and a moving sun behind it. Every fruit on the tree is a work; people turn the tree, drag a timeline to watch it grow year by year, and open works as cards. Interactive three.js portfolio with generated sound.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--ui:#fff6e6;--paper:#EFE7DA;--ink:#2A2622;--soft:#665d53;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:#c98a5e;color:var(--ui);font:17px/1.5 Jost,"Futura","Century Gothic",system-ui,sans-serif;transition:color 1.2s}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas#c.tut{cursor:grabbing}canvas#c.ustunde{cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+#kapi{position:fixed;left:max(6vw,20px);top:50%;transform:translateY(-54%);width:min(400px,calc(100vw - 40px));transition:opacity .9s;pointer-events:none}
+#kapi.git{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+#kapi svg{height:clamp(84px,15vh,140px);width:auto;display:block;margin-bottom:22px}
+#kapi h1{font-weight:500;font-size:clamp(34px,4.4vw,52px);line-height:1.04;margin-bottom:14px}
+#kapi p{font-size:18px;max-width:22em;margin-bottom:24px}
+#kapi button{pointer-events:auto;background:var(--paper);color:var(--ink);padding:12px 26px;border-radius:99px;font-weight:500;font-size:18px}
+#kapi button:hover{background:#fff}
+#kapi button[disabled]{opacity:.75;cursor:default}
+#ust{position:fixed;inset:0 0 auto 0;display:flex;align-items:center;gap:8px;padding:12px max(20px,2.2vw);pointer-events:none}
+#ust>*{pointer-events:auto}
+#ust{z-index:3}#ust #ad{font-size:19px;margin:0 auto 0 -12px;transition:opacity .8s;overflow:hidden;text-overflow:ellipsis}
+body:has(#dizin.on) #ad{color:#fff6e6}
+#sesKap{display:flex;align-items:center;gap:6px;height:44px;transition:opacity .8s}#sesKap.kapali .d{opacity:0}#sesKap input{appearance:none;-webkit-appearance:none;width:112px;height:44px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat;color:inherit;cursor:pointer;margin:0}
+#sesKap input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ui);border:0}#sesKap input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ui);border:0}
+#ust button{white-space:nowrap;padding:0 12px;font-weight:500;border-radius:99px}
+#ust button:hover{background:rgb(127 110 90/.25)}
+#alt{position:fixed;left:max(20px,2.2vw);right:max(20px,2.2vw);bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:end;transition:opacity .9s,transform .9s cubic-bezier(.4,0,.2,1)}
+#alt.indi{transform:translateY(54px)}#alt #zaman{transition:opacity .6s}#alt.indi #zaman{opacity:0;pointer-events:none}#alt.indi #yil{transform:scale(.36);opacity:.85}
+.uyu{opacity:0!important;pointer-events:none!important;visibility:hidden}
+#yil{font-size:clamp(44px,5.4vw,76px);line-height:.9;min-height:0;font-variant-numeric:tabular-nums;padding:0 0 20px;transform-origin:0 20%;transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s}
+#zaman{position:relative;height:84px;touch-action:none}
+#cubuk{position:absolute;inset:0 0 22px;display:flex;align-items:flex-end;gap:2px}
+#cubuk i{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1.5px solid;transition:opacity .3s}
+#cubuk i.sonra{opacity:.28}
+#cubuk s{display:block;text-decoration:none}
+#zaman span{position:absolute;bottom:0;font-size:14px;line-height:18px;transform:translateX(-50%)}
+#zaman input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:none;z-index:1}
+#zaman input:focus-visible~#cubuk{outline:2px solid;outline-offset:4px}
+#perde{--g:var(--golge,#3a2c30);position:fixed;inset:0;background:linear-gradient(transparent,var(--g)) 0 100%/100% 230px no-repeat;opacity:.7;pointer-events:none}
+#perde::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(var(--g),transparent);opacity:.3;transition:opacity .6s}body:has(aside.on) #perde::before{opacity:1}
+#perde{transition:opacity .9s}#perde.indi{opacity:.3}
+#etiket{position:fixed;left:0;top:0;pointer-events:none;background:var(--paper);color:var(--ink);padding:7px 13px 8px;border-radius:5px;max-width:270px;line-height:1.25;font-weight:500;opacity:0;transition:opacity .15s}
+#etiket small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+aside{position:fixed;right:max(16px,2.2vw);top:68px;width:min(400px,calc(100vw - 32px));max-height:calc(100% - 196px);background:var(--paper);color:var(--ink);border-radius:8px;overflow:auto;overscroll-behavior:contain;transform:translateX(calc(100% + 60px));visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+aside.on{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+aside img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:50% 12%}
+.kapakg{aspect-ratio:16/9;background:#2a2622 0 0/500% 600%}
+aside .ic{padding:18px 22px 20px}
+aside h2{font-weight:500;font-size:27px;line-height:1.12;margin:3px 0 6px;overflow-wrap:anywhere}
+aside .iz{font-size:15px;color:var(--r,var(--soft));font-weight:500;padding-right:44px}
+aside .kun{color:var(--soft);font-size:16px}
+aside .met{margin-top:12px;white-space:pre-line}
+aside .bag{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+aside .bag a{background:var(--ink);color:var(--paper);text-decoration:none;padding:9px 17px;border-radius:99px;font-weight:500;font-size:16px}
+aside .bag a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.liste{list-style:none;padding:0;margin-top:12px;border-top:1px solid #2a262230}
+.liste button{width:100%;text-align:left;padding:9px 0;border-bottom:1px solid #2a262230;line-height:1.25;display:flex;justify-content:space-between;gap:14px}
+.liste button:hover{color:var(--r)}.liste small{color:var(--soft);font-size:14px;flex:none}
+aside .gez{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid #2a262230}
+aside .gez button{padding:12px 22px;font-size:15px;line-height:1.25;text-align:left;color:var(--soft)}
+aside .gez button b{display:block;color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside .gez button+button{text-align:right;border-left:1px solid #2a262230}
+.kapat{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:24px;line-height:1;z-index:2}
+#dizin{position:fixed;left:0;top:0;bottom:0;width:min(430px,100vw);padding:70px 34px 40px max(20px,2.2vw);overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s,visibility 0s .35s;scrollbar-width:thin;scrollbar-color:currentColor transparent;color:#fff6e6;background:linear-gradient(90deg,rgb(24 20 30/.86) 62%,rgb(24 20 30/0))}
+#dizin.on{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s}
+#dizin ul{list-style:none;padding:0}
+#dizin input{width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px solid rgb(255 246 230/.45);border-radius:0;padding:8px 2px;margin-bottom:14px;height:44px}#dizin input::placeholder{color:inherit;opacity:.7}
+#dizin .bas{font-size:15px;opacity:.75}
+#dizin .pf{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgb(255 246 230/.25)}
+#dizin .pf a{display:block;color:inherit;text-decoration:none;font-size:18px;font-weight:500;padding:7px 0}#dizin a:hover{text-decoration:underline;text-underline-offset:4px}
+#dizin li button{display:flex;width:100%;gap:10px;align-items:baseline;text-align:left;padding:5px 0;min-height:36px;line-height:1.3}
+#dizin li button span{flex:1}#dizin small{font-size:14px;opacity:.7}
+#dizin li button:not(.dal){padding-left:19px}#dizin li button:hover{color:var(--r)}
+#dizin .dal::before{content:"›";width:9px;flex:none;transition:transform .2s;color:var(--r)}#dizin .acik>.dal::before{transform:rotate(90deg)}
+#dizin li ul{display:none;margin-left:4px;padding-left:15px;border-left:1px solid rgb(255 246 230/.22)}#dizin li.acik>ul{display:block}
+#dizin .agac>li>.dal{font-size:21px;font-weight:500;color:var(--r)}#dizin .gir{color:var(--r);padding-left:19px;display:none}#dizin .acik>.gir{display:flex}#dizin .yok{padding:8px 0}
+#dizinListe[hidden]{display:none}
+#pencere{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:max(16px,2.5vw);background:rgb(20 16 26/.72);visibility:hidden;opacity:0;transition:opacity .35s}
+#pencere.on{visibility:visible;opacity:1}
+#pencere .cer{width:100%;height:100%;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:10px;overflow:hidden}
+#pencere.video .cer{height:auto;width:min(1180px,100%,calc((100vh - 130px)*1.7778))}#pencere.kayit .cer{height:auto;width:min(560px,100%)}
+#pencere .ust{display:flex;align-items:center;gap:12px;padding:4px 6px 4px 18px}#pencere .ust b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pencere .ust button{width:44px;font-size:25px;line-height:1}
+#pencereIc{flex:1;background:#14101a}#pencere iframe{display:block;width:100%;height:100%;border:0}#pencere.video #pencereIc{flex:none;aspect-ratio:16/9}#pencere.kayit #pencereIc{flex:none;height:min(420px,62vh)}
+.oynat{display:block;position:relative;color:#fff}.oynat::before{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:rgb(24 18 26/.68);z-index:1;transition:transform .2s}.oynat::after{content:"";position:absolute;left:50%;top:50%;margin:-13px 0 0 -8px;border:13px solid transparent;border-left:21px solid #fff6e6;border-right:0;z-index:1}.oynat:hover::before{transform:scale(1.12)}
+aside .foto{display:inline-block;margin-top:14px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){
+ #perde{background-size:100% 320px;opacity:.8}
+ #kapi{top:auto;bottom:max(24px,4vh);transform:none}
+ #kapi svg{position:fixed;left:20px;top:20px;height:76px;margin:0}#kapi p{font-size:17px;margin-bottom:18px}
+ #ust{padding:8px 12px}#ust #ad{font-size:16px;margin-left:-4px}#ust button{padding:0 6px;font-size:16px}#sesKap input{width:72px}#sesKap svg{width:20px}
+ #alt{grid-template-columns:auto minmax(0,1fr);gap:0 10px;bottom:8px;left:14px;right:14px}
+ #zaman{grid-column:1/-1;height:66px;order:3}#yil{font-size:44px;padding-bottom:6px;justify-self:start}#alt.indi{transform:translateY(74px)}#alt.indi #yil{transform:scale(.5)}
+ aside{top:auto;bottom:0;right:0;left:0;margin:auto;width:100%;max-width:520px;max-height:56%;border-radius:14px 14px 0 0;transform:translateY(105%)}
+ aside img{max-height:190px}#dizin{width:100%;padding-right:20px;background:rgb(24 20 30/.9)}#pencere{padding:0}#pencere .cer{border-radius:0}
+}
+@media(max-height:560px){#kapi svg{display:none}aside{max-height:calc(100% - 80px)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Üç boyutlu ağaç. Eserlerin listesi için Dizin düğmesini kullanın."></canvas>
+<div id="perde"></div>
+<div id="etiket" aria-hidden="true"></div>
+<header id="ust"><button id="ad" class="uyu" aria-expanded="false" aria-controls="dizin">Tolga Zafer Özdemir</button>
+<button id="makam" title="Güneşi bir sonraki makama taşı"></button><label id="sesKap" class="uyu" title="Ses"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="d" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input id="ses" type="range" min="0" max="1" step="0.01" aria-label="Ses düzeyi"></label></header>
+<main id="kapi"><svg fill="currentColor" class="gate-logo" viewBox="0 0 322 1006" role="img" aria-label="Tolga Zafer Özdemir">
+      <g transform="translate(0.000000,1006.000000) scale(0.100000,-0.100000)">
+      <path d="M1289 10047 c-417 -118 -758 -1168 -830 -2557 -16 -320 -6 -989 20
+      -1275 67 -728 187 -1295 372 -1751 27 -67 49 -124 49 -127 0 -3 -25 -15 -55
+      -26 -81 -30 -170 -77 -255 -134 -92 -61 -269 -237 -335 -332 -185 -268 -277
+      -618 -245 -930 35 -347 170 -626 425 -880 225 -226 491 -366 820 -434 50 -11
+      76 -20 59 -20 -59 -2 -185 -41 -262 -81 -219 -113 -364 -321 -402 -575 -42
+      -277 100 -586 346 -752 328 -223 742 -226 1072 -9 496 327 582 1039 180 1483
+      -26 29 -48 55 -48 58 0 2 39 25 87 51 320 172 576 437 737 760 295 591 249
+      1267 -123 1820 -272 405 -721 715 -1181 814 -101 22 -96 17 -49 53 101 77 221
+      282 299 512 245 719 314 1836 174 2805 -98 675 -292 1197 -528 1417 -109 103
+      -220 140 -327 110z m189 -1283 c148 -86 278 -416 338 -854 21 -158 30 -612 15
+      -776 -49 -535 -182 -884 -339 -884 l-34 0 3 -544 c2 -299 1 -548 -3 -552 -15
+      -15 -95 33 -153 91 -216 218 -373 745 -425 1425 -16 207 -8 765 14 959 62 546
+      182 927 341 1088 89 89 150 100 243 47z m86 -4400 c343 -87 615 -295 764 -583
+      98 -190 127 -318 119 -530 -4 -118 -10 -164 -31 -236 -127 -431 -481 -715
+      -893 -716 -251 0 -445 80 -618 255 -154 155 -220 315 -219 526 2 203 64 352
+      208 496 94 94 185 145 306 170 75 16 206 14 219 -3 4 -4 4 -102 1 -218 l-6
+      -210 35 -31 c28 -24 35 -38 35 -66 0 -45 -20 -70 -52 -66 -25 3 -25 5 -23 80
+      2 75 2 77 -23 84 -68 17 -152 -33 -187 -111 -41 -88 -11 -218 64 -281 126
+      -107 311 -106 443 2 118 95 178 283 140 433 -39 152 -133 265 -278 334 l-87
+      42 -1 180 c0 99 -3 244 -7 323 -7 163 -14 153 91 126z m49 -2815 c111 -37 178
+      -79 268 -169 130 -129 179 -243 179 -420 0 -79 -5 -109 -29 -177 -79 -226
+      -277 -373 -504 -373 -89 0 -178 20 -249 56 -69 35 -169 137 -204 209 -26 55
+      -29 69 -29 165 0 97 2 110 31 170 61 129 181 210 318 216 l71 3 3 171 2 170
+      41 0 c22 0 68 -9 102 -21z"/>
+      <path d="M1357 7829 c-58 -45 -114 -208 -143 -418 -19 -139 -14 -525 10 -656
+      42 -238 122 -427 200 -479 l28 -18 -3 381 c-4 356 -3 380 13 375 25 -8 55 28
+      72 88 71 249 25 630 -87 724 -35 29 -56 30 -90 3z m84 -521 c4 -22 9 -278 5
+      -278 -17 0 -39 73 -43 144 -5 80 6 136 27 136 5 0 10 -1 11 -2z"/>
+      <path d="M1466 1144 c-3 -42 -6 -97 -6 -121 0 -39 -2 -43 -25 -43 -71 0 -113
+      -58 -107 -147 3 -39 59 -91 115 -108 118 -35 232 36 267 166 30 109 -38 240
+      -152 296 -86 42 -84 43 -92 -43z m22 -186 c22 -22 8 -78 -20 -78 -4 0 -8 20
+      -8 45 0 46 7 54 28 33z"/>
+      </g>
+  </svg>
+<h1>Tolga Zafer Özdemir</h1>
+<p id="alt-yazi">Bu ağaçtaki her meyve bir eser. Dokununca ağaç ilk yılından bugüne büyür ve her eser doğduğu an tınlar.</p>
+<button id="basla" disabled>Ağaç yükleniyor</button></main>
+<section id="alt" class="uyu" aria-label="Zaman">
+<button id="yil" aria-label="Yıl çizgisini aç ya da indir">2026</button>
+<div id="zaman"><input id="yilSec" type="range" min="1993" max="2027" step="0.02" value="2027" aria-label="Yıl"><div id="cubuk"></div></div></section>
+<aside id="kart" aria-live="polite"></aside>
+<nav id="dizin" aria-label="Dizin"><input id="ara" type="search" placeholder="Ara" aria-label="Eserlerde ara"><ul id="sonuc" class="agac"></ul><div id="dizinListe"></div></nav>
+<div id="pencere" role="dialog" aria-modal="true" aria-labelledby="pencereAd"><div class="cer"><div class="ust"><b id="pencereAd"></b><button aria-label="Pencereyi kapat">×</button></div><div id="pencereIc"></div></div></div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="agac.js"></script>
+</body></html>
