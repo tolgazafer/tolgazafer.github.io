@@ -1,7 +1,6 @@
 /* Sesin tamamı burada üretilir, ses dosyası yok.
-   DÖRTLÜ: dört dağ sırası dört ses (bas, tenor, alto, soprano) ve dağların kendisi notadır.
-   Zirvenin yüksekliği perde, iki vadi arası süre, yamacın eğimi sesin açılıp sönmesi. */
-export const ALAN = [[-5, 4], [2, 10], [6, 14], [11, 20]];                // seslerin dizi basamağı sınırları, 0 = La
+   DÖRTLÜ: bas, tenor, alto, soprano kendi kendine yürüyen yumuşak bir fon. */
+const ALAN = [[-5, 4], [2, 10], [6, 14], [11, 20]];                // seslerin dizi basamağı sınırları, 0 = La
 const GUC = [.150, .100, .092, .088], YER = [0, -.45, .42, -.08];
 const SONRA = { 0: [3, 5, 1, 3, 4], 1: [4, 6, 4], 2: [5, 3], 3: [0, 4, 1, 0], 4: [0, 5, 0], 5: [3, 1, 2], 6: [0, 2, 0] };
 export const hzM = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -67,11 +66,5 @@ export function nota(rast = Math.random) {
     olcu++;
   }
   const kadar = b => { while (olcu * 4 < b + 8) yaz(); };
-  /* b vuruşunu içeren aralığın sol zirvesi */
-  const bul = (v, b) => { const S = sesler[v]; let a = 0, z = S.length - 1; while (a < z) { const o = (a + z + 1) >> 1; if (S[o].b <= b) a = o; else z = o - 1; } return a; };
-  /* sırtın b vuruşundaki yüksekliği, 0..1: zirvede tam notanın yeri, arada vadi */
-  function yukseklik(v, b) { const S = sesler[v], i = bul(v, b), A = S[i], B = S[i + 1] || A, [lo, hi] = ALAN[v], u = n => (n.h - lo) / (hi - lo); if (B === A) return u(A);
-    const t = Math.max(0, Math.min(1, (b - A.b) / (B.b - A.b))), g = B.b - A.b, q = t * t * (3 - 2 * t), derin = .17 + .07 * Math.min(3, g), s = Math.sin(Math.PI * t);
-    return u(A) + (u(B) - u(A)) * q - derin * Math.pow(s, .85) + s * .028 * (Math.sin(b * 9.1 + v) + .6 * Math.sin(b * 21.7 + v * 3)); }
-  return { sesler, kadar, bul, yukseklik };
+  return { sesler, kadar };
 }
