@@ -1,8 +1,6 @@
 /* Sesin tamamı burada üretilir, ses dosyası yok.
-   DÖRTLÜ: bas, tenor, alto, soprano kendi kendine yürüyen yumuşak bir fon. */
-const ALAN = [[-5, 4], [2, 10], [6, 14], [11, 20]];                // seslerin dizi basamağı sınırları, 0 = La
-const GUC = [.150, .100, .092, .088], YER = [0, -.45, .42, -.08];
-const SONRA = { 0: [3, 5, 1, 3, 4], 1: [4, 6, 4], 2: [5, 3], 3: [0, 4, 1, 0], 4: [0, 5, 0], 5: [3, 1, 2], 6: [0, 2, 0] };
+   TEMA: tek bir ezgi, altında seyrek bir eşlik. */
+const GUC = [.062, .05, .032, .05], YER = [0, -.45, .42, -.08];
 export const hzM = m => 440 * Math.pow(2, (m - 69) / 12);
 
 export function sesKur(ac, hedef = ac.destination) {
@@ -26,7 +24,7 @@ export function sesKur(ac, hedef = ac.destination) {
     lp.type = 'lowpass'; lp.Q.value = .4; lp.frequency.setValueAtTime(f * 1.3, t); lp.frequency.linearRampToValueAtTime(Math.min(2800, f * 3.6 + 200), tepe); lp.frequency.linearRampToValueAtTime(f * 1.4, dip);
     z.gain.setValueAtTime(0, t); z.gain.linearRampToValueAtTime(G * .42, t + cik * .55); z.gain.linearRampToValueAtTime(G, tepe); z.gain.linearRampToValueAtTime(G * .3, dip); z.gain.setTargetAtTime(0, dip, .28);
     const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 4.6 + v * .23; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(3.5, tepe + .3); vib.connect(vg); vib.start(t); vib.stop(son);
-    [-4, 3.5].forEach(c => { const o = ac.createOscillator(); o.setPeriodicWave(kart[v]); o.frequency.value = f; o.detune.value = c; vg.connect(o.detune); const g = ac.createGain(); g.gain.value = .5; o.connect(g); g.connect(lp); o.start(t); o.stop(son); });
+    [[-4, .65], [3.5, .35]].forEach(([c, a]) => { const o = ac.createOscillator(); o.setPeriodicWave(kart[v]); o.frequency.value = f; o.detune.value = c; vg.connect(o.detune); const g = ac.createGain(); g.gain.value = a; o.connect(g); g.connect(lp); o.start(t); o.stop(son); });
     lp.connect(z); z.connect(p); p.connect(ana); const y = ac.createGain(); y.gain.value = .6; p.connect(y); y.connect(gec);
   }
   /* arp gibi, yumuşak kısa ses */
@@ -39,32 +37,40 @@ export function sesKur(ac, hedef = ac.destination) {
     [[1, 1], [2, .16], [3, .05]].forEach(([k, v], i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * k; o.detune.value = i * 2 - 1.5; g.gain.setValueAtTime(v, t); if (i) g.gain.setTargetAtTime(0, t, .18 / i); o.connect(g); g.connect(lp); o.start(t); o.stop(t + sure); if (!i) o.onended = () => canli--; });
     lp.connect(z); z.connect(p); p.connect(ana); p.connect(gec);
   }
-  return { ac, uzun, tel, seviye: v => ana.gain.setTargetAtTime(v, ac.currentTime, .06), kis: v => sus.gain.setTargetAtTime(v, ac.currentTime, .5) };
+  /* temayı söyleyen ses: viyolonsele yakın, her notası belli başlar, uzun notada açılır */
+  function ezgi(m, t, sure, guc = .2) {
+    const f = hzM(m), z = ac.createGain(), lp = ac.createBiquadFilter(), p = pan(-.05), son = t + sure + .9, G = guc * Math.pow(Math.min(1.25, 262 / f), .3), uz = sure > 1;
+    lp.type = 'lowpass'; lp.Q.value = .4; lp.frequency.setValueAtTime(f * 2, t); lp.frequency.linearRampToValueAtTime(Math.min(3200, f * 5 + 300), t + .14); lp.frequency.linearRampToValueAtTime(f * 2.4, t + sure);
+    z.gain.setValueAtTime(0, t); z.gain.linearRampToValueAtTime(G * .85, t + .075); z.gain.linearRampToValueAtTime(uz ? G : G * .8, t + sure * .45); z.gain.linearRampToValueAtTime(G * (uz ? .55 : .7), t + sure); z.gain.setTargetAtTime(0, t + sure, uz ? .22 : .1);
+    const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 5.1; vg.gain.setValueAtTime(0, t); vg.gain.setValueAtTime(0, t + .35); vg.gain.linearRampToValueAtTime(9, t + 1.1); vib.connect(vg); vib.start(t); vib.stop(son);
+    [[-2.5, .7], [3, .3]].forEach(([c, a]) => { const o = ac.createOscillator(); o.setPeriodicWave(kart[1]); o.frequency.value = f; o.detune.value = c; vg.connect(o.detune); const g = ac.createGain(); g.gain.value = a; o.connect(g); g.connect(lp); o.start(t); o.stop(son); });
+    lp.connect(z); z.connect(p); p.connect(ana); const y = ac.createGain(); y.gain.value = .4; p.connect(y); y.connect(gec);
+  }
+  /* temanın bir notasını doğru sese verir; v: bir vuruşun saniyesi */
+  function cal(n, m, t, v) {
+    const u = n.u * v;
+    if (n.ses === 'ezgi') { ezgi(m, t, u * .97, m < 57 ? .2 : .25); tel(m, .06, -.05, t, 1.6); }
+    else if (n.ses === 'arp') tel(m, .062, .4, t, 2.6);
+    else uzun(n.ses === 'bas' ? 0 : 2, m, t, .5, Math.max(.4, u - .7));
+  }
+  return { ac, uzun, tel, cal, seviye: v => ana.gain.setTargetAtTime(v, ac.currentTime, .06), kis: v => sus.gain.setTargetAtTime(v, ac.currentTime, .5) };
 }
 
-/* ═══ dört sesli nota ═══
-   Perdeler makamdan bağımsız dizi basamağı olarak yazılır; makam değişince dağ aynı kalır, rengi değişir.
-   sesler[v] = [{ b: başladığı vuruş (zirve), d: basamak, h: çizilen basamak }] */
-const RITIM = [[[4], [4], [2, 2], [3, 1]], [[2, 2], [2, 2], [2, 1, 1], [3, 1]], [[2, 2], [1, 1, 2], [3, 1], [2, 1, 1]], [[1, 1, 1, 1], [2, 1, 1], [1, 1, 2], [3, 1], [1.5, .5, 1, 1], [2, 2]]];
-export function nota(rast = Math.random) {
-  const sesler = [[], [], [], []], son = [null, null, null, null], once = [null, null, null, null]; let olcu = 0, kok = 0;
-  const akorda = d => [0, 2, 4].indexOf((((d - kok) % 7) + 7) % 7), sec = a => a[Math.floor(rast() * a.length)];
-  function perde(v, b, guclu, basla) {
-    const [lo, hi] = ALAN[v], es = son[v], hedef = (lo + hi) / 2 + (hi - lo) * .42 * Math.sin(b * [.083, .117, .149, .213][v] + v * 1.9 + Math.sin(b * .031) * 2) + (rast() - .5) * 1.6; let en = 1e9, iyi = lo;
-    for (let d = lo; d <= hi; d++) { const a = akorda(d); if (guclu && a < 0) continue; let c = Math.abs(d - hedef) * .8;
-      if (es !== null) { const at = Math.abs(d - es); c += at === 0 ? 1.6 : at > 4 ? 3 + (at - 4) * 3 : at * .35; if (!guclu && a < 0 && at > 1) c += 9; }
-      if (v === 0) c += [0, 2, 4.5][a] ?? 4;
-      for (let k = 0; k < 4; k++) { if (k === v || son[k] === null) continue; if (k < v ? d <= son[k] : d >= son[k]) c += 40;
-        if (basla[k] && once[k] !== null && es !== null && son[k] !== once[k] && d !== es) { const y = Math.abs(d - son[k]) % 7; if (y === Math.abs(es - once[k]) % 7 && (y === 0 || y === 4)) c += 14; } }   // koşut beşli ve sekizli yok
-      if (c < en) { en = c; iyi = d; } }
-    return iyi;
-  }
-  function yaz() {
-    kok = olcu % 8 === 0 ? 0 : olcu % 8 === 7 ? 4 : sec(SONRA[kok]);
-    const L = []; RITIM.forEach((R, v) => { let x = 0; for (const u of olcu % 8 === 7 && v === 3 ? [2, 2] : sec(R)) { L.push([x, v]); x += u; } }); L.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    for (let i = 0; i < L.length;) { const x = L[i][0], basla = [0, 0, 0, 0]; for (; i < L.length && L[i][0] === x; i++) { const v = L[i][1], b = olcu * 4 + x, d = perde(v, b, x % 2 === 0, basla); once[v] = son[v]; son[v] = d; basla[v] = 1; sesler[v].push({ b, d, h: d }); } }
-    olcu++;
-  }
-  const kadar = b => { while (olcu * 4 < b + 8) yaz(); };
-  return { sesler, kadar };
+/* ═══ TEMA ═══
+   Dokuz ölçü, 3/4. Perdeler makamdan bağımsız basamak: aynı ezgi her makamda döner, yalnızca rengi değişir.
+   Güneş bir makamdan ötekine geçerken tema tam bir kez söylenir. [vuruş, basamak, süre] */
+export const VURUS_SAYISI = 27;
+export const EZGI = [[0, 0, 1], [1, 4, 2], [3, 5, 1], [4, 4, .5], [4.5, 3, .5], [5, 2, 1], [6, 2, .5], [6.5, 3, .5], [7, 1, 3.6],
+  [12, 0, 1], [13, 4, 2], [15, 5, 1], [16, 7, 2], [18, 6, .5], [18.5, 5, .5], [19, 4, 1], [20, 2, .5], [20.5, 1, .5], [21, 0, 4.2]];
+const KOK = [0, 3, 6, 4, 0, 5, 4, 0, 0];
+/* gece tek başına, gün ilerledikçe kalabalıklaşır, gün batımında yeniden seyrelir: ezginin sekizlisi, bas, iç ses, arp */
+const DOKU = [[0, 1, 0, 0], [1, 1, 0, 0], [1, 1, 0, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [2, 1, 0, 1]];
+/* o makamda söylenecek bütün notalar, vuruş sırasıyla. ses: 'ezgi' | 'bas' | 'ic' | 'arp' */
+export function tema(makam) {
+  const [ok, bas, ic, arp] = DOKU[makam], L = EZGI.map(([b, d, u]) => ({ ses: 'ezgi', b, d: d + ok * 7, u })); let once = 9;
+  KOK.forEach((k, o) => { const b = o * 3, ak = [0, 2, 4].map(x => (k + x) % 7);
+    if (bas && o < 8) L.push({ ses: 'bas', b, d: k > 3 ? k - 7 : k, u: o === 7 ? 5 : 3 });
+    if (ic && o < 8) { let en = null; for (let d = 5; d <= 12; d++) if (ak.includes(d % 7) && d % 7 !== k && (en === null || Math.abs(d - once) < Math.abs(en - once))) en = d; once = en; L.push({ ses: 'ic', b, d: en, u: o === 7 ? 5 : 3 }); }
+    if (arp && o < 8) [[1, k + 4], [2, k + 9]].forEach(([x, d]) => L.push({ ses: 'arp', b: b + x, d: d > 13 ? d - 7 : d, u: 2 })); });
+  return L.sort((a, b) => a.b - b.b);
 }

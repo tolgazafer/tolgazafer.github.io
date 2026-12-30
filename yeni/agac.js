@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { Reflector } from './Reflector.js?v=05d97b68';
-import { efektKur } from './efekt.js?v=05d97b68';
-import { sesKur, nota as notaYaz } from './muzik.js?v=05d97b68';
+import { Reflector } from './Reflector.js?v=5d2e7339';
+import { efektKur } from './efekt.js?v=5d2e7339';
+import { sesKur, tema, VURUS_SAYISI } from './muzik.js?v=5d2e7339';
 
 const $ = id => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -17,7 +17,7 @@ const rnd = () => { tohum |= 0; tohum = tohum + 0x6D2B79F5 | 0; let t = Math.imu
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
 /* ═══ 1. VERİ ═══ veri.json: sitedeki STRUCTURE'ın düz listesi, p = üst düğüm */
-const N = await (await fetch('veri.json?v=05d97b68')).json();
+const N = await (await fetch('veri.json?v=5d2e7339')).json();
 N.forEach((n, i) => { n.i = i; n.c = []; if (n.p >= 0) N[n.p].c.push(n); });
 const tarih = n => { if (!n.d) return ''; const [y, m] = n.d.split('-'); return m ? AYLAR[m - 1] + ' ' + y : y; };
 const kokler = N.filter(n => n.p < 0);
@@ -350,7 +350,7 @@ const MAKAM = [
   ['iyonyen',     [0,2,4,5,7,9,11], '#4d7f9c', '#f3b567', '#ffcf86', 0],
   ['lidyen',      [0,2,4,6,7,9,11], '#33295a', '#e8795a', '#ffa468', 0]
 ].map(m => ({ ad: m[0], s: m[1], t: new THREE.Color(m[2]), u: new THREE.Color(m[3]), g: new THREE.Color(m[4]), koyu: m[5] }));
-let faz = .83, makamNo = -1, makamT = 0;
+let faz = .722, makamNo = -1, makamT = 0;
 /* Renkler basamak basamak değil, güneşle birlikte sürekli akar: hiçbir makamda durmaz, sınırda sıçramaz.
    Karışım göze göre eşit adımlı olsun diye gama uzayında yapılır. */
 const gam = c => c.map(v => Math.pow(v, 1 / 2.2)), kar = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), rgb = c => c.map(v => Math.round(kis(v) * 255));
@@ -369,7 +369,7 @@ function gun() {
   const golge = rgb(kar(kar(tp.map(v => v * .6), KOYU, .45), kar(tp.map(v => Math.min(1, v * 1.35)), ACK, .45), koyu)), derin = rgb(kar(tp.map(v => v * (.48 - .18 * koyu)), DERIN, .55)), css = golge + '|' + derin;
   if (css !== cssOnce) { cssOnce = css; kok.setProperty('--golge', `rgb(${golge})`); kok.setProperty('--derin', derin.join(' ')); }
   const n = Math.floor(faz * 7) % 7;
-  if (n !== makamNo) { makamNo = n; const M = MAKAM[n]; $('makam').textContent = M.ad[0].toLocaleUpperCase('tr') + M.ad.slice(1); if (makamT) makamGoster(); kok.setProperty('--ui', M.koyu ? '#2A2622' : '#fff6e6'); gecis(); }
+  if (n !== makamNo) { makamNo = n; const M = MAKAM[n]; $('makam').textContent = M.ad[0].toLocaleUpperCase('tr') + M.ad.slice(1); if (makamT) makamGoster(); kok.setProperty('--ui', M.koyu ? '#2A2622' : '#fff6e6'); }
 }
 let fazHiz = 0;
 function makamGoster() { $('makam').classList.add('gor'); makamT = zaman.t + 7; }
@@ -386,9 +386,9 @@ function sesBaslat() {
   document.addEventListener('visibilitychange', () => { document.hidden ? ac.suspend() : ac.resume().catch(() => {}); });
   addEventListener('pointerup', () => { if (ac.state !== 'running') ac.resume().catch(() => {}); });
 }
-const midi = (der, okt) => { const s = MAKAM[makamNo].s; return 45 + 12 * (okt + Math.floor(der / 7)) + s[((der % 7) + 7) % 7]; };
+const midi = (der, okt, mk = makamNo) => { const s = MAKAM[mk].s; return 45 + 12 * (okt + Math.floor(der / 7)) + s[((der % 7) + 7) % 7]; };
 const tel = (m, guc, yer = 0) => ses && ses.tel(m, guc, yer);
-/* makam değişince dörtlü yeni diziye geçer, üstünden hafif bir arpej süzülür */
+/* kapı açılırken hafif bir arpej */
 function gecis() { if (!ses) return; [0, 2, 4, 6, 9].forEach((d, i) => ses.tel(midi(d, 1), .075, -.4 + i * .2, ses.ac.currentTime + .1 + i * .17, 3.2)); }
 const nota = n => midi([3, 0, 4][n.z] + (n.i * 5 % 9), n.c.length ? 1 : 2);     // bölgenin derecesi sitedekiyle aynı
 function vur(n, guc = .2) { const q = ekranda(n); tel(nota(n), guc, q ? q.x / innerWidth * 1.6 - .8 : 0); const p = agac.localToWorld(n.pos.clone()); dalga(p.x, p.z, guc * 4); for (let s = n.s, k = 1; s >= 0 && s != null; s = seg[s].par) { parla[s] = Math.max(parla[s], k); k *= .93; } }
@@ -551,18 +551,23 @@ function buyumeBitir() { buyuyor = null; inisT = zaman.t + 2.5; yilAyarla(SON); 
 function kapiAc(buyu) { kapida = false; $('kapi').classList.add('git'); ['ad', 'sesKap', 'alt'].forEach(i => $(i).classList.remove('uyu')); if (!ses) sesBaslat(); ses?.ac.resume?.(); kh.th = ka.th; inisT = zaman.t + 3; makamGoster(); gecis(); if (buyu && !durgun) { buyuyor = { t: 0 }; yilAyarla(ILK); } sonDokun = zaman.t - 4; }
 
 /* ═══ 9. DÖNGÜ ═══ */
-/* dört sesli fon: kendi hızında yürür */
-const partisyon = notaYaz(), VURUS = 1.3, sira = [0, 0, 0, 0]; let B = 0;
-function fonKur(dt) {
-  if (!ses || ses.ac.state !== 'running' || $('pencere').classList.contains('on')) return;
-  B += dt / VURUS; partisyon.kadar(B + 8);
-  partisyon.sesler.forEach((S, l) => { while (S[sira[l]].b <= B) { const n = S[sira[l]], u = (S[++sira[l]].b - n.b) * VURUS; if (B - n.b < 1) ses.uzun(l, midi(n.d, 0), ses.ac.currentTime + .01, Math.min(.9, u * .4), Math.max(.2, u - Math.min(.9, u * .4))); } });
+/* Temanın saati güneştir: bir makam boyunca bir kez söylenir. Ağaç büyürken susar, sonra ilk cümle başında girer.
+   Notalar biraz önceden, tam zamanına yazılır, kare atlasa da ritim bozulmaz. */
+const VURUS = 150 / 7 / VURUS_SAYISI, ILERI = .4, cumle = MAKAM.map((_, i) => tema(i)); let durB = 0, yazilan = null;
+function temaKur(dt) {
+  if (!ses || ses.ac.state !== 'running' || buyuyor || kapida || $('pencere').classList.contains('on')) { yazilan = null; return; }
+  durB += Math.min(.5, dt) / VURUS; const T = VURUS_SAYISI, B = durgun ? durB + makamNo * T : faz * 7 * T, son = B + ILERI / VURUS;
+  if (yazilan === null || Math.abs(son - yazilan) > 1 && Math.abs(son - yazilan) < 7 * T - 1) { const x = B % T; yazilan = B - x + (x < .02 ? 0 : x <= 12 ? 12 : T) - 1e-4; }
+  if (yazilan > son + T) yazilan -= 7 * T;
+  if (son <= yazilan) return;
+  for (let k = Math.floor(yazilan / T); k <= Math.floor(son / T); k++) { const mk = durgun ? makamNo : ((k % 7) + 7) % 7; for (const n of cumle[mk]) { const b = k * T + n.b; if (b > yazilan && b <= son) ses.cal(n, midi(n.d, 0, mk), ses.ac.currentTime + Math.max(.005, (b - B) * VURUS), VURUS); } }
+  yazilan = son;
 }
 
 let onceki = 0, yav = 0, kare = 0, secimG = 0;
 function don(ms) {
   requestAnimationFrame(don); const dt = Math.min(.05, (ms - onceki) / 1000 || .016), ham = ms - onceki; onceki = ms; zaman.t += dt; U.uT.value = zaman.t;
-  gunYuru(dt); gun();
+  gunYuru(Math.min(.5, ham / 1000 || .016)); gun();      // güneş temanın saati: yavaş cihazda da gerçek zamanla yürür
   if (buyuyor) { buyuyor.t += dt / 21; const o = yil, t = buyuyor.t; yilAyarla(ILK + (SON - ILK) * (1 - Math.pow(1 - Math.min(t, 1), 1.25))); dogur(o, yil); kh.th += dt * .13; if (t >= 1) buyumeBitir(); }
   if (!kapida && !buyuyor && !indi && zaman.t > inisT && yilSuz === null) indir(true);
   if (yilHedef !== null) { const u = yilHedef - yil; yilAyarla(yil + Math.sign(u) * Math.min(Math.abs(u), Math.max(.4, Math.abs(u) * 1.6) * dt), yilHedef < SON); if (Math.abs(yilHedef - yil) < 1e-4) yilHedef = null; }
@@ -573,7 +578,7 @@ function don(ms) {
   const sn = Math.exp(-dt * 1.7); for (let i = 0; i < parla.length; i++) { parla[i] = Math.max(parla[i] * sn, parla[i] + (hedefParla[i] - parla[i]) * (hedefParla[i] > parla[i] ? Math.min(1, dt * 9) : 0)); izVeri[i * 4] = parla[i] * 255; } izTex.needsUpdate = true;
   secimG += ((odak && !kapida ? 1 : 0) - secimG) * Math.min(1, dt * 4); U.uSecim.value = secimG;
   if (secili) U.uOdak.value.copy(agac.localToWorld(oy.copy(secili.pos))); U.uAcik.value += ((secili && !secili.f && secili.p >= 0 ? 1 : 0) - U.uAcik.value) * Math.min(1, dt * 3);
-  kameraKur(dt); fonKur(dt);
+  kameraKur(dt); temaKur(ham / 1000 || .016);
   simgeler.forEach((n, i) => { const v = yumusak(n.b0, n.b0 + 1.5, yil), G = n.simge; G.visible = n.ip.visible = v > .02; G.scale.setScalar(1.05 * v); if (!durgun) { G.rotation.y = zaman.t * (.35 - i * .06) + i; G.position.y = n.y0 + Math.sin(zaman.t * .7 + i * 2) * .13; } if (n.f === 'ship') G.rotation.z = -.42;
     const m = G.children[0].material.uniforms.uV; m.value += ((odak === n ? 1 : 0) - m.value) * .12; });
   if (ustunde) { const q = ekranda(ustunde), e = $('etiket'); if (q) { const w = e.offsetWidth; e.style.transform = `translate(${kis(q.x + 18, 8, W - w - 8)}px,${kis(q.y - e.offsetHeight - 10, 8, Hh - 60)}px)`; } }
