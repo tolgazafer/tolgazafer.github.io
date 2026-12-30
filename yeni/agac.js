@@ -329,18 +329,34 @@ const MAKAM = [
   ['lidyen',      [0,2,4,6,7,9,11], '#33295a', '#e8795a', '#ffa468', 0]
 ].map(m => ({ ad: m[0], s: m[1], t: new THREE.Color(m[2]), u: new THREE.Color(m[3]), g: new THREE.Color(m[4]), koyu: m[5] }));
 let faz = .83, fazHedef = null, makamNo = -1;
+/* Renkler basamak basamak değil, güneşle birlikte sürekli akar: hiçbir makamda durmaz, sınırda sıçramaz.
+   Karışım göze göre eşit adımlı olsun diye gama uzayında yapılır. */
+const gam = c => c.map(v => Math.pow(v, 1 / 2.2)), kar = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), rgb = c => c.map(v => Math.round(kis(v) * 255));
+MAKAM.forEach(m => { ['t', 'u', 'g'].forEach(k => m[k] = gam(m[k].toArray())); });
+const sr = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), KOYU = sr('#1d1720'), ACK = sr('#efe7da'), DERIN = sr('#181420'), kok = document.documentElement.style;
+const yazR = (o, c) => o.setRGB(...c.map(v => Math.pow(v, 2.2)));
+let cssOnce = '';
 function gun() {
-  const x = ((faz * 7 - .5) % 7 + 7) % 7, i = Math.floor(x), j = (i + 1) % 7, k = yumusak(.25, .75, x - i), A = MAKAM[i], B = MAKAM[j];
-  U.uTepe.value.copy(A.t).lerp(B.t, k); U.uUfuk.value.copy(A.u).lerp(B.u, k); U.uGunR.value.copy(A.g).lerp(B.g, k);
-  const gece = (i === 0 ? 1 - k : 0) + (j === 0 ? k : 0); U.uGece.value = gece; U.uGunR.value.multiplyScalar(1.05 - gece * .55);
-  const a = (faz - 1 / 7) / (6 / 7) * Math.PI, d = V(-Math.cos(a) * .50, Math.sin(a) * .27, -1.25).normalize();
+  const x = ((faz * 7 - .5) % 7 + 7) % 7, i = Math.floor(x), j = (i + 1) % 7, f = x - i, k = f * .45 + f * f * (3 - 2 * f) * .55, A = MAKAM[i], B = MAKAM[j], tp = kar(A.t, B.t, k);
+  yazR(U.uTepe.value, tp); yazR(U.uUfuk.value, kar(A.u, B.u, k)); yazR(U.uGunR.value, kar(A.g, B.g, k));
+  const gece = (i === 0 ? 1 - k : 0) + (j === 0 ? k : 0), koyu = A.koyu + (B.koyu - A.koyu) * k; U.uGece.value = gece; U.uGunR.value.multiplyScalar(1.05 - gece * .55);
+  /* güneş gündüz ufkun üstünden, gece altından dolanır; ufukta hızı sıçramaz */
+  const w = faz * 7, e = w < 1 ? ((w * w * w - 2 * w * w + w) + (w * w * w - w * w)) / 6 + 3 * w * w - 2 * w * w * w : 0, a = w < 1 ? Math.PI * (1 + e) : (w - 1) / 6 * Math.PI, d = V(-Math.cos(a) * .50, Math.sin(a) * .27, -1.25).normalize();
   gunes.position.copy(d).multiplyScalar(320); gunes.material.uniforms.uA.value = yumusak(-.12, .0, d.y);
   U.uGun.value.copy(d).lerp(V(-.45, .75, .5), gece).normalize();
+  const golge = rgb(kar(kar(tp.map(v => v * .6), KOYU, .45), kar(tp.map(v => Math.min(1, v * 1.35)), ACK, .45), koyu)), derin = rgb(kar(tp.map(v => v * (.48 - .18 * koyu)), DERIN, .55)), css = golge + '|' + derin;
+  if (css !== cssOnce) { cssOnce = css; kok.setProperty('--golge', `rgb(${golge})`); kok.setProperty('--derin', derin.join(' ')); }
   const n = Math.floor(faz * 7) % 7;
-  if (n !== makamNo) { makamNo = n; const M = MAKAM[n]; $('makam').textContent = M.ad[0].toLocaleUpperCase('tr') + M.ad.slice(1);
-    document.documentElement.style.setProperty('--ui', M.koyu ? '#2A2622' : '#fff6e6'); document.documentElement.style.setProperty('--derin', M.t.clone().multiplyScalar(M.koyu ? .07 : .2).lerp(new THREE.Color('#181420'), .55).getStyle().replace(/[^\d,]/g, '').replaceAll(',', ' ')); document.documentElement.style.setProperty('--golge', '#' + U.uTepe.value.clone().multiplyScalar(M.koyu ? 2 : .32).lerp(new THREE.Color(M.koyu ? '#efe7da' : '#1d1720'), .45).getHexString()); gecis(); }
+  if (n !== makamNo) { makamNo = n; const M = MAKAM[n]; $('makam').textContent = M.ad[0].toLocaleUpperCase('tr') + M.ad.slice(1); kok.setProperty('--ui', M.koyu ? '#2A2622' : '#fff6e6'); gecis(); }
 }
-$('makam').onclick = () => { fazHedef = (makamNo + 1.45) / 7; if (makamNo === 6) fazHedef = 1.45 / 7 - 1 / 7 + 1; };
+/* makama basınca güneş oraya yürür: yavaş kalkar, yavaş durur */
+let fazHiz = 0;
+function gunYuru(dt) {
+  if (fazHedef !== null) { const u = fazHedef - faz; fazHiz += (Math.min(u * .9, .028 * Math.max(1, u * 7)) - fazHiz) * (1 - Math.exp(-dt * 1.8)); faz += fazHiz * dt; if (fazHedef - faz < .004) fazHedef = null; }
+  else { fazHiz += ((durgun || kapida ? 0 : 1 / 150) - fazHiz) * (1 - Math.exp(-dt * 1.2)); faz += fazHiz * dt; }
+  if (faz >= 1) { faz -= 1; if (fazHedef !== null) fazHedef -= 1; }
+}
+$('makam').onclick = () => { fazHedef = (Math.floor((fazHedef ?? faz) * 7 + 1e-6) + 1.45) / 7; };
 
 /* ═══ 5. SES ═══ */
 let ses = null, acikSes = .7; try { acikSes = +(localStorage.getItem('agac-ses') ?? .7); } catch (e) {}
@@ -509,7 +525,7 @@ function fonKur(dt) {
 let onceki = 0, yav = 0, kare = 0, secimG = 0;
 function don(ms) {
   requestAnimationFrame(don); const dt = Math.min(.05, (ms - onceki) / 1000 || .016), ham = ms - onceki; onceki = ms; zaman.t += dt; U.uT.value = zaman.t;
-  if (fazHedef !== null) { faz += (fazHedef - faz) * (1 - Math.exp(-dt * 1.6)); if (Math.abs(fazHedef - faz) < .004) fazHedef = null; } else if (!durgun && !kapida) faz += dt / 150; if (faz >= 1) { faz -= 1; if (fazHedef !== null) fazHedef -= 1; } gun();
+  gunYuru(dt); gun();
   if (buyuyor) { buyuyor.t += dt / 21; const o = yil, t = buyuyor.t; yilAyarla(ILK + (SON - ILK) * (1 - Math.pow(1 - Math.min(t, 1), 1.25))); dogur(o, yil); kh.th += dt * .13; if (t >= 1) buyumeBitir(); }
   if (!kapida && !buyuyor && !indi && zaman.t > inisT) indir(true);
   const h = (yil - ILK) / (SON - ILK), olcek = .34 + .66 * Math.pow(h, .62); agac.scale.setScalar(olcek); U.uYil.value = yil; U.uKalin.value = .42 + .58 * h; agac.updateMatrixWorld();

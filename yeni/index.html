@@ -8,10 +8,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
 <style>
-:root{--ui:#fff6e6;--paper:#EFE7DA;--ink:#2A2622;--soft:#665d53;--derin:24 20 30;color-scheme:light}
+@property --ui{syntax:"<color>";inherits:true;initial-value:#fff6e6}
+:root{transition:--ui 3.5s ease-in-out;--ui:#fff6e6;--paper:#EFE7DA;--ink:#2A2622;--soft:#665d53;--derin:24 20 30;color-scheme:light}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%;overflow:hidden}
-body{background:#c98a5e;color:var(--ui);font:17px/1.5 Jost,"Futura","Century Gothic",system-ui,sans-serif;transition:color 1.2s}
+body{background:#c98a5e;color:var(--ui);font:17px/1.5 Jost,"Futura","Century Gothic",system-ui,sans-serif}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
 canvas#c.tut{cursor:grabbing}canvas#c.ustunde{cursor:pointer}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
