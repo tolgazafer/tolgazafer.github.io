@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { Reflector } from './Reflector.js';
-import { efektKur } from './efekt.js';
-import { sesKur, nota as notaYaz } from './muzik.js';
+import { Reflector } from './Reflector.js?v=490abbb1';
+import { efektKur } from './efekt.js?v=490abbb1';
+import { sesKur, nota as notaYaz } from './muzik.js?v=490abbb1';
 
 const $ = id => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -17,7 +17,7 @@ const rnd = () => { tohum |= 0; tohum = tohum + 0x6D2B79F5 | 0; let t = Math.imu
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
 /* ═══ 1. VERİ ═══ veri.json: sitedeki STRUCTURE'ın düz listesi, p = üst düğüm */
-const N = await (await fetch('veri.json')).json();
+const N = await (await fetch('veri.json?v=490abbb1')).json();
 N.forEach((n, i) => { n.i = i; n.c = []; if (n.p >= 0) N[n.p].c.push(n); });
 const tarih = n => { if (!n.d) return ''; const [y, m] = n.d.split('-'); return m ? AYLAR[m - 1] + ' ' + y : y; };
 const kokler = N.filter(n => n.p < 0);
