@@ -10,6 +10,7 @@ const durgun = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SITE = 'https://www.tolgazaferozdemir.com';
 const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const RENK = ['#B8453C', '#4A7F58', '#3A6690'];
+const ACIK = ['#ff9d8c', '#a5dba0', '#a5cbf5'];
 let tohum = 20260801;                       // sitedeki ağacın tohumu
 const rnd = () => { tohum |= 0; tohum = tohum + 0x6D2B79F5 | 0; let t = Math.imul(tohum ^ tohum >>> 15, 1 | tohum);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -337,7 +338,7 @@ function gun() {
   U.uGun.value.copy(d).lerp(V(-.45, .75, .5), gece).normalize();
   const n = Math.floor(faz * 7) % 7;
   if (n !== makamNo) { makamNo = n; const M = MAKAM[n]; $('makam').textContent = M.ad[0].toLocaleUpperCase('tr') + M.ad.slice(1);
-    document.documentElement.style.setProperty('--ui', M.koyu ? '#2A2622' : '#fff6e6'); document.documentElement.style.setProperty('--golge', '#' + U.uTepe.value.clone().multiplyScalar(M.koyu ? 2 : .32).lerp(new THREE.Color(M.koyu ? '#efe7da' : '#1d1720'), .45).getHexString()); gecis(); }
+    document.documentElement.style.setProperty('--ui', M.koyu ? '#2A2622' : '#fff6e6'); document.documentElement.style.setProperty('--derin', M.t.clone().multiplyScalar(M.koyu ? .07 : .2).lerp(new THREE.Color('#181420'), .55).getStyle().replace(/[^\d,]/g, '').replaceAll(',', ' ')); document.documentElement.style.setProperty('--golge', '#' + U.uTepe.value.clone().multiplyScalar(M.koyu ? 2 : .32).lerp(new THREE.Color(M.koyu ? '#efe7da' : '#1d1720'), .45).getHexString()); gecis(); }
 }
 $('makam').onclick = () => { fazHedef = (makamNo + 1.45) / 7; if (makamNo === 6) fazHedef = 1.45 / 7 - 1 / 7 + 1; };
 
@@ -417,27 +418,25 @@ const isin = new THREE.Raycaster(), yer = new THREE.Plane(V(0, 1, 0), 0); let su
 function suYu(e, guc = .35) { if (zaman.t - suT < .3 && guc < 1) return; isin.setFromCamera(new THREE.Vector2(e.clientX / W * 2 - 1, 1 - e.clientY / Hh * 2), kam); const p = isin.ray.intersectPlane(yer, V()); if (p && p.length() < 45) { suT = zaman.t; dalga(p.x, p.z, guc); if (guc === 1) tel(midi(Math.floor(kis(p.x / 12 + .5) * 9), 0), .16, p.x / 15); } }
 
 /* ═══ 8. KART ═══ */
-const sirali = N.filter(n => n.d && !n.c.length).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i);
 const el = (t, c, y) => { const e = document.createElement(t); if (c) e.className = c; if (y != null) e.textContent = y; return e; };
-const dugme = (n, renk) => { const li = el('li'), b = el('button'); b.style.setProperty('--r', RENK[n.z]); b.append(el('span', '', n.l)); if (n.d) b.append(el('small', '', n.d.slice(0, 4))); b.onclick = () => ac_(n); li.append(b); return li; };
+const dugme = (n, renk) => { const li = el('li'), b = el('button'); b.style.setProperty('--r', ACIK[n.z]); b.append(el('span', '', n.l)); if (n.d) b.append(el('small', '', n.d.slice(0, 4))); b.onclick = () => ac_(n); li.append(b); return li; };
 function ac_(n) {
   if (kapida) kapiAc(false); if (buyuyor) buyumeBitir(); if (W < 1100) dizin(false); serbest = false; if (n.b0 + 1 > yil) yilAyarla(Math.min(SON, n.b0 + 2)); kolYap(null);
-  secili = n; uzerine(null); vur(n, .24); const K = $('kart'); K.replaceChildren(); K.style.setProperty('--r', RENK[n.z]); K.scrollTop = 0;
-  const x = el('button', 'kapat', '×'); x.setAttribute('aria-label', 'Kartı kapat'); x.onclick = kapat; K.append(x);
-  if (n.img) { const i = el('img'); i.src = n.img; i.alt = n.l; i.width = n.wh[0]; i.height = n.wh[1]; i.style.height = 'auto'; K.append(i); }
+  secili = n; uzerine(null); vur(n, .24); const K = $('kart'); K.replaceChildren(); K.style.setProperty('--r', ACIK[n.z]); K.scrollTop = 0;
+  const x = el('button', 'kapat', '×'); x.setAttribute('aria-label', 'Kartı kapat'); x.onclick = kapat; const D = el('div', 'govde'); K.append(x, D);
+  if (n.img) { const i = el('img'); i.src = n.img; i.alt = n.l; i.width = n.wh[0]; i.height = n.wh[1]; i.style.height = 'auto'; D.append(i); }
   if (n.kp) { const [s, x, y] = n.kp, i = el('div', 'kapakg'); i.setAttribute('role', 'img'); i.setAttribute('aria-label', n.l);   // 5×6'lık kapak levhası
-    i.style.backgroundImage = `url(img/kapak-${s}.jpg)`; i.style.backgroundPosition = `${x * 25}% ${y * 20}%`; K.append(i); }
+    i.style.backgroundImage = `url(img/kapak-${s}.jpg)`; i.style.backgroundPosition = `${x * 25}% ${y * 20}%`; D.append(i); }
   const G = n.yt ? { ad: n.l, u: 'https://www.youtube.com/watch?v=' + n.yt } : n.sp ? { ad: n.l, u: `https://open.spotify.com/${n.sp[0]}/${n.sp[1]}` } : null;
   const kapak = K.querySelector('img,.kapakg');
-  if (!kapak && GOMULUR && n.uz) { const i = el('img'); i.src = n.uz; i.alt = n.l; i.onerror = () => i.remove(); K.append(i); }
+  if (!kapak && GOMULUR && n.uz) { const i = el('img'); i.src = n.uz; i.alt = n.l; i.onerror = () => i.remove(); D.append(i); }
   if (G && kapak) { const b = el('a', 'oynat'); bagla(b, G.u, G.ad); b.setAttribute('aria-label', n.l + (n.yt ? ' videosunu izle' : ' kaydını dinle')); kapak.replaceWith(b); b.append(kapak); }
   const c = el('div', 'ic'); c.append(el('div', 'iz', (n.t || 'Ağaç').replaceAll(' · ', ' / ')), el('h2', '', n.l)); const ku = [tarih(n), n.r].filter(Boolean).join(', '); if (ku) c.append(el('div', 'kun', ku)); if (n.b) c.append(el('p', 'met', n.b));
   const b = el('div', 'bag'), bag = (u, y) => { const a = el('a', '', y + (gomme(u) ? '' : ' ↗')); bagla(a, u, n.l); b.append(a); };
   if (n.f) bag(SITE + '/?yol=' + n.h, { tri: 'Tritonet’i aç', tomb: 'Albüm kitapçığını aç', ship: 'Zaman tüneline gir' }[n.f]);
-  if (n.yt) bag(G.u, 'Videoyu izle'); else if (n.sp) bag(G.u, 'Dinle'); (n.bag || []).forEach(q => /^https:/.test(q[1]) && !(n.yt && q[1].includes(n.yt)) && !(n.sp && q[1].includes(n.sp[1])) && bag(q[1], q[0]));
+  if (G && !kapak) bag(G.u, n.yt ? 'Videoyu izle' : 'Dinle'); (n.bag || []).forEach(q => /^https:/.test(q[1]) && !(n.yt && q[1].includes(n.yt)) && !(n.sp && q[1].includes(n.sp[1])) && bag(q[1], q[0]));
   if (b.children.length) c.append(b); if (n.fo && (kapak || GOMULUR)) { const f = el('a', 'foto', 'Görsel: ' + n.fo[0]); bagla(f, n.fo[1], ''); c.append(f); }
-  if (n.c.length) { const u = el('ul', 'liste'); n.c.forEach(q => u.append(dugme(q))); c.append(u); } K.append(c);
-  const s = sirali.indexOf(n); if (s >= 0) { const z = el('div', 'gez'); [[sirali[s - 1], 'Önceki eser'], [sirali[s + 1], 'Sonraki eser']].forEach(([q, y]) => { const d = el('button', '', y); if (q) { d.append(el('b', '', q.l)); d.onclick = () => ac_(q); } else d.disabled = true; z.append(d); }); K.append(z); }
+  if (n.c.length) { const u = el('ul', 'liste'); n.c.forEach(q => u.append(dugme(q))); c.append(u); } D.append(c);
   K.classList.add('on');
   const p = agac.localToWorld(n.pos.clone()), dis = n.f ? 10.5 : n.p < 0 ? 20 : n.c.length ? kis(5 + Math.sqrt(n.w) * 1.1, 6, 15) : 6.2; kh.h.copy(p); if (n.p < 0) kh.h.y += 2; kh.d = dis * (W < 760 ? 1.5 : 1);
   let a = Math.atan2(p.x, p.z); if (n.p < 0) a = ka.th; while (a - ka.th > Math.PI) a -= 6.28319; while (a - ka.th < -Math.PI) a += 6.28319; kh.th = a; kh.ph = kis(1.5 - (p.y - 5) * .035, 1.1, 1.52);
@@ -472,7 +471,7 @@ const duz = s => s.toLocaleLowerCase('tr');
 function satir(n) { const li = el('li'), b = el('button', n.c.length ? 'dal' : ''); b.append(el('span', '', n.l)); if (n.d && !n.c.length) b.append(el('small', '', n.d.slice(0, 4))); li.style.setProperty('--r', ACIK[n.z]); li.append(b);
   if (n.c.length) { let u = null; b.setAttribute('aria-expanded', false); b.onclick = () => { if (!u) { u = el('ul'); n.c.forEach(c => u.append(satir(c))); li.append(u); } const a = li.classList.toggle('acik'); b.setAttribute('aria-expanded', a); }; if (n.f) { const s = el('button', 'gir', 'Kartını aç'); s.onclick = () => ac_(n); li.append(s); } } else b.onclick = () => ac_(n);
   b.onpointerenter = e => { if (e.pointerType !== 'mouse') return; if (n.p < 0) { kolYap(n.z); ustunde = null; } else { kolYap(null); ustunde = n; $('etiket').style.opacity = 0; vur(n, .1); } }; return li; }
-const ACIK = ['#ff9d8c', '#a5dba0', '#a5cbf5'];
+
 { const pf = [['Besteci', 'composer'], ['Eğitimci', 'educator'], ['Yazılım geliştirici', 'developer']].map(([ad, y]) => { const li = el('li'), a = el('a', '', ad); bagla(a, SITE + '/portfolio/' + y + '/', ad); li.append(a); return li; });
   const P = el('ul', 'pf'); P.append(...pf); const A = el('ul', 'agac'); kokler.forEach(k => { const li = satir(k); li.firstChild.click(); A.append(li); }); $('dizinListe').append(el('p', 'bas', 'Portfolyo'), P, A); }
 $('ara').oninput = () => { const q = duz($('ara').value.trim()); $('dizinListe').hidden = !!q; const S = $('sonuc'); S.replaceChildren(); if (!q) return; const ic = N.filter(n => duz([n.l, n.t, n.d, n.r, n.b].join(' ')).includes(q)); ic.slice(0, 80).forEach(n => { const li = satir(n); if (n.c.length) li.firstChild.onclick = () => ac_(n); S.append(li); }); if (!ic.length) S.append(el('li', 'yok', 'Bu aramaya uyan eser yok.')); };
