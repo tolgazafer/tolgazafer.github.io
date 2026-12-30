@@ -1,6 +1,7 @@
 /* Sesin tamamı burada üretilir, ses dosyası yok.
-   Müziği rüzgâr çalar: ağaçta yükseklik perdedir, alt dallar bas, tepe soprano. */
-export const SES = [[-5, 1], [2, 7], [8, 13], [14, 20]];                  // bas, tenor, alto, soprano: dizi basamağı sınırları, 0 = La
+   DÖRTLÜ: bas, tenor, alto, soprano kendi kendine yürüyen yumuşak bir fon. */
+const ALAN = [[-5, 4], [2, 10], [6, 14], [11, 20]];                // seslerin dizi basamağı sınırları, 0 = La
+const GUC = [.150, .100, .092, .088], YER = [0, -.45, .42, -.08];
 const SONRA = { 0: [3, 5, 1, 3, 4], 1: [4, 6, 4], 2: [5, 3], 3: [0, 4, 1, 0], 4: [0, 5, 0], 5: [3, 1, 2], 6: [0, 2, 0] };
 export const hzM = m => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -19,19 +20,15 @@ export function sesKur(ac, hedef = ac.destination) {
   const kart = [dalga([1, .42, .20, .09, .05, .02]), dalga([1, .30, .20, .07, .04, .02]), dalga([1, .24, .13, .07, .03]), dalga([1, .16, .08, .03])];
   const pan = p => { if (!ac.createStereoPanner) return ac.createGain(); const n = ac.createStereoPanner(); n.pan.value = Math.max(-.8, Math.min(.8, p)); return n; };
 
-  /* rüzgârın değdiği meyve: yumuşak bir tel ve ardında kalan ince bir yaylı */
-  function degme(v, m, yer, sure, t) {
-    tel(m, [.145, .10, .09, .10][v], yer, t, 3.4);
-    const f = hzM(m), z = ac.createGain(), lp = ac.createBiquadFilter(), p = pan(yer), G = [.05, .03, .026, .022][v], u = Math.max(.8, sure), son = t + u + 1.8;
-    lp.type = 'lowpass'; lp.Q.value = .3; lp.frequency.value = Math.min(2400, f * 2.6 + 150);
-    z.gain.setValueAtTime(0, t); z.gain.linearRampToValueAtTime(G, t + .35); z.gain.setTargetAtTime(0, t + u, .5);
-    [-4, 3.5].forEach(c => { const o = ac.createOscillator(); o.setPeriodicWave(kart[v]); o.frequency.value = f; o.detune.value = c; const g = ac.createGain(); g.gain.value = .5; o.connect(g); g.connect(lp); o.start(t); o.stop(son); });
-    lp.connect(z); z.connect(p); p.connect(ana); p.connect(gec);
+  /* yaylı gibi uzun ses: `cik` saniyede zirveye açılır, `in_` saniyede vadiye söner */
+  function uzun(v, m, t, cik, in_) {
+    const f = hzM(m), z = ac.createGain(), lp = ac.createBiquadFilter(), p = pan(YER[v]), tepe = t + cik, dip = tepe + in_, son = dip + 1.3, G = GUC[v];
+    lp.type = 'lowpass'; lp.Q.value = .4; lp.frequency.setValueAtTime(f * 1.3, t); lp.frequency.linearRampToValueAtTime(Math.min(2800, f * 3.6 + 200), tepe); lp.frequency.linearRampToValueAtTime(f * 1.4, dip);
+    z.gain.setValueAtTime(0, t); z.gain.linearRampToValueAtTime(G * .42, t + cik * .55); z.gain.linearRampToValueAtTime(G, tepe); z.gain.linearRampToValueAtTime(G * .3, dip); z.gain.setTargetAtTime(0, dip, .28);
+    const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 4.6 + v * .23; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(3.5, tepe + .3); vib.connect(vg); vib.start(t); vib.stop(son);
+    [-4, 3.5].forEach(c => { const o = ac.createOscillator(); o.setPeriodicWave(kart[v]); o.frequency.value = f; o.detune.value = c; vg.connect(o.detune); const g = ac.createGain(); g.gain.value = .5; o.connect(g); g.connect(lp); o.start(t); o.stop(son); });
+    lp.connect(z); z.connect(p); p.connect(ana); const y = ac.createGain(); y.gain.value = .6; p.connect(y); y.connect(gec);
   }
-  /* havanın kendisi: çok kısık, boğuk bir soluk */
-  const hb = ac.createBuffer(1, sr * 4, sr); { const d = hb.getChannelData(0); let a = 0; for (let i = 0; i < d.length; i++) { a += .05 * (Math.random() * 2 - 1 - a); d[i] = a * 3 * Math.min(1, i / 9000, (d.length - i) / 9000); } }
-  const hs = ac.createBufferSource(), hf = ac.createBiquadFilter(), hg = ac.createGain(), hp = pan(0); hs.buffer = hb; hs.loop = true; hf.type = 'bandpass'; hf.Q.value = .6; hf.frequency.value = 260; hg.gain.value = 0; hs.connect(hf); hf.connect(hg); hg.connect(hp); hp.connect(ana); hs.start();
-  function hava(g, yer) { const t = ac.currentTime; hg.gain.setTargetAtTime(g * .05, t, .3); hf.frequency.setTargetAtTime(220 + g * 260, t, .4); if (hp.pan) hp.pan.setTargetAtTime(yer, t, .3); }
   /* arp gibi, yumuşak kısa ses */
   let canli = 0;
   function tel(m, guc = .2, yer = 0, t = ac.currentTime + .005, sure = 2.6) {
@@ -42,28 +39,32 @@ export function sesKur(ac, hedef = ac.destination) {
     [[1, 1], [2, .16], [3, .05]].forEach(([k, v], i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * k; o.detune.value = i * 2 - 1.5; g.gain.setValueAtTime(v, t); if (i) g.gain.setTargetAtTime(0, t, .18 / i); o.connect(g); g.connect(lp); o.start(t); o.stop(t + sure); if (!i) o.onended = () => canli--; });
     lp.connect(z); z.connect(p); p.connect(ana); p.connect(gec);
   }
-  return { ac, degme, hava, tel, seviye: v => ana.gain.setTargetAtTime(v, ac.currentTime, .06), kis: v => sus.gain.setTargetAtTime(v, ac.currentTime, .5) };
+  return { ac, uzun, tel, seviye: v => ana.gain.setTargetAtTime(v, ac.currentTime, .06), kis: v => sus.gain.setTargetAtTime(v, ac.currentTime, .5) };
 }
 
-/* ═══ ezgi: rüzgârın önündeki meyvelerden dört ses seçer ═══
-   Meyvenin perdesi değişmez, yalnızca o anki akora uyanlar çalar. 24 vuruşluk cümle üç akor yürür. */
-const KALIP = [[[0], [0], [0, 5]], [[0, 4], [2, 6], [0, 3]], [[1, 4], [2, 5], [0, 3, 6]], [[0, 2, 3, 6], [1, 3, 4, 6], [0, 3, 5, 6], [2, 4, 5]]];
-export function ezgi(rast = Math.random) {
-  const sec = a => a[Math.floor(rast() * a.length)], son = [null, null, null, null]; let kok = 0, cumle = 0, kalip = null;
-  const akorda = d => [0, 2, 4].indexOf((((d - kok) % 7) + 7) % 7);
-  return {
-    basla() { cumle++; },
-    vurus(v, aday) {
-      const olcu = v >> 3, x = v % 8;
-      if (x === 0 || !kalip) { kok = olcu === 0 ? (cumle % 2 ? 0 : sec([3, 5])) : olcu === 1 ? sec(SONRA[kok]) : cumle % 2 ? 4 : 0; kalip = KALIP.map(sec); }
-      const cal = [], once = son.slice();
-      for (let s = 0; s < 4; s++) { if (!kalip[s].includes(x)) continue; const [lo, hi] = SES[s]; let en = 1e9, iyi = null;
-        for (const a of aday) { if (a.d < lo || a.d > hi) continue; const k = akorda(a.d), at = once[s] === null ? 2 : Math.abs(a.d - once[s]); if (k < 0 && !(s === 3 && x % 2 && at === 1)) continue;
-          let c = a.uzak * 1.6 + a.arka * .12 + (a.eski ? 5 : 0) + (at === 0 ? 2.2 : at * .4) + rast() * .6; if (s === 0) c += [0, 2.5, 5][k];
-          for (const q of cal) if (once[q.v] !== null && once[s] !== null && once[q.v] !== q.d && at) { const y = Math.abs(a.d - q.d) % 7; if (y === Math.abs(once[s] - once[q.v]) % 7 && (y === 0 || y === 4)) c += 8; }
-          if (c < en) { en = c; iyi = a; } }
-        if (iyi) { const sonraki = kalip[s].find(k => k > x) ?? 8; son[s] = iyi.d; cal.push({ v: s, d: iyi.d, n: iyi.n, u: sonraki - x }); } }
-      return cal;
-    }
-  };
+/* ═══ dört sesli nota ═══
+   Perdeler makamdan bağımsız dizi basamağı olarak yazılır; makam değişince dağ aynı kalır, rengi değişir.
+   sesler[v] = [{ b: başladığı vuruş (zirve), d: basamak, h: çizilen basamak }] */
+const RITIM = [[[4], [4], [2, 2], [3, 1]], [[2, 2], [2, 2], [2, 1, 1], [3, 1]], [[2, 2], [1, 1, 2], [3, 1], [2, 1, 1]], [[1, 1, 1, 1], [2, 1, 1], [1, 1, 2], [3, 1], [1.5, .5, 1, 1], [2, 2]]];
+export function nota(rast = Math.random) {
+  const sesler = [[], [], [], []], son = [null, null, null, null], once = [null, null, null, null]; let olcu = 0, kok = 0;
+  const akorda = d => [0, 2, 4].indexOf((((d - kok) % 7) + 7) % 7), sec = a => a[Math.floor(rast() * a.length)];
+  function perde(v, b, guclu, basla) {
+    const [lo, hi] = ALAN[v], es = son[v], hedef = (lo + hi) / 2 + (hi - lo) * .42 * Math.sin(b * [.083, .117, .149, .213][v] + v * 1.9 + Math.sin(b * .031) * 2) + (rast() - .5) * 1.6; let en = 1e9, iyi = lo;
+    for (let d = lo; d <= hi; d++) { const a = akorda(d); if (guclu && a < 0) continue; let c = Math.abs(d - hedef) * .8;
+      if (es !== null) { const at = Math.abs(d - es); c += at === 0 ? 1.6 : at > 4 ? 3 + (at - 4) * 3 : at * .35; if (!guclu && a < 0 && at > 1) c += 9; }
+      if (v === 0) c += [0, 2, 4.5][a] ?? 4;
+      for (let k = 0; k < 4; k++) { if (k === v || son[k] === null) continue; if (k < v ? d <= son[k] : d >= son[k]) c += 40;
+        if (basla[k] && once[k] !== null && es !== null && son[k] !== once[k] && d !== es) { const y = Math.abs(d - son[k]) % 7; if (y === Math.abs(es - once[k]) % 7 && (y === 0 || y === 4)) c += 14; } }   // koşut beşli ve sekizli yok
+      if (c < en) { en = c; iyi = d; } }
+    return iyi;
+  }
+  function yaz() {
+    kok = olcu % 8 === 0 ? 0 : olcu % 8 === 7 ? 4 : sec(SONRA[kok]);
+    const L = []; RITIM.forEach((R, v) => { let x = 0; for (const u of olcu % 8 === 7 && v === 3 ? [2, 2] : sec(R)) { L.push([x, v]); x += u; } }); L.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    for (let i = 0; i < L.length;) { const x = L[i][0], basla = [0, 0, 0, 0]; for (; i < L.length && L[i][0] === x; i++) { const v = L[i][1], b = olcu * 4 + x, d = perde(v, b, x % 2 === 0, basla); once[v] = son[v]; son[v] = d; basla[v] = 1; sesler[v].push({ b, d, h: d }); } }
+    olcu++;
+  }
+  const kadar = b => { while (olcu * 4 < b + 8) yaz(); };
+  return { sesler, kadar };
 }
