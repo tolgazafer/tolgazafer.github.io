@@ -302,7 +302,7 @@ void main(){vec3 d=normalize(vP);vec3 g=gok(d);vec3 s=mix(uTepe*.55,uUfuk*.45,.3
 /* pus: dağ sıralarının arasında, suyun üstünde yatan ince katmanlar */
 [[214, 15, .55, 1.3], [146, 9, .5, 4.1], [100, 5, .42, 7.7]].forEach(([r, h, g, f]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96, 1, true), malz(`varying vec3 vP;varying vec2 vU;void main(){vU=uv;vP=position+vec3(0.,${(h / 2 - .6).toFixed(2)},0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(vP,1.);}`, gokF + `varying vec3 vP;varying vec2 vU;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float gr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
-void main(){vec3 d=normalize(vP);float a=atan(d.z,d.x);vec2 p=vec2(a*9.+${f.toFixed(1)}+uT*.02,vU.y*2.2);float w=.6*gr(p)+.4*gr(p*2.3+uT*.03);float k=smoothstep(0.,.12,vU.y)*pow(1.-vU.y,1.4)*smoothstep(.15,.75,w);k*=smoothstep(3.14159,2.9,abs(a));
+void main(){vec3 d=normalize(vP);float a=atan(d.z,d.x);vec2 p=vec2(a*9.+${f.toFixed(1)}+uT*.02,vU.y*2.2);float w=.6*gr(p)+.4*gr(p*2.3+uT*.03);float k=smoothstep(0.,.12,vU.y)*pow(clamp(1.-vU.y,0.,1.),1.4)*smoothstep(.15,.75,w);k*=smoothstep(3.14159,2.9,abs(a));
  vec3 c=mix(gok(vec3(d.x,0.,d.z)),vec3(1.),.10*(1.-uGece));gl_FragColor=vec4(c,k*${g.toFixed(2)});
  #include <colorspace_fragment>
 }`, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = -3; m.frustumCulled = false; sahne.add(m); });
@@ -316,14 +316,23 @@ const su = new Reflector(new THREE.CircleGeometry(300, 64), { textureWidth: 512,
   name: 'Su', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } },
   vertexShader: `uniform mat4 textureMatrix;varying vec4 vU;varying vec3 vW;void main(){vU=textureMatrix*vec4(position,1.);vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader: ORTAK + gokF + `uniform sampler2D tDiffuse;uniform vec3 color;uniform vec4 uH[${HALKA}];varying vec4 vU;varying vec3 vW;
-float dn(vec2 p){return sin(p.x*1.1+uT*.5+sin(p.y*.7))*.5+sin(p.y*1.9-uT*.7+p.x*.6)*.3+sin(p.x*3.7+p.y*2.9+uT)*.2;}
-void main(){vec3 v=cameraPosition-vW;float uz=length(v);v/=uz;vec2 p=vW.xz;float yakin=exp(-uz*.018);
- vec2 e=vec2(dn(p),dn(p.yx+7.))*.15*yakin;float cizgi=0.;
+/* dalga eğimi: her yöne giden dört boy dalganın türevi; yatay çizgi görüntüsünü perspektif kendisi verir */
+float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+vec2 eg(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.),d=30.*f*f*(f*(f-2.)+1.);float a=hs(i),b=hs(i+vec2(1.,0.)),c=hs(i+vec2(0.,1.)),e=hs(i+1.);return d*vec2(b-a+(a-b-c+e)*u.y,c-a+(a-b-c+e)*u.x);}
+vec2 egim(vec2 p,float uz){vec2 s=vec2(0.);mat2 m=mat2(.8,.6,-.6,.8);
+ s+=eg(p*.42+uT*vec2(.10,.16))*.030*exp(-uz*.006);
+ s+=eg(m*p*1.05+uT*vec2(-.22,.18))*m*.034*exp(-uz*.012);
+ s+=eg(m*m*p*2.5+uT*vec2(.35,-.30))*(m*m)*.030*exp(-uz*.024);
+ s+=eg(m*m*m*p*5.6+uT*vec2(-.5,.55))*(m*m*m)*.022*exp(-uz*.05);return s;}
+void main(){vec3 v=cameraPosition-vW;float uz=length(v);v/=uz;vec2 p=vW.xz;vec2 w=egim(p,uz);
+ vec2 e=vec2(0.);float cizgi=0.;
  for(int i=0;i<${HALKA};i++){vec4 h=uH[i];float y=uT-h.z;if(y<0.||y>7.)continue;vec2 q=p-h.xy;float d=length(q)+.001;float o=d-y*1.7;float s=exp(-o*o*2.6)*exp(-y*.55)*h.w;e+=q/d*sin(o*7.)*s*1.1;cizgi+=s*max(0.,1.-abs(o)*7.);}
  float r=length(p);e+=(p/(r+.01))*sin(r*5.-uT*1.6)*.06*exp(-r*.28);
- vec4 u=vU;u.xy+=e*u.w*.045;vec3 y=texture2DProj(tDiffuse,u).rgb;float f=.42+.58*pow(1.-max(v.y,0.),2.2);
+ vec4 u=vU;w+=e*.10;vec2 sg=normalize(vec2(viewMatrix[0][0],viewMatrix[2][0]));u.xy+=vec2(dot(w,sg)*.22,dot(w,vec2(-sg.y,sg.x))*.34)*u.w*(.35+.65*exp(-uz*.01));vec3 y=texture2DProj(tDiffuse,u).rgb;float f=.42+.58*pow(1.-max(v.y,0.),2.2);
  vec3 dip=mix(uTepe*.30,uUfuk*.18,.3);vec3 c=mix(dip,y*.94,f);c+=(uUfuk+uGunR*.3)*cizgi*.32;
- float yk=exp(-uz*.035);vec3 sn=normalize(vec3(e.x*.9+(sin(p.x*9.+sin(p.y*3.1)*2.+uT*2.)*.03)*yk,1.,e.y*.9+(sin(p.y*6.-uT*1.6+sin(p.x*2.3+uT*.4)*2.4)*.035+sin(p.y*2.7+p.x*1.9+uT)*.03)*yk));float sp=max(dot(reflect(-v,sn),uGun),0.);c+=uGunR*(pow(sp,420.)*.9+pow(sp,60.)*.2)*(1.-uGece*.6);
+ /* güneş yolu: ışığı göze yansıtacak eğimle dalganın eğimi ne kadar tutuyorsa o kadar parlar */
+ vec3 hv=normalize(v+uGun);vec2 fe=hv.xz/max(hv.y,.05)-w;float uzk=1.-exp(-uz*.022),sg2=mix(.00028,.0030,uzk);float sp=exp(-dot(fe,fe)/(2.*sg2))*mix(1.25,.50,uzk)+exp(-dot(fe,fe)/.018)*.13;
+ c+=uGunR*sp*smoothstep(-.02,.06,uGun.y)*(1.-uGece*.75);
  vec3 g=gok(normalize(vec3(-v.x,.0,-v.z)));c=mix(c,g,smoothstep(70.,240.,uz)*.85);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }` } });
