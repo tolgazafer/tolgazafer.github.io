@@ -29,12 +29,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #ust>*{pointer-events:auto}
 #ust{z-index:3}#ust #ad{font-size:19px;margin:0 auto 0 -12px;transition:opacity .8s;overflow:hidden;text-overflow:ellipsis}
 body:has(#dizin.on) #ad{color:#fff6e6}
-#sesKap{display:flex;align-items:center;gap:6px;height:44px;transition:opacity .8s}#sesKap.kapali .d{opacity:0}#sesKap input{appearance:none;-webkit-appearance:none;width:112px;height:44px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat;color:inherit;cursor:pointer;margin:0}
+#makam{font-weight:500;padding:0 12px;opacity:0;transition:opacity 1.6s}#makam.gor{opacity:1}#ust #sus{padding:0;width:44px;display:grid;place-items:center}#sus .x{opacity:0}.kapali #sus .x{opacity:1}
+#sesKap{display:flex;align-items:center;gap:2px;height:44px;transition:opacity .8s}#sesKap.kapali .d{opacity:0}#sesKap input{appearance:none;-webkit-appearance:none;width:112px;height:44px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat;color:inherit;cursor:pointer;margin:0}
 #sesKap input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ui);border:0}#sesKap input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ui);border:0}
 #ust button{white-space:nowrap;padding:0 12px;font-weight:500;border-radius:99px}
 #ust button:hover{background:rgb(127 110 90/.25)}
-#alt{position:fixed;left:max(20px,2.2vw);right:max(20px,2.2vw);bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:end;transition:opacity .9s,transform .9s cubic-bezier(.4,0,.2,1)}
-#alt.indi{transform:translateY(54px)}#alt #zaman{transition:opacity .6s}#alt.indi #zaman{opacity:0;pointer-events:none}#alt.indi #yil{transform:scale(.36);opacity:.85}
+#alt{z-index:2;position:fixed;left:max(20px,2.2vw);right:max(20px,2.2vw);bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 28px;align-items:end;transition:opacity .9s,transform .9s cubic-bezier(.4,0,.2,1)}
+#alt.indi{transform:translateY(54px)}#alt #zaman{transition:opacity .6s}#alt.indi :is(#zaman,#kol){opacity:0;pointer-events:none}body:has(#dizin.yilda.on) #alt{color:#fff6e6}#alt.indi #yil{transform:scale(.36);opacity:.85}
 .uyu{opacity:0!important;pointer-events:none!important;visibility:hidden}
 #yil{font-size:clamp(44px,5.4vw,76px);line-height:.9;min-height:0;font-variant-numeric:tabular-nums;padding:0 0 20px;transform-origin:0 20%;transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s}
 #zaman{position:relative;height:84px;touch-action:none}
@@ -45,6 +46,8 @@ body:has(#dizin.on) #ad{color:#fff6e6}
 #zaman span{position:absolute;bottom:0;font-size:14px;line-height:18px;transform:translateX(-50%)}
 #zaman input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:none;z-index:1}
 #zaman input:focus-visible~#cubuk{outline:2px solid;outline-offset:4px}
+#kol{display:flex;gap:4px;transition:opacity .6s;padding-bottom:12px}#kol button{display:flex;align-items:center;gap:8px;padding:0 10px;font-weight:500;transition:opacity .3s}#kol button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--r)}#kol.sec button:not([aria-pressed=true]){opacity:.45}#kol button:hover{opacity:1!important;text-decoration:underline;text-underline-offset:5px}
+body:has(#kart.on) #alt{right:min(500px,100vw)}body:has(#kart.on) #kol{display:none}
 #perde{--g:var(--golge,#3a2c30);position:fixed;inset:0;background:linear-gradient(transparent,var(--g)) 0 100%/100% 230px no-repeat;opacity:.7;pointer-events:none}
 #perde::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(var(--g),transparent);opacity:.3;transition:opacity .6s}body:has(aside.on) #perde::before{opacity:1}
 #perde{transition:opacity .9s}#perde.indi{opacity:.3}
@@ -68,8 +71,11 @@ body:has(#dizin.on) #ad{color:#fff6e6}
 .liste button:hover{color:var(--r)}.liste small{opacity:.7;font-size:14px;flex:none}
 .kapat{position:sticky;top:0;align-self:flex-end;flex:none;width:44px;height:44px;margin:0 -10px 4px 0;border-radius:50%;background:rgb(var(--derin)/.7);color:#fff6e6;font-size:28px;line-height:1;z-index:2}.kapat:hover{background:rgb(255 246 230/.16)}
 body:has(#kart.on) :is(#makam,#sesKap){--ui:#fff6e6;color:#fff6e6}
-#dizin{position:fixed;left:0;top:0;bottom:0;width:min(430px,100vw);padding:70px 34px 40px max(20px,2.2vw);overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s,visibility 0s .35s;scrollbar-width:thin;scrollbar-color:currentColor transparent;color:#fff6e6;background:linear-gradient(90deg,rgb(var(--derin)/.86) 62%,rgb(var(--derin)/0))}
+#dizin{position:fixed;left:0;top:0;bottom:0;width:min(430px,100vw);padding:70px 34px 0 max(20px,2.2vw);display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s,visibility 0s .35s;color:#fff6e6;background:linear-gradient(90deg,rgb(var(--derin)/.86) 62%,rgb(var(--derin)/0))}
 #dizin.on{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s}
+#dizinIc{flex:1;overflow:auto;overscroll-behavior:contain;padding-bottom:40px;scrollbar-width:thin;scrollbar-color:rgb(255 246 230/.4) transparent}#dizin.yilda{padding-bottom:132px}#dizin.yilda #dizinIc{padding-bottom:16px}
+#yilBas{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}#yilBas[hidden]{display:none}#yilAd{font-weight:500;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}#yilSay{opacity:.75}#yilKapat{margin-left:auto;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#dizin .kolBas{color:var(--r);font-weight:500;font-size:15px;padding:12px 0 2px}#dizin.yilda li button:not(.dal){padding-left:0}
 #dizin ul{list-style:none;padding:0}
 #dizin input{width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px solid rgb(255 246 230/.45);border-radius:0;padding:8px 2px;margin-bottom:14px;height:44px}#dizin input::placeholder{color:inherit;opacity:.7}
 #dizin .bas{font-size:15px;opacity:.75}
@@ -95,6 +101,7 @@ body:has(#kart.on) :is(#makam,#sesKap){--ui:#fff6e6;color:#fff6e6}
  #kapi{top:auto;bottom:max(24px,4vh);transform:none}
  #kapi svg{position:fixed;left:20px;top:20px;height:76px;margin:0}#kapi p{font-size:17px;margin-bottom:18px}
  #ust{padding:8px 12px}#ust #ad{font-size:16px;margin-left:-4px}#ust button{padding:0 6px;font-size:16px}#sesKap input{width:72px}#sesKap svg{width:20px}
+ #makam{position:absolute;right:12px;top:48px;padding:0 6px;font-size:16px}#kol{justify-self:end;padding-bottom:2px}#kol button{padding:0 7px;font-size:16px}#dizin.yilda{padding-bottom:150px}#alt.indi #kol{visibility:hidden}
  #alt{grid-template-columns:auto minmax(0,1fr);gap:0 10px;bottom:8px;left:14px;right:14px}
  #zaman{grid-column:1/-1;height:66px;order:3}#yil{font-size:44px;padding-bottom:6px;justify-self:start}#alt.indi{transform:translateY(74px)}#alt.indi #yil{transform:scale(.5)}
  #kart{top:auto;left:0;width:100%;max-height:64%;padding:44px 20px 28px;background:linear-gradient(rgb(var(--derin)/0),rgb(var(--derin)/.92) 70px);transform:translateY(14px)}#kart .govde{margin:0}#kart img{max-height:200px}#kart h2{font-size:27px}.kapat{margin-bottom:-52px;margin-right:4px;top:8px}#kart:not(:has(.govde>:is(img,.kapakg,.oynat))) .iz{padding-right:52px}
@@ -106,11 +113,11 @@ body:has(#kart.on) :is(#makam,#sesKap){--ui:#fff6e6;color:#fff6e6}
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="Üç boyutlu ağaç. Eserlerin listesi için Dizin düğmesini kullanın."></canvas>
+<canvas id="c" tabindex="0" aria-label="Üç boyutlu ağaç. Eserlerin listesi Tolga Zafer Özdemir düğmesinin altında."></canvas>
 <div id="perde"></div>
 <div id="etiket" aria-hidden="true"></div>
 <header id="ust"><button id="ad" class="uyu" aria-expanded="false" aria-controls="dizin">Tolga Zafer Özdemir</button>
-<button id="makam" title="Güneşi bir sonraki makama taşı"></button><label id="sesKap" class="uyu" title="Ses"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="d" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input id="ses" type="range" min="0" max="1" step="0.01" aria-label="Ses düzeyi"></label></header>
+<span id="makam"></span><div id="sesKap" class="uyu"><button id="sus" aria-label="Sesi kapat" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="d" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><input id="ses" type="range" min="0" max="1" step="0.01" aria-label="Ses düzeyi"></div></header>
 <main id="kapi"><svg fill="currentColor" class="gate-logo" viewBox="0 0 322 1006" role="img" aria-label="Tolga Zafer Özdemir">
       <g transform="translate(0.000000,1006.000000) scale(0.100000,-0.100000)">
       <path d="M1289 10047 c-417 -118 -758 -1168 -830 -2557 -16 -320 -6 -989 20
@@ -152,9 +159,9 @@ body:has(#kart.on) :is(#makam,#sesKap){--ui:#fff6e6;color:#fff6e6}
 <button id="basla" disabled>Ağaç yükleniyor</button></main>
 <section id="alt" class="uyu" aria-label="Zaman">
 <button id="yil" aria-label="Yıl çizgisini aç ya da indir">2026</button>
-<div id="zaman"><input id="yilSec" type="range" min="1993" max="2027" step="0.02" value="2027" aria-label="Yıl"><div id="cubuk"></div></div></section>
+<div id="zaman"><input id="yilSec" type="range" min="1993" max="2027" step="0.02" value="2027" aria-label="Yıl"><div id="cubuk"></div></div><div id="kol" role="group" aria-label="Renkler"></div></section>
 <aside id="kart" aria-live="polite"></aside>
-<nav id="dizin" aria-label="Dizin"><input id="ara" type="search" placeholder="Ara" aria-label="Eserlerde ara"><ul id="sonuc" class="agac"></ul><div id="dizinListe"></div></nav>
+<nav id="dizin" aria-label="Dizin"><input id="ara" type="search" placeholder="Ara" aria-label="Eserlerde ara"><div id="yilBas" hidden><b id="yilAd"></b><span id="yilSay"></span><button id="yilKapat">Bütün yıllar</button></div><div id="dizinIc"><ul id="sonuc" class="agac"></ul><div id="dizinListe"></div></div></nav>
 <div id="pencere" role="dialog" aria-modal="true" aria-labelledby="pencereAd"><div class="cer"><div class="ust"><b id="pencereAd"></b><button aria-label="Pencereyi kapat">×</button></div><div id="pencereIc"></div></div></div>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 <script type="module" src="agac.js"></script>
