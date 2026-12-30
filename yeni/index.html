@@ -105,9 +105,10 @@ body:has(#kart.on) :is(#makam,#sesKap){--ui:#fff6e6;color:#fff6e6}
  #alt{grid-template-columns:auto minmax(0,1fr);gap:0 10px;bottom:8px;left:14px;right:14px}
  #zaman{grid-column:1/-1;height:66px;order:3}#yil{font-size:44px;padding-bottom:6px;justify-self:start}#alt.indi{transform:translateY(74px)}#alt.indi #yil{transform:scale(.5)}
  #kart{top:auto;left:0;width:100%;max-height:64%;padding:44px 20px 28px;background:linear-gradient(rgb(var(--derin)/0),rgb(var(--derin)/.92) 70px);transform:translateY(14px)}#kart .govde{margin:0}#kart img{max-height:200px}#kart h2{font-size:27px}.kapat{margin-bottom:-52px;margin-right:4px;top:8px}#kart:not(:has(.govde>:is(img,.kapakg,.oynat))) .iz{padding-right:52px}
- body:has(#kart.on) :is(#makam,#sesKap){--ui:inherit;color:inherit}body:has(#kart.on) #alt{visibility:hidden}
+ body:has(#kart.on) :is(#makam,#sesKap){--ui:inherit;color:inherit}body:has(#kart.on) #alt{visibility:hidden}body:has(#dizin.on:not(.yilda)) #alt{visibility:hidden}
  #dizin{width:100%;padding-right:20px;background:rgb(var(--derin)/.9)}#pencere{padding:0}#pencere .cer{border-radius:0}
 }
+@media(max-width:374px){#yil{font-size:36px}#kol button{padding:0 5px;font-size:15px}#alt{gap:0 4px}}
 @media(max-height:560px){#kapi svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style>
@@ -164,5 +165,5 @@ body:has(#kart.on) :is(#makam,#sesKap){--ui:#fff6e6;color:#fff6e6}
 <nav id="dizin" aria-label="Dizin"><input id="ara" type="search" placeholder="Ara" aria-label="Eserlerde ara"><div id="yilBas" hidden><b id="yilAd"></b><span id="yilSay"></span><button id="yilKapat">Bütün yıllar</button></div><div id="dizinIc"><ul id="sonuc" class="agac"></ul><div id="dizinListe"></div></div></nav>
 <div id="pencere" role="dialog" aria-modal="true" aria-labelledby="pencereAd"><div class="cer"><div class="ust"><b id="pencereAd"></b><button aria-label="Pencereyi kapat">×</button></div><div id="pencereIc"></div></div></div>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
-<script type="module" src="agac.js?v=490abbb1"></script>
+<script type="module" src="agac.js?v=05d97b68"></script>
 </body></html>
